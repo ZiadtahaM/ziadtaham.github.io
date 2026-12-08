@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو ٦٪ · اطلب باقة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f3f5f4;color:#12211c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.page{display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:430px;background:#fff;display:flex;flex-direction:column;min-height:100vh}
+.top{background:#12303f;color:#fff;padding:22px 18px 20px}
+.brand{font-size:21px;font-weight:700;line-height:1.3}
+.tag{font-size:13px;opacity:.9;margin-top:6px;line-height:1.5}
+.ribbon{background:#fff6e3;border-bottom:1px solid #efd8a6;color:#5a4a22;font-size:12px;line-height:1.65;padding:10px 16px}
+.body{padding:16px 16px 24px;display:flex;flex-direction:column;gap:10px}
+h2{font-size:15px;font-weight:700;margin:12px 0 0}
+.sub{margin:0;font-size:13px;line-height:1.6;color:#5d7169}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:#fff;border:1px solid #dfe7e3;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:4px}
+.card-title{font-size:15px;font-weight:700}
+.muted{color:#6b8078;font-size:12px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #dfe7e3;background:#fff;color:#12211c;cursor:pointer}
+.chip.on{background:#12303f;border-color:#12303f;color:#fff}
+.btn{display:block;text-align:center;border-radius:12px;padding:15px;font-size:16px;font-weight:700;margin-top:10px;border:0;width:100%;font-family:inherit;text-decoration:none}
+.btn-wa{background:#25d366;color:#fff}
+.btn-call{background:#fff;color:#12303f;border:1px solid #cfdcd6}
+.btn-map{background:#fff;color:#12303f;border:1px solid #cfdcd6}
+.summary{border:1px solid #e2eae6;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.summary>div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.summary span{color:#6b8078}
+.note{margin-top:10px;font-size:12px;line-height:1.6;color:#6b8078;background:#f6f8f7;border-radius:8px;padding:9px 11px}
+.foot{margin-top:auto;border-top:1px solid #e2eae6;padding:12px 16px 18px;font-size:11px;color:#6b8078;line-height:1.6}
+@media(min-width:768px){.page{padding:26px 16px;align-items:flex-start}.phone{min-height:auto;border:1px solid #e2eae6;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(18,33,28,.10)}.body{padding:18px 20px 26px}.top{padding:26px 22px 22px}.ribbon{padding:12px 20px}}
+</style></head>
+<body>
+<div class="page"><div class="phone">
+<div class="top"><div class="brand">استوديو ٦٪</div><div class="tag">إيجار استوديو وتصوير منتجات · المعادي</div></div>
+<div class="ribbon">الخدمات والباقات من موقعهم النهاردة ٨ ديسمبر ٢٠٢٦. الأسعار عندهم على واتساب، والصفحة دي بتجمع الطلب في رسالة واحدة.</div>
+<div class="body">
+
+<h2>اختار اللي محتاجه</h2>
+<div class="chips" id="opts"></div>
+
+<h2>اختار الباقة</h2>
+<div class="chips" id="plans"></div>
+
+<div class="summary" id="summary"></div>
+<a class="btn btn-wa" id="wa" href="#">اسأل عن السعر على واتساب</a>
+<a class="btn btn-call" href="tel:+201010913236">اتصال ٠١٠١٠٩١٣٢٣٦</a>
+<a class="btn btn-map" href="https://maps.app.goo.gl/DvA5x8kECwLjmLXp8">الموقع على الخريطة</a>
+<p class="note">الأسعار على واتساب زي ما هي عندهم دلوقتي، والصفحة دي بتجمع اللي محتاجه في رسالة واحدة بدل ما تتقال في خمس رسايل.</p>
+
+</div>
+<div class="foot">المصدر: studio.6percenteg.com، ٨ ديسمبر ٢٠٢٦. نموذج صفحة أعدّه زياد طه، بدون أي التزام.</div>
+</div></div>
+<script>
+
+var OPTS = ['إيجار الاستوديو','مصور منتجات','موديلز','خطط إضاءة','فوتوغرافيا وفيديو'];
+var PLANS = ['ساعة','نص يوم','يوم كامل'];
+var o = 0, p = 0;
+function render(){
+  document.getElementById('opts').innerHTML = OPTS.map(function(x,i){
+    return '<button type="button" class="chip'+(i===o?' on':'')+'" data-i="'+i+'">'+x+'</button>';
+  }).join('');
+  document.getElementById('plans').innerHTML = PLANS.map(function(x,i){
+    return '<button type="button" class="chip'+(i===p?' on':'')+'" data-i="'+i+'">'+x+'</button>';
+  }).join('');
+  document.getElementById('summary').innerHTML =
+      '<div><span>المطلوب</span><strong>'+OPTS[o]+'</strong></div>'
+    + '<div><span>المدة</span><strong>'+PLANS[p]+'</strong></div>'
+    + '<div><span>السعر</span><strong>بيتأكد من الاستوديو</strong></div>';
+  var msg = 'أهلاً استوديو ٦٪، محتاج ' + OPTS[o] + ' لمدة ' + PLANS[p] + '. السعر والميعاد المتاح إيه؟';
+  document.getElementById('wa').href = 'https://wa.me/201010913236?text=' + encodeURIComponent(msg);
+  var oo = document.querySelectorAll('#opts .chip');
+  for (var i=0;i<oo.length;i++){ oo[i].addEventListener('click', function(e){ o = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+  var pp = document.querySelectorAll('#plans .chip');
+  for (var j=0;j<pp.length;j++){ pp[j].addEventListener('click', function(e){ p = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+}
+render();
+
+</script>
+</body></html>
