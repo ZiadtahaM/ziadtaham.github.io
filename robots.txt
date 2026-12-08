@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /samples/
+Disallow: /demo/
 
 Sitemap: https://ziadtaham.github.io/sitemap.xml
