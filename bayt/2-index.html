@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayt, the WhatsApp desk for Egyptian brokerages</title>
+<meta name="description" content="Screens of Bayt, a WhatsApp quality and coaching desk for Egyptian real-estate brokerages, running on a local test server with sample data.">
+<style>
+  :root {
+    --ink: #251f21;
+    --ink2: #585254;
+    --hairline: #eae9ea;
+    --teal: #73a89a;
+    --sand: #f4efec;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--ink);
+    font: 350 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .fact { color: var(--teal); font-weight: 600; font-size: 14px; margin: 0 0 18px; }
+  .intro { font-size: 17px; margin: 0 0 34px; }
+  h2 {
+    font-family: ui-serif, Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 22px;
+    letter-spacing: -0.015em;
+    margin: 44px 0 14px;
+    padding-top: 22px;
+    border-top: 1px solid var(--hairline);
+  }
+  figure { margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 26px; }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
+    background: #0d1117;
+  }
+  figcaption { color: var(--ink2); font-size: 13px; line-height: 1.5; margin-top: 8px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 0 0 10px; }
+  .row { margin: 0 0 16px; }
+  .row strong { display: block; font-weight: 600; }
+  .row span { color: var(--ink2); }
+  dl { display: grid; grid-template-columns: 1fr; gap: 10px 18px; margin: 0; }
+  @media (min-width: 620px) { dl { grid-template-columns: 180px 1fr; } }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--ink2); }
+  .callout {
+    background: var(--sand);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 0 0 18px;
+  }
+  .callout h3 { margin: 0 0 10px; font-size: 16px; font-weight: 600; }
+  .callout p { margin: 0 0 10px; }
+  .callout p:last-child { margin-bottom: 0; }
+  .closing { color: var(--ink2); font-size: 13px; border-top: 1px solid var(--hairline); padding-top: 18px; margin-top: 44px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The WhatsApp desk for Egyptian brokerages</h1>
+  <p class="fact">Private beta, screens from 8 Dec 2026</p>
+  <p class="intro">Bayt reads the WhatsApp conversations between a brokerage's brokers and its buyers, scores them, and shows the broker what to send next. These are screens of the app itself, running on a local test server. The names, phone numbers and conversations in them are sample data.</p>
+
+  <div class="grid">
+    <figure>
+      <img src="agency-dashboard.png" alt="Arabic agency dashboard with counters for clients, brokers, messages sent, showings and average response time, and a per-broker quality table">
+      <figcaption>The agency dashboard: clients, brokers, messages, showings, response time, and a quality line for each broker.</figcaption>
+    </figure>
+    <figure>
+      <img src="desk.png" alt="Broker desk with a lead queue on the right, an empty conversation pane and a qualified buyer card">
+      <figcaption>The broker desk: lead queue, the conversation, and the buyer's budget and unit type beside it.</figcaption>
+    </figure>
+    <figure>
+      <img src="inventory.png" alt="Inventory page listing units, with the portfolio value and average price at the top">
+      <figcaption>Inventory: the agency's units, with portfolio value and average price.</figcaption>
+    </figure>
+    <figure>
+      <img src="whatsapp-setup.png" alt="Agency setup page, step two of four, for connecting the agency WhatsApp line">
+      <figcaption>Agency setup, step two: connecting the agency WhatsApp line.</figcaption>
+    </figure>
+  </div>
+
+  <h2>What it does</h2>
+  <div class="row"><strong>1. Scores every conversation</strong><span>Each broker thread carries a quality score, a response time and the buyer's state, so a manager sees who is answering well and which buyer is still waiting.</span></div>
+  <div class="row"><strong>2. Coaches in Masri</strong><span>Suggested replies in Egyptian Arabic, with budget, area, unit type and timeline taken from what the buyer actually wrote. When the model is off, the broker writes it himself.</span></div>
+  <div class="row"><strong>3. Holds the agency inventory</strong><span>Units with prices and compounds, and owner contacts kept behind a masked contact vault instead of sitting in a broker's phone.</span></div>
+  <div class="row"><strong>4. Follows the deal to the end</strong><span>Viewings proposed and logged, call outcomes, overdue follow-ups, and a per-broker quality percentage on the agency dashboard.</span></div>
+
+  <h2>How a lead moves</h2>
+  <ol>
+    <li>A buyer writes to the agency WhatsApp line.</li>
+    <li>Bayt stores the message, checks the line's signature and scores it.</li>
+    <li>The broker sees the thread with the buyer's budget, area and unit type beside it.</li>
+    <li>A reply goes out in Masri, written by the broker or drafted for him.</li>
+    <li>A viewing is proposed from open slots, then marked done when it happens.</li>
+    <li>The manager reads response time, quality and closed deals per broker.</li>
+  </ol>
+
+  <h2>Built on</h2>
+  <dl>
+    <dt>Interface</dt><dd>Next.js 15, Arabic first, with English and right-to-left switching</dd>
+    <dt>Backend</dt><dd>NestJS API, PostgreSQL with row-level tenant isolation, Redis queue</dd>
+    <dt>WhatsApp</dt><dd>Meta Cloud API or 360dialog adapters</dd>
+  </dl>
+
+  <h2>What is not live</h2>
+  <div class="callout">
+    <h3>A private beta, not a public account</h3>
+    <p>There is no public sign-in yet. Every screen here comes from the product's own UI verification set, captured on a local test server with seeded sample data, not from a customer's account.</p>
+    <p>Connecting a real line needs a WhatsApp provider account and the agency's own number. No live customer conversation appears on this page.</p>
+  </div>
+
+  <h2>The entry point</h2>
+  <figure>
+    <img src="login.png" alt="Bayt sign-in page in Arabic, with agency registration and invite code options">
+    <figcaption>Sign-in, with agency registration and broker invite codes.</figcaption>
+  </figure>
+
+  <p class="closing">Screens from the product's UI verification set, 8 Dec 2026. Names, phone numbers and conversations shown are sample data.</p>
+</main>
+</body>
+</html>
