@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز زد للأسنان · شاشة حجز</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f3f5f4;color:#12211c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.page{display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:430px;background:#fff;display:flex;flex-direction:column;min-height:100vh}
+.top{background:#0f3d2e;color:#fff;padding:22px 18px 18px}
+.brand{font-size:21px;font-weight:700;line-height:1.25}
+.kicker{font-size:12px;opacity:.88;margin-top:5px}
+.ribbon{background:#fff6e3;border-bottom:1px solid #efd8a6;color:#5a4a22;font-size:12px;line-height:1.65;padding:10px 16px}
+.body{padding:14px 16px 24px;display:flex;flex-direction:column;gap:8px}
+h2{font-size:15px;font-weight:700;color:#12211c;margin:14px 0 0}
+.sub{margin:0;font-size:13px;line-height:1.65;color:#5d7169}
+.muted{color:#6b8078;font-size:12px;line-height:1.5}
+.note{margin:10px 0 0;font-size:12px;line-height:1.6;color:#6b8078;background:#f6f8f7;border-radius:8px;padding:9px 11px}
+.list{display:flex;flex-direction:column;gap:8px}
+.unit{text-align:left;background:#fff;border:1px solid #dfe7e3;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:3px;font:inherit;cursor:pointer;min-height:44px;width:100%}
+.unit.on{border-color:#0f3d2e;box-shadow:inset 0 0 0 1px #0f3d2e}
+.unit-kind{font-size:15px;font-weight:700}
+.unit-comp{font-size:12px;color:#6b8078}
+.unit-row{display:flex;gap:10px;align-items:baseline;font-size:13px;flex-wrap:wrap}
+.unit-row strong{font-size:16px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e2eae6;border:1px solid #e2eae6;border-radius:12px;overflow:hidden}
+.facts>div{background:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.facts span{font-size:11px;color:#6b8078}
+.facts strong{font-size:14px}
+.pay{border:1px solid #e2eae6;border-radius:12px;overflow:hidden}
+.payrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid #eef2f0}
+.payrow:last-child{border-bottom:0}
+.paylabel{font-size:14px;font-weight:600}
+.payright{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.amount{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.chip{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #dfe7e3;color:#5d7169;background:#f6f8f7;white-space:nowrap}
+.chip-paid{background:#e7f4ec;border-color:#bfe3cd;color:#1d6b3f}
+.chip-due{background:#fff3d6;border-color:#f0d9a8;color:#7a5a11}
+.chip-upcoming,.chip-sample{background:#f2f5f4;border-color:#e2eae6;color:#6b8078}
+.total{margin-top:10px;border:1px solid #e2eae6;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:6px}
+.total>div{display:flex;justify-content:space-between;font-size:13px}
+.total span{color:#6b8078}
+.total .out strong{color:#0f3d2e}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{font:inherit;font-size:13px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #dfe7e3;background:#fff;color:#12211c;cursor:pointer}
+.chipbtn.on{background:#0f3d2e;border-color:#0f3d2e;color:#fff}
+.project{border:1px solid #e2eae6;border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:4px}
+.project-name{font-size:18px;font-weight:700}
+.table{border:1px solid #e2eae6;border-radius:12px;overflow:hidden}
+.trow{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid #eef2f0;font-size:13px}
+.trow:last-child{border-bottom:0}
+.ttype{font-weight:600;flex:1 1 auto}
+.tsize{color:#6b8078;flex:none}
+.cta{margin-top:12px;border:1px dashed #cfdcd6;border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.ctatext{font-size:14px;font-weight:600}
+.btn{display:block;text-align:center;background:#0f3d2e;color:#fff;border-radius:12px;padding:15px;font-size:16px;font-weight:700;margin-top:12px;border:0;width:100%;font-family:inherit}
+.btn.off{background:#cfdcd6;color:#4b635a}
+.branch{text-align:right;background:#fff;border:1px solid #dfe7e3;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:3px;font:inherit;cursor:pointer;min-height:44px;width:100%}
+.branch.on{border-color:#0f3d2e;box-shadow:inset 0 0 0 1px #0f3d2e}
+.branch-name{font-size:15px;font-weight:700}
+.branch-addr{font-size:13px;color:#3d4f48;line-height:1.55}
+.docs{display:flex;flex-direction:column;gap:7px}
+.doc{text-align:right;background:#fff;border:1px solid #e2eae6;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:inherit;cursor:pointer;min-height:44px;width:100%}
+.doc.on{border-color:#0f3d2e;background:#f2f8f5}
+.doc-name{font-size:14px;font-weight:600}
+.summary{margin-top:12px;border:1px solid #e2eae6;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:6px}
+.summary>div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.summary span{color:#6b8078}
+.foot{margin-top:auto;border-top:1px solid #e2eae6;padding:12px 16px 18px;font-size:11px;color:#6b8078;line-height:1.6}
+@media(min-width:768px){.page{padding:26px 16px;align-items:flex-start}.phone{min-height:auto;border:1px solid #e2eae6;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(18,33,28,.10)}.body{padding:18px 20px 26px}.top{padding:26px 22px 20px}.ribbon{padding:12px 20px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="phone">
+    <div class="top"><div class="brand">مركز زد للأسنان</div><div class="kicker">شاشة حجز · نموذج</div></div>
+    <div class="ribbon">الفروع والأطباء والتخصصات من موقع المركز النهاردة 8 ديسمبر 2026. المواعيد تحت للعرض فقط، مش مواعيدهم الحقيقية.</div>
+    <div class="body">
+
+      <h2>1. اختار الفرع</h2>
+      <div class="list" id="branches"></div>
+
+      <h2>2. اختار الدكتور</h2>
+      <div class="docs" id="docs"></div>
+
+      <h2 id="slotTitle">3. الميعاد في فرع الرحاب</h2>
+      <div class="chips" id="slots"></div>
+      <p class="note">المواعيد دي للعرض بس. الحجز الحقيقي بيقرأ من جدول العيادة.</p>
+
+      <div class="summary" id="summary"></div>
+      <button type="button" class="btn off" id="confirm">تأكيد الحجز (نموذج)</button>
+
+    </div>
+    <div class="foot">المصدر: zed-dental.site، 8 ديسمبر 2026. الصفحة دي نموذج شاشة أعدّه زياد طه.</div>
+  </div>
+</div>
+<script>
+
+var BRANCHES = [
+  {id:'rehab', name:'فرع الرحاب', addr:'المركز الطبي 3، أمام السوق القديم، الدور الأول، عيادة 102', serves:'يخدم الرحاب والتجمع الخامس ومدينتي والشروق'},
+  {id:'moh', name:'فرع المهندسين', addr:'6 شارع جامعة الدول العربية، شقة 4، بجوار فندق النبيلة', serves:'يخدم المهندسين والدقي والعجوزة والزمالك'}
+];
+var DOCTORS = [
+  ['د. طارق زبدية','مؤسس العيادات وأخصائي تجميل الأسنان'],
+  ['د. محمد حسني','أخصائي جراحات اللثة'],
+  ['د. عمر الحنفي','ماجستير تقويم الأسنان'],
+  ['د. محمد صلاح العجمي','جراحة الفم والوجه والفكين وزراعة الأسنان'],
+  ['د. محمود عبد الوهاب','أخصائي علاج الجذور'],
+  ['د. محمد عاصي','أخصائي التركيبات'],
+  ['د. أوليفيا أكرم','طبيبة أسنان عام'],
+  ['د. يمنى أحمد عرفة','أخصائية أسنان الأطفال']
+];
+var SLOTS = ['12:00 م','1:30 م','3:00 م','5:30 م','7:00 م'];
+var b = 0, d = 0, s = -1;
+function render(){
+  document.getElementById('branches').innerHTML = BRANCHES.map(function(x,i){
+    return '<button type="button" class="branch' + (i===b?' on':'') + '" data-i="' + i + '">'
+      + '<span class="branch-name">' + x.name + '</span>'
+      + '<span class="branch-addr">' + x.addr + '</span>'
+      + '<span class="muted">' + x.serves + '</span></button>';
+  }).join('');
+  document.getElementById('docs').innerHTML = DOCTORS.map(function(x,i){
+    return '<button type="button" class="doc' + (i===d?' on':'') + '" data-i="' + i + '">'
+      + '<span class="doc-name">' + x[0] + '</span><span class="muted">' + x[1] + '</span></button>';
+  }).join('');
+  document.getElementById('slots').innerHTML = SLOTS.map(function(x,i){
+    return '<button type="button" class="chipbtn' + (i===s?' on':'') + '" data-i="' + i + '">' + x + '</button>';
+  }).join('');
+  document.getElementById('slotTitle').textContent = '3. الميعاد في ' + BRANCHES[b].name;
+  document.getElementById('summary').innerHTML =
+      '<div><span>الفرع</span><strong>' + BRANCHES[b].name + '</strong></div>'
+    + '<div><span>الدكتور</span><strong>' + DOCTORS[d][0] + '</strong></div>'
+    + '<div><span>الميعاد</span><strong>' + (s < 0 ? 'لسه ما اخترتش' : SLOTS[s]) + '</strong></div>';
+  var btn = document.getElementById('confirm');
+  if (s < 0) { btn.className = 'btn off'; } else { btn.className = 'btn'; }
+  var bb = document.querySelectorAll('#branches .branch');
+  for (var i=0;i<bb.length;i++){ bb[i].addEventListener('click', function(e){ b = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+  var dd = document.querySelectorAll('#docs .doc');
+  for (var j=0;j<dd.length;j++){ dd[j].addEventListener('click', function(e){ d = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+  var ss = document.querySelectorAll('#slots .chipbtn');
+  for (var k=0;k<ss.length;k++){ ss[k].addEventListener('click', function(e){ s = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+}
+render();
+
+</script>
+</body>
+</html>
