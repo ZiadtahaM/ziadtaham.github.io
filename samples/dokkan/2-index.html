@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دكان أوتو · حجز صيانة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#f3f5f4;color:#12211c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic","Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.page{display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:430px;background:#fff;display:flex;flex-direction:column;min-height:100vh}
+.top{background:#12303f;color:#fff;padding:22px 18px 20px}
+.brand{font-size:21px;font-weight:700;line-height:1.3}
+.tag{font-size:13px;opacity:.9;margin-top:6px;line-height:1.5}
+.ribbon{background:#fff6e3;border-bottom:1px solid #efd8a6;color:#5a4a22;font-size:12px;line-height:1.65;padding:10px 16px}
+.body{padding:16px 16px 24px;display:flex;flex-direction:column;gap:10px}
+h2{font-size:15px;font-weight:700;margin:12px 0 0}
+.sub{margin:0;font-size:13px;line-height:1.6;color:#5d7169}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:#fff;border:1px solid #dfe7e3;border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:4px}
+.card-title{font-size:15px;font-weight:700}
+.muted{color:#6b8078;font-size:12px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;min-height:44px;padding:9px 14px;border-radius:999px;border:1px solid #dfe7e3;background:#fff;color:#12211c;cursor:pointer}
+.chip.on{background:#12303f;border-color:#12303f;color:#fff}
+.btn{display:block;text-align:center;border-radius:12px;padding:15px;font-size:16px;font-weight:700;margin-top:10px;border:0;width:100%;font-family:inherit;text-decoration:none}
+.btn-wa{background:#25d366;color:#fff}
+.btn-call{background:#fff;color:#12303f;border:1px solid #cfdcd6}
+.btn-map{background:#fff;color:#12303f;border:1px solid #cfdcd6}
+.summary{border:1px solid #e2eae6;border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.summary>div{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.summary span{color:#6b8078}
+.note{margin-top:10px;font-size:12px;line-height:1.6;color:#6b8078;background:#f6f8f7;border-radius:8px;padding:9px 11px}
+.foot{margin-top:auto;border-top:1px solid #e2eae6;padding:12px 16px 18px;font-size:11px;color:#6b8078;line-height:1.6}
+@media(min-width:768px){.page{padding:26px 16px;align-items:flex-start}.phone{min-height:auto;border:1px solid #e2eae6;border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(18,33,28,.10)}.body{padding:18px 20px 26px}.top{padding:26px 22px 22px}.ribbon{padding:12px 20px}}
+</style></head>
+<body>
+<div class="page"><div class="phone">
+<div class="top"><div class="brand">دكان أوتو</div><div class="tag">حجز صيانة في ٤ فروع</div></div>
+<div class="ribbon">الفروع والخدمات من موقع دكان أوتو النهاردة ٨ ديسمبر ٢٠٢٦. الصفحة دي نموذج صغير أعدّه زياد طه، والأزرار بتفتح على رقمهم الحقيقي.</div>
+<div class="body">
+
+<h2>اختار الفرع</h2>
+<div class="list" id="branches"></div>
+
+<h2>اختار الخدمة</h2>
+<div class="chips" id="services"></div>
+
+<div class="summary" id="summary"></div>
+<a class="btn btn-wa" id="wa" href="#">ابعت الطلب على واتساب</a>
+<a class="btn btn-call" href="tel:+201202222081">اتصال مباشر ٠١٢٠٢٢٢٢٠٨١</a>
+<p class="note">المواعيد: السبت — الخميس، ٩ ص إلى ٦ م. الطلب اللي فوق بيتكتب في رسالة واتساب جاهزة، والفرع والخدمة بيوصلوا مع بعض.</p>
+
+</div>
+<div class="foot">المصدر: dokkanauto.com، ٨ ديسمبر ٢٠٢٦. نموذج صفحة أعدّه زياد طه، بدون أي التزام.</div>
+</div></div>
+<script>
+
+var BRANCHES = ['التجمع الخامس','المقطم','أكتوبر','الإسكندرية'];
+var SERVICES = ['صيانة دورية','فحص شامل','تكييف','كهرباء','ميكانيكا','سمكرة ودهان'];
+var b = 0, s = 0;
+function render(){
+  document.getElementById('branches').innerHTML = BRANCHES.map(function(x,i){
+    return '<button type="button" class="card" data-i="'+i+'" style="text-align:right;cursor:pointer;font:inherit;border-color:'+(i===b?'#12303f':'#dfe7e3')+';box-shadow:'+(i===b?'inset 0 0 0 1px #12303f':'none')+'">'
+      + '<span class="card-title">فرع '+x+'</span><span class="muted">صيانة وقطع غيار أصلية</span></button>';
+  }).join('');
+  document.getElementById('services').innerHTML = SERVICES.map(function(x,i){
+    return '<button type="button" class="chip'+(i===s?' on':'')+'" data-i="'+i+'">'+x+'</button>';
+  }).join('');
+  document.getElementById('summary').innerHTML =
+      '<div><span>الفرع</span><strong>'+BRANCHES[b]+'</strong></div>'
+    + '<div><span>الخدمة</span><strong>'+SERVICES[s]+'</strong></div>'
+    + '<div><span>الميعاد</span><strong>لسه، بنتفق عليه في الواتساب</strong></div>';
+  var msg = 'أهلاً دكان أوتو، عايز أحجز ' + SERVICES[s] + ' في فرع ' + BRANCHES[b] + '.';
+  document.getElementById('wa').href = 'https://wa.me/201202222081?text=' + encodeURIComponent(msg);
+  var bb = document.querySelectorAll('#branches button');
+  for (var i=0;i<bb.length;i++){ bb[i].addEventListener('click', function(e){ b = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+  var ss = document.querySelectorAll('#services .chip');
+  for (var j=0;j<ss.length;j++){ ss[j].addEventListener('click', function(e){ s = Number(e.currentTarget.getAttribute('data-i')); render(); }); }
+}
+render();
+
+</script>
+</body></html>
