@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خدمات بسعر ثابت — زياد طه | Fixed-scope services, fixed price</title>
+<meta name="description" content="تلات خدمات بسعر ثابت بالجنيه المصري: إصلاح سرعة الصفحة، صفحة حجز، وصيانة شهرية. منتجات المتجر بالدولار على صفحة المتجر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a12; --surface:#0f1422; --surface-card:rgba(20,26,42,.7);
+    --border:rgba(255,255,255,.08); --border-hover:rgba(99,102,241,.4);
+    --primary:#6366f1; --primary-dark:#4f46e5; --accent:#38bdf8; --green:#10b981;
+    --text:#f8fafc; --muted:#94a3b8; --dim:#64748b;
+    --r-sm:8px; --r-md:12px; --r-lg:18px; --r-full:9999px;
+    --sans:'Inter',system-ui,-apple-system,sans-serif;
+    --display:'Space Grotesk',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  body[dir="ltr"]{text-align:left}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(7,10,18,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+  .brand{font-family:var(--display);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .brand span{color:var(--primary)}
+  .navlinks{display:flex;align-items:center;gap:18px;font-size:.9rem;color:var(--muted)}
+  .navlinks a:hover{color:var(--text)}
+  .lang{border:1px solid var(--border);border-radius:var(--r-full);background:transparent;color:var(--muted);font:inherit;font-size:.82rem;padding:6px 14px;cursor:pointer}
+  .lang:hover{border-color:var(--border-hover);color:var(--text)}
+  .hero{padding:72px 0 40px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--accent);border:1px solid rgba(56,189,248,.28);background:rgba(56,189,248,.07);border-radius:var(--r-full);padding:6px 14px;margin-bottom:22px}
+  h1{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.2;letter-spacing:-.02em;max-width:20ch}
+  .lede{margin-top:18px;color:var(--muted);font-size:1.06rem;max-width:60ch}
+  .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding:14px 0 20px}
+  .card{background:var(--surface-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px;display:flex;flex-direction:column;gap:16px;transition:border-color .25s,transform .25s}
+  .card:hover{border-color:var(--border-hover);transform:translateY(-3px)}
+  .card h2{font-family:var(--display);font-size:1.22rem;font-weight:700;letter-spacing:-.01em}
+  .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price b{font-family:var(--display);font-size:1.9rem;font-weight:800;letter-spacing:-.02em}
+  .price small{color:var(--dim);font-size:.85rem}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0}
+  .facts div span{display:block;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+  .facts div b{font-size:.92rem;font-weight:600}
+  ul.gets{list-style:none;display:grid;gap:9px;font-size:.94rem;color:var(--muted)}
+  ul.gets li{position:relative;padding-inline-start:22px}
+  ul.gets li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--green)}
+  .not{border-top:1px dashed var(--border);padding-top:12px;font-size:.86rem;color:var(--dim)}
+  .note{margin:26px 0 0;background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.24);border-radius:var(--r-md);padding:18px 20px;font-size:.95rem;color:var(--muted)}
+  .note b{color:var(--text)}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:38px 0 8px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:var(--r-full);padding:13px 24px;font-weight:600;font-size:.95rem;transition:all .25s}
+  .btn-primary{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;box-shadow:0 10px 30px rgba(99,102,241,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(99,102,241,.38)}
+  .btn-ghost{border:1px solid var(--border);color:var(--muted)}
+  .btn-ghost:hover{border-color:var(--border-hover);color:var(--text)}
+  footer{border-top:1px solid var(--border);margin-top:56px;padding:26px 0 40px;color:var(--dim);font-size:.86rem}
+  .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="https://ziadtaham.github.io/ziad-taha-portfolio/">Ziad<span>.</span>Taha</a>
+    <nav class="navlinks">
+      <a href="https://ziadtaham.github.io/ziad-taha-portfolio/" data-l="ar">البورتفوليو</a>
+      <a href="https://ziadtaham.github.io/ziad-taha-portfolio/" data-l="en" hidden>Portfolio</a>
+      <a href="https://ziadtaham.github.io/shop/" data-l="ar">المتجر</a>
+      <a href="https://ziadtaham.github.io/shop/" data-l="en" hidden>Shop</a>
+      <button class="lang" id="langBtn" type="button">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker" data-l="ar">سعر ثابت · نطاق محدد · مدة تسليم</div>
+    <div class="kicker" data-l="en" hidden>Fixed price · Fixed scope · Fixed delivery</div>
+    <h1 data-l="ar">تلات خدمات، سعرها مكتوب، ومدة تسليمها مكتوبة.</h1>
+    <h1 data-l="en" hidden>Three services. The price is written. The delivery time is written.</h1>
+    <p class="lede" data-l="ar">شغل بناء بأسعار بالجنيه المصري، لمتجر أو عيادة أو صفحة محتاجة تتحل. كل خدمة ليها اللي بتاخده واللي مش داخل، مفيش سعر بالساعة ومفيش مفاجآت في الفاتورة.</p>
+    <p class="lede" data-l="en" hidden>Build work priced in Egyptian pounds, for a store, a clinic, or a page that needs fixing. Each service lists what you get and what is not included. No hourly rate, no surprise on the invoice.</p>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2 data-l="ar">إصلاح سرعة الصفحة</h2>
+      <h2 data-l="en" hidden>Page speed fix</h2>
+      <div class="price"><b>2,500</b><small data-l="ar">جنيه مصري</small><small data-l="en" hidden>EGP</small></div>
+      <div class="facts">
+        <div><span data-l="ar">المدة</span><span data-l="en" hidden>Delivery</span><b data-l="ar">48 ساعة</b><b data-l="en" hidden>48 hours</b></div>
+        <div><span data-l="ar">لمين</span><span data-l="en" hidden>For</span><b data-l="ar">صفحة بطيئة</b><b data-l="en" hidden>A slow page</b></div>
+      </div>
+      <ul class="gets">
+        <li data-l="ar">قياس قبل وبعد بالأرقام، والتقرير عندك</li>
+        <li data-l="en" hidden>Before and after numbers, with the report handed to you</li>
+        <li data-l="ar">ضغط الصور وتحميل اللي مش محتاج تحميل</li>
+        <li data-l="en" hidden>Images compressed, and nothing loaded that does not need to be</li>
+        <li data-l="ar">إصلاح الروابط والصور المكسورة</li>
+        <li data-l="en" hidden>Broken links and images fixed</li>
+      </ul>
+      <p class="not" data-l="ar">مش داخل: تصميم جديد، أو ميزات جديدة، أو كتابة محتوى.</p>
+      <p class="not" data-l="en" hidden>Not included: a redesign, new features, or writing copy.</p>
+    </article>
+
+    <article class="card">
+      <h2 data-l="ar">صفحة حجز</h2>
+      <h2 data-l="en" hidden>Booking page</h2>
+      <div class="price"><b>4,500</b><small data-l="ar">جنيه مصري</small><small data-l="en" hidden>EGP</small></div>
+      <div class="facts">
+        <div><span data-l="ar">المدة</span><span data-l="en" hidden>Delivery</span><b data-l="ar">4 أيام</b><b data-l="en" hidden>4 days</b></div>
+        <div><span data-l="ar">لمين</span><span data-l="en" hidden>For</span><b data-l="ar">عيادة أو متجر</b><b data-l="en" hidden>A clinic or store</b></div>
+      </div>
+      <ul class="gets">
+        <li data-l="ar">صفحة حجز واحدة، سريعة، وتشتغل على الموبايل</li>
+        <li data-l="en" hidden>One booking page, fast, and working on a phone</li>
+        <li data-l="ar">الحجز يوصلك على واتساب أو إيميل فورًا</li>
+        <li data-l="en" hidden>The booking reaches you on WhatsApp or email immediately</li>
+        <li data-l="ar">ملفات الصفحة عندك، ومفيش سيرفر شهري مطلوب</li>
+        <li data-l="en" hidden>The page files are yours, with no monthly server needed</li>
+      </ul>
+      <p class="not" data-l="ar">مش داخل: نظام مواعيد كامل بحسابات وأطباء، أو ربط ببرنامج تاني.</p>
+      <p class="not" data-l="en" hidden>Not included: a full appointment system with accounts and staff, or an integration with another program.</p>
+    </article>
+
+    <article class="card">
+      <h2 data-l="ar">صيانة شهرية</h2>
+      <h2 data-l="en" hidden>Monthly maintenance</h2>
+      <div class="price"><b>1,800</b><small data-l="ar">جنيه في الشهر</small><small data-l="en" hidden>EGP per month</small></div>
+      <div class="facts">
+        <div><span data-l="ar">المدة</span><span data-l="en" hidden>Term</span><b data-l="ar">شهرية، توقف في أي شهر</b><b data-l="en" hidden>Monthly, cancel any month</b></div>
+        <div><span data-l="ar">لمين</span><span data-l="en" hidden>For</span><b data-l="ar">موقع شغال</b><b data-l="en" hidden>A live site</b></div>
+      </div>
+      <ul class="gets">
+        <li data-l="ar">فحص سرعة شهري بالأرقام، والتقرير عندك</li>
+        <li data-l="en" hidden>A monthly speed check with numbers, and the report is yours</li>
+        <li data-l="ar">إصلاح الأعطال اللي بتظهر خلال الشهر</li>
+        <li data-l="en" hidden>Faults that appear during the month get fixed</li>
+        <li data-l="ar">صفحة حملة واحدة كل شهر، وتعديلات صغيرة على الموجود</li>
+        <li data-l="en" hidden>One campaign page a month, plus small edits to what exists</li>
+      </ul>
+      <p class="not" data-l="ar">مش داخل: ميزات جديدة كبيرة، أو إعادة تصميم، أو شغل على أكتر من موقع.</p>
+      <p class="not" data-l="en" hidden>Not included: large new features, a redesign, or work across more than one site.</p>
+    </article>
+  </section>
+
+  <p class="note" data-l="ar"><b>الأسعار هنا بالجنيه المصري لشغل البناء.</b> المنتجات الجاهزة بأسعار بالدولار على <a href="https://ziadtaham.github.io/shop/" style="color:var(--accent)">صفحة المتجر</a>: حقائب عروض الأسعار، وإعداد متجر سلة، وتخصيص قالب سلة، وإعداد جسر زاتكا. الحاجتين مختلفتين ومش بديلين لبعض.</p>
+  <p class="note" data-l="en" hidden><b>The prices here are in Egyptian pounds, for build work.</b> The ready-made items are priced in dollars on the <a href="https://ziadtaham.github.io/shop/" style="color:var(--accent)">shop page</a>: the proposal kits, Salla store setup, Salla theme customisation, and the ZATCA bridge. They are different things and they are not substitutes for each other.</p>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://ziadtaham.github.io/ziad-taha-portfolio/#contact" data-l="ar">كلّمني عن الخدمة</a>
+    <a class="btn btn-primary" href="https://ziadtaham.github.io/ziad-taha-portfolio/#contact" data-l="en" hidden>Talk to me about one of these</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span data-l="ar">زياد طه — الإسكندرية، مصر</span>
+    <span data-l="en" hidden>Ziad Taha — Alexandria, Egypt</span>
+    <span data-l="ar">أسعار بالجنيه المصري · الدفع على مرحلتين</span>
+    <span data-l="en" hidden>Prices in EGP · payment in two stages</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var btn=document.getElementById('langBtn');
+    var ar=document.querySelectorAll('[data-l="ar"]'), en=document.querySelectorAll('[data-l="en"]');
+    var lang='ar';
+    function apply(){
+      document.documentElement.lang=lang;
+      document.documentElement.dir = lang==='ar' ? 'rtl' : 'ltr';
+      ar.forEach(function(n){n.hidden = lang!=='ar';});
+      en.forEach(function(n){n.hidden = lang!=='en';});
+      btn.textContent = lang==='ar' ? 'EN' : 'AR';
+    }
+    btn.addEventListener('click',function(){ lang = lang==='ar' ? 'en' : 'ar'; apply(); });
+    apply();
+  })();
+</script>
+</body>
+</html>
