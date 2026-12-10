@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayt — local build walkthrough</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A 50-second screen recording of Bayt running on a local machine. Synthetic data, no deployment, no live WhatsApp, no payment.">
+<style>
+:root{--bg:#0A0B0C;--line:#24262A;--ink:#F2F0EC;--mut:#9AA0A6;--gold:#C9A55A;--teal:#3FBFB0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:17px}
+main{max-width:880px;margin:0 auto;padding:56px 22px 80px}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;letter-spacing:.16em;color:var(--gold);margin:0 0 18px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lede{color:var(--mut);font-size:17px;margin:0 0 30px;max-width:64ch}
+.lede code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);font-size:15px}
+video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:6px}
+.meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--mut);margin:12px 0 0;letter-spacing:.02em}
+h2{font-size:19px;margin:44px 0 12px;letter-spacing:.01em}
+h2 span{color:var(--teal)}
+ol,ul{margin:0;padding-left:22px}
+li{margin:0 0 9px;color:var(--ink)}
+li span.n{color:var(--mut)}
+.foot{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">BAYT / LOCAL BUILD</p>
+  <h1>A 50-second run through the local build</h1>
+  <p class="lede">This is a screen recording of Bayt running on a local machine, built from merged main <code>8941bac</code>. Every record on screen is synthetic. Nothing here is deployed, and no client data is involved.</p>
+
+  <video controls preload="metadata" playsinline width="1600" height="900" src="bayt-local-demo.mp4">
+    Your browser cannot play this video. <a href="bayt-local-demo.mp4">Download the mp4</a>.
+  </video>
+  <p class="meta">00:50.48 &middot; 1600&times;900 &middot; 928 KB &middot; H.264</p>
+
+  <h2>What the recording shows</h2>
+  <ol>
+    <li>Fresh local services: 17 PostgreSQL migrations applied, synthetic seed loaded, database and Redis both ready.</li>
+    <li>Solo signup, then a lead submitted with a blank name and rejected by validation.</li>
+    <li>The same lead submitted with a name, created with HTTP 201.</li>
+    <li>A browser reload, and the lead is still there.</li>
+    <li>A broker redirected out of agency setup back to the broker workspace.</li>
+  </ol>
+
+  <h2>What it does not show</h2>
+  <ul>
+    <li><span class="n">No deployment.</span> This is a local process on one machine.</li>
+    <li><span class="n">No client data.</span> Every lead, price and name in the recording was seeded for the test.</li>
+    <li><span class="n">No live WhatsApp.</span> The adapter was exercised against a local test provider; at the test limit it returns 429. No message left the machine.</li>
+    <li><span class="n">No payment.</span> No checkout ran and no money moved.</li>
+    <li><span class="n">Not everything.</span> The login-role matrix, cross-role inheritance, backup and restore, agency invite, install, checkout, lead ads, payslips, e-contracts and the calculators are outside this recording. The pricing on screen is a seeded figure, not a quote.</li>
+  </ul>
+
+  <p class="foot">Recorded from the same source commit as the automated checks: the RBAC suite reported 4 passed, 0 failed, 0 skipped. This page documents a local build. It is not a product launch and not a client demo.</p>
+</main>
+</body>
+</html>
