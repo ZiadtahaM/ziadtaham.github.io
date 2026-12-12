@@ -26,13 +26,17 @@ button{width:100%;height:52px;margin-top:12px;border:0;border-radius:10px;backgr
 <body>
 <main class="page">
   <h1>الشيت اللي بتاخده للعميل قبل ما تسعّر.</h1>
-  <p class="lead">ورقة واحدة فيها ١٢ سؤال: مين صاحب القرار، والميزانية، والموعد، وإيه اللي العميل متوقعه. تملأها معاه في نص ساعة، فتسعّر وأنت عارف، مش بتخمّن.</p>
-  <form id="f">
-    <label for="email">البريد الإلكتروني</label>
-    <input id="email" name="email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required>
+  <p class="lead">ورقة واحدة فيها ٨ أسئلة: مين صاحب القرار، والميزانية، والموعد، وإيه اللي العميل متوقعه. تملأها معاه في نص ساعة، فتسعّر وأنت عارف، مش بتخمّن.</p>
+
+  <form id="f" action="" method="post">
+    <div id="field">
+      <label for="email">الإيميل</label>
+      <input id="email" name="email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required>
+    </div>
     <button type="submit" id="b">ابعتلي الشيت</button>
-    <p class="fine">PDF وWord. الملف بيوصلك على إيميلك، ومعاه ورقة تانية عن الـ١١ مستند.</p>
+    <p class="fine" id="fine">PDF وWord. التحميل بيبدأ على طول بعد ما تبعت.</p>
   </form>
+
   <section class="paid">
     <h2>عُدّة المستقل كاملة — ١١ مستند بـ٢٧ دولار</h2>
     <p>نفس الشيت، ومعاه العقود والفواتير ورسايل العميل اللي بتكتبها من الصفر كل مرة.</p>
@@ -41,21 +45,34 @@ button{width:100%;height:52px;margin-top:12px;border:0;border-radius:10px;backgr
 </main>
 <script>
 (function(){
-  var FREE_URL = "";
-  var ENDPOINT = "";
-  var f=document.getElementById('f'), b=document.getElementById('b');
+  var FREE_URL = "free-sheet.zip";
+  var ENDPOINT = "https://formsubmit.co/ajax/ziad.taha3456@gmail.com";
+  var f = document.getElementById('f'), b = document.getElementById('b'),
+      field = document.getElementById('field'), input = document.getElementById('email'),
+      fine = document.getElementById('fine');
+
+  if (!ENDPOINT && FREE_URL) {
+    field.style.display = 'none';
+    input.required = false;
+    b.textContent = 'نزّل الشيت';
+    fine.textContent = 'PDF وWord. التحميل بيبدأ على طول، من غير تسجيل.';
+  }
+
   f.addEventListener('submit', function(e){
     e.preventDefault();
-    var email=document.getElementById('email').value;
-    if(email.indexOf('@')<0) return;
-    if(ENDPOINT){
-      b.disabled=true; b.textContent='لحظة…';
-      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,page:'free-sheet',minute:new Date().toISOString()})})
-      .then(function(r){ if(!r.ok) throw 0; f.innerHTML='<p class="done">تم. الشيت جاهز.</p><p class="fine"><a href="'+FREE_URL+'">نزّل الشيت</a></p>'; })
-      .catch(function(){ b.disabled=false; b.textContent='ابعتلي الشيت'; alert('مش راضي يتبعت دلوقتي. جرّب تاني.'); });
+    if (ENDPOINT) {
+      var email = input.value.trim();
+      if (email.indexOf('@') < 0) { input.focus(); return; }
+      try {
+        fetch(ENDPOINT, {method:'POST', keepalive:true,
+          headers:{'Content-Type':'application/json','Accept':'application/json'},
+          body: JSON.stringify({email:email, page:'free-sheet', _subject:'Free sheet download',
+            _template:'table', _captcha:'false'})});
+      } catch (err) {}
+      window.location.href = FREE_URL;
       return;
     }
-    if(FREE_URL){ window.location.href=FREE_URL; return; }
+    if (FREE_URL) { window.location.href = FREE_URL; return; }
     alert('التحميل مش متوصل لسه.');
   });
 })();
