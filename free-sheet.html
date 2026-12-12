@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شيت استكشاف العميل مجاناً</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#14181f;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.65}
+.page{max-width:560px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:26px;line-height:1.35;margin:0 0 12px;letter-spacing:-.2px}
+.lead{font-size:16px;color:#4a5260;margin:0 0 24px}
+label{display:block;font-size:14px;color:#4a5260;margin-bottom:6px}
+input{width:100%;height:52px;padding:0 14px;font-size:17px;border:1px solid #ccd2db;border-radius:10px;text-align:left;color:#14181f;background:#fff}
+input:focus{outline:none;border-color:#14181f}
+button{width:100%;height:52px;margin-top:12px;border:0;border-radius:10px;background:#14181f;color:#fff;font-size:17px;font-weight:600;cursor:pointer}
+.fine{margin:10px 0 0;font-size:13px;color:#6b7381}
+.paid{margin-top:36px;padding-top:24px;border-top:1px solid #e5e8ee}
+.paid h2{font-size:18px;margin:0 0 8px;line-height:1.45}
+.paid p{font-size:15px;color:#4a5260;margin:0 0 12px}
+.paid a{font-size:16px;color:#14181f;text-underline-offset:3px}
+.done{font-size:17px;font-weight:600;margin:0}
+@media(max-width:420px){.page{padding:24px 16px 40px}h1{font-size:23px}.lead{font-size:15px}}
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>الشيت اللي بتاخده للعميل قبل ما تسعّر.</h1>
+  <p class="lead">ورقة واحدة فيها ١٢ سؤال: مين صاحب القرار، والميزانية، والموعد، وإيه اللي العميل متوقعه. تملأها معاه في نص ساعة، فتسعّر وأنت عارف، مش بتخمّن.</p>
+  <form id="f">
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" name="email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required>
+    <button type="submit" id="b">ابعتلي الشيت</button>
+    <p class="fine">PDF وWord. الملف بيوصلك على إيميلك، ومعاه ورقة تانية عن الـ١١ مستند.</p>
+  </form>
+  <section class="paid">
+    <h2>عُدّة المستقل كاملة — ١١ مستند بـ٢٧ دولار</h2>
+    <p>نفس الشيت، ومعاه العقود والفواتير ورسايل العميل اللي بتكتبها من الصفر كل مرة.</p>
+    <a href="https://whop.com/ziad-taha-freelance-kits/proposal-kit-egypt/">شوف الـ١١ مستند</a>
+  </section>
+</main>
+<script>
+(function(){
+  var FREE_URL = "";
+  var ENDPOINT = "";
+  var f=document.getElementById('f'), b=document.getElementById('b');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email=document.getElementById('email').value;
+    if(email.indexOf('@')<0) return;
+    if(ENDPOINT){
+      b.disabled=true; b.textContent='لحظة…';
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,page:'free-sheet',minute:new Date().toISOString()})})
+      .then(function(r){ if(!r.ok) throw 0; f.innerHTML='<p class="done">تم. الشيت جاهز.</p><p class="fine"><a href="'+FREE_URL+'">نزّل الشيت</a></p>'; })
+      .catch(function(){ b.disabled=false; b.textContent='ابعتلي الشيت'; alert('مش راضي يتبعت دلوقتي. جرّب تاني.'); });
+      return;
+    }
+    if(FREE_URL){ window.location.href=FREE_URL; return; }
+    alert('التحميل مش متوصل لسه.');
+  });
+})();
+</script>
+</body>
+</html>
