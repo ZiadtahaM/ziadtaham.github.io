@@ -235,17 +235,11 @@ footer p{margin:0 0 6px}
     var el=document.getElementById('lead-email');
     var email=(el.value||'').trim();
     if(email.indexOf('@')<0){ el.focus(); return; }
-    var auto = 'أهلاً، معاك زياد.\n\n'
-      + 'دي ورقة استكشاف العميل، PDF وWord:\n'
-      + 'https://ziadtaham.github.io/store/urqat-istikshaf.zip\n\n'
-      + 'وصفحة الأسئلة السبعة اللي تسألها قبل ما تقبل أي مشروع:\n'
-      + 'https://ziadtaham.github.io/bio/v3/checklist.html\n\n'
-      + 'اتفضل، وأي حاجة مش واضحة اكتبلي.';
     var note=document.getElementById('leadnote');
     if(note){ note.textContent='لحظة…'; note.style.color=''; }
     fetch('https://formsubmit.co/ajax/e303a01b57e2b64fca0c518440b724c7',{method:'POST',keepalive:true,
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({email:email,page:'store',_subject:'Store free sheet request',_template:'table',_captcha:'false',_autoresponse:auto})})
+      body:JSON.stringify({email:email,page:'store',_subject:'Store free sheet request',_template:'table',_captcha:'false'})})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){ if(j && j.success === 'false') throw 0;
         f.innerHTML='<p style="margin:0;font-weight:600;line-height:1.9">وصلني إيميلك. صفحة الأسئلة السبعة اللي تسألها قبل ما تقبل أي مشروع موجودة هنا: <a href="https://ziadtaham.github.io/bio/v3/checklist.html" style="color:#14181f;text-decoration:underline">صفحة الأسئلة السبعة</a></p>'; })
