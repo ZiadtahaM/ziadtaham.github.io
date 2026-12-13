@@ -88,6 +88,7 @@ footer p{margin:0 0 6px}
         <label for="lead-email" style="font-size:14px">إيميلك</label>
         <input id="lead-email" type="email" inputmode="email" dir="ltr" autocomplete="email" placeholder="name@example.com" required style="flex:1 1 220px;min-width:180px;height:44px;padding:0 12px;font-size:16px;border:1px solid #ccd2db;border-radius:8px">
         <button type="submit" style="height:44px;padding:0 18px;border:0;border-radius:8px;background:#14181f;color:#fff;font-size:15px;font-weight:600;cursor:pointer">ابعتلي الورقة</button>
+        <span id="leadnote" style="font-size:14px;color:#4a5260"></span>
       </form>
     </div>
   </div>
@@ -234,12 +235,21 @@ footer p{margin:0 0 6px}
     var el=document.getElementById('lead-email');
     var email=(el.value||'').trim();
     if(email.indexOf('@')<0){ el.focus(); return; }
-    try{
-      fetch('https://formsubmit.co/ajax/e303a01b57e2b64fca0c518440b724c7',{method:'POST',keepalive:true,
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({email:email,page:'store',_subject:'Store free sheet request',_template:'table',_captcha:'false'})});
-    }catch(err){}
-    f.innerHTML='<p style="margin:0;font-weight:600">وصلني إيميلك. هبعتلك الورقة والصفحة.</p>';
+    var auto = 'أهلاً، معاك زياد.\n\n'
+      + 'دي ورقة استكشاف العميل، PDF وWord:\n'
+      + 'https://ziadtaham.github.io/store/urqat-istikshaf.zip\n\n'
+      + 'وصفحة الأسئلة السبعة اللي تسألها قبل ما تقبل أي مشروع:\n'
+      + 'https://ziadtaham.github.io/bio/v3/checklist.html\n\n'
+      + 'اتفضل، وأي حاجة مش واضحة اكتبلي.';
+    var note=document.getElementById('leadnote');
+    if(note){ note.textContent='لحظة…'; note.style.color=''; }
+    fetch('https://formsubmit.co/ajax/e303a01b57e2b64fca0c518440b724c7',{method:'POST',keepalive:true,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({email:email,page:'store',_subject:'Store free sheet request',_template:'table',_captcha:'false',_autoresponse:auto})})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(j){ if(j && j.success === 'false') throw 0;
+        f.innerHTML='<p style="margin:0;font-weight:600">وصلني إيميلك. هبعتلك الورقة والصفحة.</p>'; })
+      .catch(function(){ if(note){ note.textContent='مقدرتش أبعت، جرّب تاني.'; note.style.color='#b91c1c'; } });
   });
 })();
 </script>
