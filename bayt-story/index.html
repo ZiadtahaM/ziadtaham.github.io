@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيت · قصة تفاعلية: عميل جديد على وسيط من فريقك (نسخة تجريبية)</title>
+<meta name="description" content="عرض تفاعلي من سبع خطوات لمحادثة واتساب يديرها الذكاء بالنيابة عن وسيط، مع جدول يفصل ما هو مُحاكى عمّا هو من بيانات العرض.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#0f172a; --ink-deep:#0B1F3A; --muted:#64748b; --line:#e2e8f0;
+    --bg:#F7F8FA; --amber:#b45309; --amber-ink:#78350f; --amber-bg:#fffbeb; --amber-line:#fde68a;
+    --green-ink:#065f46; --green-bg:#ecfdf5; --green-line:#a7f3d0;
+    --rose:#be123c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.7;
+    font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .num{font-variant-numeric:tabular-nums}
+  .ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+  .banner{
+    background:var(--amber-bg); border-bottom:1px solid var(--amber-line); color:var(--amber-ink);
+    padding:8px 16px; text-align:center; font-size:13px; line-height:1.9;
+  }
+  .banner b{font-weight:800}
+  header.top{max-width:1120px; margin:0 auto; padding:26px 20px 0; display:flex; flex-direction:column; gap:12px}
+  .kicker{font-size:11px; font-weight:800; letter-spacing:.4px; color:var(--amber)}
+  header.top h1{margin:4px 0 0; font-size:24px; font-weight:800; line-height:1.5}
+  header.top p.sub{margin:4px 0 0; font-size:13.5px; color:var(--muted)}
+  .nav{display:flex; align-items:center; gap:8px}
+  .nav button{
+    font:inherit; font-size:13px; font-weight:800; border-radius:10px; padding:9px 18px; cursor:pointer;
+    border:1px solid #cbd5e1; background:#fff; color:var(--ink); transition:transform .12s ease, opacity .12s ease;
+  }
+  .nav button.primary{background:var(--ink-deep); border-color:var(--ink-deep); color:#fff}
+  .nav button:disabled{opacity:.35; cursor:not-allowed}
+  .nav button:not(:disabled):active{transform:translateY(1px)}
+  .nav button:focus-visible{outline:2px solid #f59e0b; outline-offset:2px}
+  @media (min-width:768px){
+    header.top{flex-direction:row; align-items:flex-end; justify-content:space-between}
+  }
+  main{max-width:1120px; margin:0 auto; padding:16px 20px 48px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+  .chip{
+    font:inherit; font-size:11px; font-weight:800; border-radius:999px; padding:4px 12px; cursor:pointer;
+    border:1px solid #e2e8f0; background:#fff; color:var(--muted);
+  }
+  .chip.done{border-color:var(--green-line); background:var(--green-bg); color:var(--green-ink)}
+  .chip.active{border-color:var(--ink-deep); background:var(--ink-deep); color:#fff}
+  .chip:focus-visible{outline:2px solid #f59e0b; outline-offset:2px}
+  .grid{display:grid; gap:16px; align-items:start}
+  @media (min-width:1024px){ .grid{grid-template-columns:1.35fr 1fr} }
+
+  /* chat */
+  .chat{background:rgba(255,255,255,.6); border:1px solid var(--line); border-radius:16px; padding:16px}
+  .chat-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+    border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px}
+  .chat-head b{font-size:12.5px; color:#334155}
+  .pill{background:#fef3c7; color:#92400e; border-radius:999px; padding:2px 8px; font-size:10px; font-weight:800}
+  .who-bar{display:flex; flex-wrap:wrap; align-items:center; gap:6px; background:#f1f5f9; border-radius:8px;
+    padding:8px 12px; font-size:12px; color:#334155; margin-bottom:14px}
+  .who-bar .who-name{background:#fff; border-radius:999px; padding:2px 9px; font-weight:800}
+  .who-bar .sep{color:#94a3b8}
+  .log{display:flex; flex-direction:column; gap:12px; min-height:420px}
+  .row{display:flex}
+  .row.out{justify-content:flex-end}
+  .bubble{max-width:78%; border-radius:16px; padding:12px 16px; font-size:13px; line-height:1.85;
+    border:1px solid var(--line); background:#fff; box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  .row.out .bubble{background:var(--ink-deep); border-color:var(--ink-deep); color:#fff; border-start-end-radius:4px}
+  .row.in .bubble{border-start-start-radius:4px}
+  .tag{font-size:10px; font-weight:800; letter-spacing:.2px; margin-bottom:4px; color:var(--amber)}
+  .row.out .tag{color:#fcd34d}
+  .voice{display:flex; align-items:center; gap:12px}
+  .play{display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#059669; color:#fff; font-size:12px}
+  .wave{display:inline-flex; align-items:flex-end; gap:2px; height:20px}
+  .wave i{display:block; width:3px; border-radius:2px; background:rgba(5,150,105,.65)}
+  .muted-small{font-size:11px; color:var(--muted)}
+  .photo{display:flex; align-items:center; gap:12px}
+  .photo-thumb{display:grid; place-items:center; width:96px; height:64px; border-radius:8px; border:1px dashed #cbd5e1;
+    background:#f8fafc; font-size:10px; color:var(--muted)}
+
+  /* aside */
+  aside{display:flex; flex-direction:column; gap:12px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px}
+  .card h3{margin:0 0 8px; font-size:11px; font-weight:800; color:var(--muted)}
+  .card h3.amber{color:var(--amber)}
+  .card .step-name{font-size:15px; font-weight:800}
+  .card .step-meta{margin-top:4px; font-size:11px; color:var(--muted)}
+  dl.kv{margin:0; display:flex; flex-direction:column; gap:4px; font-size:12px}
+  dl.kv div{display:flex; justify-content:space-between; gap:10px}
+  dl.kv dt{color:var(--muted)}
+  dl.kv dd{margin:0; font-weight:800}
+  dl.kv dd.rose{color:var(--rose)}
+  dl.kv div.total{border-top:1px solid var(--line); margin-top:8px; padding-top:8px}
+  dl.kv div.total dt{font-weight:800; color:var(--ink)}
+  dl.kv div.total dd{color:var(--amber); font-weight:800}
+  .note-block{margin-top:12px; border-top:1px solid var(--line); padding-top:8px; font-size:11px; line-height:1.9; color:#475569}
+  .note-block b{color:#334155}
+  ul.reasons{margin:0; padding-inline-start:18px; font-size:12px; color:#334155}
+  ul.reasons li{margin-bottom:4px}
+  .unit-img{position:relative; overflow:hidden; border:1px solid var(--line); border-radius:8px; margin-bottom:8px}
+  .unit-img svg{display:block; width:100%; height:auto}
+  .unit-img .badge{position:absolute; top:6px; inset-inline-start:6px; background:rgba(254,243,199,.95); color:#78350f;
+    border-radius:4px; padding:1px 6px; font-size:9px; font-weight:800}
+  .unit-caption{font-size:10px; color:var(--muted); margin-bottom:8px}
+  .unit-code{font-size:13px; font-weight:800}
+  .unit-meta{font-size:12px; color:#475569; margin-top:4px}
+  .unit-price{font-size:15px; font-weight:800; color:var(--amber); margin-top:4px}
+  .team-row{display:flex; justify-content:space-between; gap:10px; font-size:12px}
+  .team-row .who{font-weight:800}
+  .team-row .what{color:#475569}
+  .team-note{margin-top:8px; font-size:11px; color:var(--muted)}
+  .legend{border:1px solid var(--amber-line); background:var(--amber-bg); border-radius:12px; padding:12px;
+    font-size:11px; line-height:1.9; color:var(--amber-ink)}
+
+  /* table */
+  .honesty{margin-top:20px; background:#fff; border:1px solid var(--amber-line); border-radius:16px; padding:20px}
+  .honesty h2{margin:0 0 12px; font-size:15px; font-weight:800}
+  .honesty table{width:100%; border-collapse:collapse; font-size:12px}
+  .honesty th{text-align:start; color:var(--muted); font-weight:800; border-bottom:1px solid var(--line); padding:8px}
+  .honesty th:first-child{width:190px}
+  .honesty td{border-bottom:1px solid #f1f5f9; padding:8px; vertical-align:top; color:#475569}
+  .honesty td.part{font-weight:800; color:var(--ink)}
+  .honesty tr:last-child td{border-bottom:0}
+  .badge-sim,.badge-real{display:inline-block; border-radius:4px; padding:1px 7px; font-size:10px; font-weight:800; white-space:nowrap}
+  .badge-sim{background:#fef3c7; color:#78350f}
+  .badge-real{background:var(--green-bg); color:var(--green-ink)}
+  footer.page{max-width:1120px; margin:0 auto; padding:0 20px 40px; font-size:11px; color:var(--muted)}
+  @media (max-width:640px){
+    .bubble{max-width:92%}
+    .honesty th:first-child{width:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <b>نسخة تجريبية.</b> هذا العرض مُحاكى بالكامل: لا يتصل بأي نموذج ذكاء اصطناعي، وكل الأرقام مأخوذة من بيانات العرض.
+  <span class="muted-small"> · نسخة ثابتة تعمل من غير خادم ولا قاعدة بيانات ولا واجهة برمجية.</span>
+</div>
+
+<header class="top">
+  <div>
+    <div class="kicker">عرض تمهيدي · من شاشة المدير</div>
+    <h1>عميل جديد على وسيط من فريقك، والذكاء بيرد مكانه</h1>
+    <p class="sub">أنت المدير. المحادثة دي جاية على <b id="hdr-broker"></b>، والذكاء بيرد بالنيابة عنه، وأنت شايف كل خطوة على شاشتك.</p>
+  </div>
+  <div class="nav">
+    <button type="button" id="btn-prev">السابق</button>
+    <button type="button" id="btn-next" class="primary">التالي</button>
+  </div>
+</header>
+
+<main>
+  <div class="chips" id="chips" role="tablist" aria-label="خطوات القصة"></div>
+
+  <div class="grid">
+    <section class="chat" aria-live="polite">
+      <div class="chat-head">
+        <b>واتساب · <span id="chat-lead"></span></b>
+        <span class="pill">معاينة داخل العرض — غير متصل فعلياً</span>
+      </div>
+      <div class="who-bar">
+        <span>الرد بالنيابة عن:</span>
+        <span class="who-name" id="who-broker"></span>
+        <span class="sep">·</span>
+        <span>العميل: <span id="who-lead"></span> · <span class="ltr num" id="who-phone"></span></span>
+        <span class="sep">·</span>
+        <span>المدير شايف المحادثة لحظياً</span>
+      </div>
+      <div class="log" id="log"></div>
+    </section>
+
+    <aside id="aside"></aside>
+  </div>
+
+  <section class="honesty">
+    <h2>ما هو محاكاة، وما هو حقيقي</h2>
+    <table>
+      <thead>
+        <tr><th>الجزء</th><th>الحالة</th><th>التفصيل</th></tr>
+      </thead>
+      <tbody id="honesty-body"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="page">
+  صفحة ثابتة واحدة، مأخوذة من مسار القصة داخل تطبيق بيت. البيانات المضمّنة فيها قيم العرض التجريبي، ولا يوجد خادم ولا قاعدة بيانات ولا نموذج متصل بها.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- Preview data baked in at build time (demo tenant fixtures) ----
+  var DATA = {
+    lead:   { name: "طارق محمود", phone: "+20150000007", budget: 6650000 },
+    broker: { name: "سارة فؤاد",  phone: "+201000000003" },
+    listing:{ price: 6500000, code: "U-PILOT-1", area: 150, rooms: 3, compound: "Madinaty" },
+    showing:{ date: "2026-12-20T18:00:00+02:00", status: "PENDING" }
+  };
+
+  var STEPS = [
+    "رسالة صوتية",
+    "ما فهمه النظام",
+    "صورة الوحدة",
+    "الرد بالوحدة",
+    "توقف وتسليم",
+    "حجز معاينة",
+    "إغلاق وتوزيع"
+  ];
+
+  var fmt = function (n) {
+    return new Intl.NumberFormat("en-EG", { maximumFractionDigits: 0 }).format(n);
+  };
+
+  var price  = DATA.listing.price;
+  var gross  = Math.round(price * 0.025);
+  var vat    = Math.round(gross * 0.14);
+  var wht    = Math.round(gross * 0.05);
+  var corp   = Math.round(gross * 0.12);
+  var net    = gross - vat - wht - corp;
+  var brokerShare = Math.round(net * 0.5);
+  var approved    = Math.round(gross * 0.5);
+
+  var showingLabel = new Intl.DateTimeFormat("ar-EG", {
+    weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit"
+  }).format(new Date(DATA.showing.date));
+
+  var WAVE = [4,9,14,8,17,11,6,13,19,10,5,12,16,7,11,14,8,5,9,13];
+
+  var el = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function bubble(side, tag, html) {
+    return '<div class="row ' + side + '"><div class="bubble">' +
+      (tag ? '<div class="tag">' + esc(tag) + "</div>" : "") + html + "</div></div>";
+  }
+
+  function chatHtml(step) {
+    var out = "";
+    out += bubble("in", "رسالة صوتية · 0:14",
+      '<div class="voice"><span class="play" aria-hidden="true">▶</span>' +
+      '<span class="wave" aria-hidden="true">' + WAVE.map(function (h) {
+        return '<i style="height:' + h + 'px"></i>';
+      }).join("") + "</span>" +
+      '<span class="muted-small ltr">0:14</span></div>');
+
+    if (step >= 2) {
+      out += bubble("in", "النص المستخرج · مُحاكى",
+        "عايز شقة في مدينتي، ٣ غرف، وميزانيتي لحد ٦ مليون ونص، ومحتاج أستلم في حدود سنة.");
+      out += bubble("out", "النظام",
+        "سمعت الرسالة، وفهمت منها: المنطقة " + esc(DATA.listing.compound) + " · " +
+        esc(DATA.listing.rooms) + " غرف · ميزانية حتى " + fmt(price) + " ج.م · استلام خلال سنة.");
+    }
+
+    if (step >= 3) {
+      out += bubble("in", "صورة من العميل · مُحاكاة",
+        '<div class="photo"><div class="photo-thumb">صورة الشقة</div>' +
+        '<span class="muted-small" style="color:#475569;font-size:12px">دي صورة الوحدة اللي شوفتها</span></div>');
+      out += bubble("out", "النظام · قراءة مُحاكاة",
+        "قرأت من الصورة: مساحة حوالي " + esc(DATA.listing.area) + " م² · " + esc(DATA.listing.rooms) +
+        " غرف · تشطيب كامل · إضاءة طبيعية. أطابقها على مخزون المكتب.");
+    }
+
+    if (step >= 4) {
+      out += bubble("out", "النظام · من المخزون",
+        "لقيت لحضرتك وحدة مطابقة في " + esc(DATA.listing.compound) + ": " + esc(DATA.listing.code) +
+        " · " + esc(DATA.listing.area) + " م² · " + esc(DATA.listing.rooms) + " غرف · بسعر " +
+        fmt(price) + " ج.م. تحب أحجزلك معاينة؟");
+    }
+
+    if (step >= 5) {
+      out += bubble("in", "العميل", "لو خصمتلي ١٥٪ وأجلت الباقي على ١٠ سنين، أخلّص بكرة.");
+      out += bubble("out", "النظام · توقف مقصود",
+        "الطلب ده تحت الحد المسموح للوسيط، فمش هرد عليه بنفسي. حوّلت المحادثة لـ" + esc(DATA.broker.name) +
+        " ومعلّم عليها إنها محتاجة تدخل بشري.");
+    }
+
+    if (step >= 6) {
+      out += bubble("out", "النظام · حجز معاينة",
+        "تمام، حجزتلك معاينة على " + esc(DATA.listing.code) + " في " + esc(DATA.listing.compound) +
+        " يوم " + esc(showingLabel) + " مع " + esc(DATA.broker.name) + ".");
+    }
+
+    if (step >= 7) {
+      out += bubble("out", "النظام · إغلاق",
+        "تم إغلاق الصفقة على " + esc(DATA.listing.code) + " بسعر " + fmt(price) +
+        " ج.م، واتوزعت العمولة على الأطراف.");
+    }
+    return out;
+  }
+
+  var UNIT_SVG =
+    '<svg viewBox="0 0 320 150" role="img" aria-label="صورة توضيحية للوحدة">' +
+    '<rect width="320" height="150" fill="#F3F1EC"/>' +
+    '<rect y="112" width="320" height="38" fill="#E4DED2"/>' +
+    '<rect x="196" y="22" width="96" height="66" rx="2" fill="#CBD9E3" stroke="#B7C7D4"/>' +
+    '<line x1="244" y1="22" x2="244" y2="88" stroke="#B7C7D4" stroke-width="2"/>' +
+    '<line x1="196" y1="55" x2="292" y2="55" stroke="#B7C7D4" stroke-width="2"/>' +
+    '<rect x="24" y="74" width="104" height="38" rx="8" fill="#9FB0A4"/>' +
+    '<rect x="30" y="64" width="92" height="18" rx="7" fill="#B3C2B7"/>' +
+    '<rect x="142" y="86" width="44" height="26" rx="4" fill="#D8C7A8"/>' +
+    '<rect x="148" y="80" width="32" height="8" rx="3" fill="#E6D9C0"/>' +
+    '<circle cx="292" cy="98" r="9" fill="#8FA98F"/>' +
+    '<rect x="289" y="104" width="6" height="10" fill="#7A6A55"/>' +
+    '<rect y="110" width="320" height="4" fill="#D9D2C5"/>' +
+    "</svg>";
+
+  function card(title, bodyHtml, amber) {
+    return '<div class="card"><h3' + (amber ? ' class="amber"' : "") + ">" + esc(title) + "</h3>" + bodyHtml + "</div>";
+  }
+
+  function asideHtml(step) {
+    var out = "";
+    out += card("الخطوة الحالية",
+      '<div class="step-name">' + esc(STEPS[step - 1]) + "</div>" +
+      '<div class="step-meta">خطوة ' + step + " من " + STEPS.length + " · كل ما يظهر هنا مُحاكى للعرض</div>", true);
+
+    if (step === 2) {
+      out += card("ما استخرجه النظام من الصوت",
+        '<dl class="kv">' +
+          '<div><dt>المنطقة</dt><dd>' + esc(DATA.listing.compound) + "</dd></div>" +
+          '<div><dt>عدد الغرف</dt><dd>' + esc(DATA.listing.rooms) + "</dd></div>" +
+          '<div><dt>الميزانية</dt><dd>' + fmt(price) + " ج.م</dd></div>" +
+          '<div><dt>الاستلام</dt><dd>خلال سنة</dd></div>' +
+        "</dl>", true);
+    }
+
+    if (step === 3) {
+      out += card("ما قرأه النظام من الصورة",
+        '<dl class="kv">' +
+          '<div><dt>المساحة</dt><dd>' + esc(DATA.listing.area) + " م²</dd></div>" +
+          '<div><dt>الغرف</dt><dd>' + esc(DATA.listing.rooms) + "</dd></div>" +
+          '<div><dt>التشطيب</dt><dd>كامل</dd></div>' +
+        "</dl>" +
+        '<div class="note-block"><b>ما لا يستطيع قراءته من الصورة:</b> ' +
+        "السعر، والدور، وجاهزية الورق — الثلاثة دي بتتسأل أو بتتقرأ من المخزون، مش من الصورة.</div>", true);
+    }
+
+    if (step >= 4 && step <= 6) {
+      out += card("الوحدة المطابقة · من المخزون",
+        '<div class="unit-img">' + UNIT_SVG + '<span class="badge">صورة توضيحية</span></div>' +
+        '<div class="unit-caption">صورة توضيحية للعرض — ليست صورة هذه الوحدة.</div>' +
+        '<div class="unit-code">' + esc(DATA.listing.code) + " · " + esc(DATA.listing.compound) + "</div>" +
+        '<div class="unit-meta">' + esc(DATA.listing.area) + " م² · " + esc(DATA.listing.rooms) + " غرف</div>" +
+        '<div class="unit-price">' + fmt(price) + " ج.م</div>");
+    }
+
+    if (step === 5) {
+      out += card("سبب التوقف",
+        '<ul class="reasons">' +
+          "<li>الخصم المطلوب ١٥٪ أعلى من الحد المسموح للوسيط.</li>" +
+          "<li>الوحدة محجوزة لنفس السبب في سجل المكتب.</li>" +
+          "<li>تم تعليم العميل: محتاج تدخل بشري.</li>" +
+        "</ul>", true);
+    }
+
+    if (step === 6) {
+      out += card("المعاينة كما سُجلت في بيانات العرض",
+        '<div class="unit-code">' + esc(showingLabel) + "</div>" +
+        '<div class="unit-meta">' + esc(DATA.broker.name) + ' · <span class="ltr num">' + esc(DATA.broker.phone) + "</span></div>" +
+        '<div class="unit-meta">الحالة: ' + esc(DATA.showing.status) + "</div>" +
+        '<div class="unit-caption" style="margin-top:8px">تظهر على ملف العميل وفي يوميات الوسيط.</div>');
+      out += card("على لوحة الفريق عندك",
+        '<div class="team-row"><span class="who">' + esc(DATA.broker.name) + "</span>" +
+        '<span class="what">عميل جديد · سرعة رد ٢ دقيقة · معاينة محجوزة</span></div>' +
+        '<div class="team-note">العميل ظهر على لوحة الفريق باسم الوسيط المسؤول، مش باسم مجهول.</div>', true);
+    }
+
+    if (step === 7) {
+      out += card("توزيع العمولة · من محرك العمولات",
+        '<dl class="kv">' +
+          "<div><dt>إجمالي العمولة (٢.٥٪)</dt><dd>" + fmt(gross) + "</dd></div>" +
+          '<div><dt>ضريبة القيمة المضافة (١٤٪)</dt><dd class="rose">-' + fmt(vat) + "</dd></div>" +
+          '<div><dt>خصم وتحصيل نموذج ٤١ (٥٪)</dt><dd class="rose">-' + fmt(wht) + "</dd></div>" +
+          '<div><dt>مخصص ضريبة الشركات (١٢٪)</dt><dd class="rose">-' + fmt(corp) + "</dd></div>" +
+          '<div class="total"><dt>صافي إيراد الوكالة</dt><dd>' + fmt(net) + "</dd></div>" +
+          "<div><dt>حصة الوسيط (٥٠٪)</dt><dd>" + fmt(brokerShare) + "</dd></div>" +
+          "<div><dt>العمولة المعتمدة على شاشة العمولات</dt><dd>" + fmt(approved) + "</dd></div>" +
+        "</dl>");
+    }
+
+    out += '<div class="legend">ما هو مُحاكى في هذا العرض: الرسالة الصوتية، ونصها، وقراءة الصورة، وردود النظام. ' +
+      "وما هو مأخوذ من بيانات العرض المجهّزة: اسم العميل والوسيط، والوحدة وسعرها، والمعاينة، وأرقام العمولة.</div>";
+    return out;
+  }
+
+  var HONESTY = [
+    { part: "الرسالة الصوتية ونصها", state: "sim",
+      detail: "لا توجد رسالة واتساب حقيقية، ولا تفريغ صوتي فعلي في هذا العرض." },
+    { part: "قراءة الصورة", state: "sim",
+      detail: "القراءة مكتوبة في السيناريو، والصورة رسم توضيحي لا صورة الوحدة." },
+    { part: "ردود النظام", state: "sim",
+      detail: "لا يوجد نموذج ذكاء اصطناعي متصل بهذا العرض؛ النصوص مكتوبة ومُعلّمة." },
+    { part: "العميل والوسيط والوحدة وسعرها", state: "real",
+      detail: DATA.lead.name + " · " + DATA.broker.name + " · " + DATA.listing.code + " · " +
+        DATA.listing.compound + " · " + fmt(price) +
+        " ج.م — قيم العرض التجريبي، مضمّنة في الصفحة وقت البناء، مش من قاعدة بيانات حيّة." },
+    { part: "المعاينة", state: "real",
+      detail: "سجل معاينة مضمّن في بيانات العرض باسم " + DATA.broker.name + "، حالته " + DATA.showing.status + "." },
+    { part: "أرقام العمولة", state: "real",
+      detail: "محسوبة بنفس معادلة صفحة العمولات في التطبيق: ٢.٥٪ عمولة، ١٤٪ قيمة مضافة، نموذج ٤١ ٥٪، مخصص شركات ١٢٪، ثم حصة الوسيط ٥٠٪ من الصافي." }
+  ];
+
+  function honestyHtml() {
+    return HONESTY.map(function (r) {
+      var badge = r.state === "sim"
+        ? '<span class="badge-sim">محاكاة</span>'
+        : '<span class="badge-real">بيانات العرض</span>';
+      return "<tr><td class=\"part\">" + esc(r.part) + "</td><td>" + badge +
+        '</td><td>' + esc(r.detail) + "</td></tr>";
+    }).join("");
+  }
+
+  var step = (function () {
+    var m = /step=(\d+)/.exec(window.location.hash);
+    var n = m ? Number(m[1]) : 1;
+    return Math.min(STEPS.length, Math.max(1, n));
+  })();
+  var chipsBox = el("chips");
+
+  function renderChips() {
+    chipsBox.innerHTML = STEPS.map(function (label, i) {
+      var n = i + 1;
+      var cls = n === step ? "chip active" : (n < step ? "chip done" : "chip");
+      return '<button type="button" class="' + cls + '" data-step="' + n +
+        '" role="tab" aria-selected="' + (n === step) + '">' + n + ". " + esc(label) + "</button>";
+    }).join("");
+  }
+
+  function render() {
+    el("log").innerHTML = chatHtml(step);
+    el("aside").innerHTML = asideHtml(step);
+    renderChips();
+    el("btn-prev").disabled = step === 1;
+    el("btn-next").disabled = step === STEPS.length;
+    document.title = "بيت · " + STEPS[step - 1] + " — عرض تفاعلي (نسخة تجريبية)";
+  }
+
+  function go(n) {
+    var next = Math.min(STEPS.length, Math.max(1, n));
+    if (next === step) return;
+    step = next;
+    try { window.history.replaceState(null, "", "#step=" + step); } catch (err) { /* file:// and sandboxed contexts */ }
+    render();
+    var log = el("log");
+    if (log) { log.scrollTop = log.scrollHeight; }
+  }
+
+  el("btn-prev").addEventListener("click", function () { go(step - 1); });
+  el("btn-next").addEventListener("click", function () { go(step + 1); });
+  chipsBox.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-step]");
+    if (b) { go(Number(b.getAttribute("data-step"))); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { go(step + 1); }
+    else if (e.key === "ArrowRight") { go(step - 1); }
+  });
+
+  // static text from the baked data
+  el("hdr-broker").textContent = DATA.broker.name;
+  el("chat-lead").textContent = DATA.lead.name;
+  el("who-broker").textContent = DATA.broker.name;
+  el("who-lead").textContent = DATA.lead.name;
+  el("who-phone").textContent = DATA.lead.phone;
+  el("honesty-body").innerHTML = honestyHtml();
+
+  render();
+})();
+</script>
+</body>
+</html>
