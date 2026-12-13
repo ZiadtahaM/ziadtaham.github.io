@@ -248,7 +248,7 @@ footer p{margin:0 0 6px}
       body:JSON.stringify({email:email,page:'store',_subject:'Store free sheet request',_template:'table',_captcha:'false',_autoresponse:auto})})
       .then(function(r){ if(!r.ok) throw 0; return r.json(); })
       .then(function(j){ if(j && j.success === 'false') throw 0;
-        f.innerHTML='<p style="margin:0;font-weight:600">وصلني إيميلك. هبعتلك الورقة والصفحة.</p>'; })
+        f.innerHTML='<p style="margin:0;font-weight:600;line-height:1.9">وصلني إيميلك. صفحة الأسئلة السبعة اللي تسألها قبل ما تقبل أي مشروع موجودة هنا: <a href="https://ziadtaham.github.io/bio/v3/checklist.html" style="color:#14181f;text-decoration:underline">صفحة الأسئلة السبعة</a></p>'; })
       .catch(function(){ if(note){ note.textContent='مقدرتش أبعت، جرّب تاني.'; note.style.color='#b91c1c'; } });
   });
 })();
