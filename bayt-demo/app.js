@@ -118,7 +118,7 @@
     if (/صك|ملكيه|ملكية|قضيه|قضية|رهن|عقد|قانون|ترخيص|ورثه|ورثة|نزاع/.test(t)) f.legal = true;
     if (/عائد|ارباح|استثمار|ايجار مضمون|اعاده بيع/.test(t)) f.yield = true;
     if (/شكوى|زعلان|موظف|مدير|سيء/.test(t)) f.complaint = true;
-    if (/عموله|عمولة|نسبتكم|نسبة المكتب/.test(t)) f.commission = true;
+    if (/عمول|نسبتكم|نسبة المكتب/.test(t)) f.commission = true;
     if (/معاينه|معاينة|زياره|زيارة|موعد|اشوف|أشوف/.test(t)) f.showing = true;
     if (/عرض سعر|اعرض|أعرض|عرضي/.test(t)) f.offer = true;
 
@@ -136,6 +136,16 @@
   }
 
   function matchUnits(p) {
+    if (p.hint) {
+      var hu = UNITS.filter(function (u) { return u.code === p.hint; })[0];
+      if (hu) {
+        var rest = UNITS.filter(function (u) { return u.code !== p.hint; }).map(function (u) {
+          return { unit: u, score: 10, why: ['بديل متاح'] };
+        });
+        rest.sort(function (a, b) { return a.unit.price - b.unit.price; });
+        return [{ unit: hu, score: 100, why: ['مطابقة من وصف ' + (p.mediaKind === 'photo' ? 'الصورة' : 'المقطع') + ' (محاكاة)'] }].concat(rest);
+      }
+    }
     var list = UNITS.map(function (u) {
       var score = 0;
       var why = [];
@@ -217,21 +227,29 @@
         'والمعاينة مع ' + AGENCY.manager + '. أي وقت يناسبك؟';
     }
 
-    if (p.intent === 'commission' && best) {
-      var c = Math.round(best.unit.price * POLICIES.commissionPct / 100);
+    if (p.intent === 'commission') {
+      var cu = (best && best.score >= 35) ? best.unit : (state.lastUnit || UNITS.slice().sort(function (a, b) { return a.price - b.price; })[0]);
+      var c = Math.round(cu.price * POLICIES.commissionPct / 100);
       return 'عمولة المكتب ' + POLICIES.commissionPct + '٪ ويتحملها المطور، ما تنضاف على سعرك. ' +
-        'على ' + best.unit.code + ' بسعر ' + money(best.unit.price) + '، العمولة ' + money(c) + '.';
+        'على ' + cu.code + ' بسعر ' + money(cu.price) + '، العمولة ' + money(c) + '.';
     }
 
     if (best && best.score >= 35) {
       var u = best.unit;
+      var prefix = '';
+      if (p.hint && p.reads) {
+        prefix = 'قرأت ' + (p.mediaKind === 'photo' ? 'الصورة' : 'المقطع') + ': ' + p.reads.join('، ') + '. ';
+      }
       var lines = 'لقيت لك ' + u.type + ' في ' + u.district + ': ' + u.code + ' — ' +
         u.beds + ' غرف، ' + u.area + ' م²' + (u.floor ? '، الدور ' + u.floor : '') +
         '، ' + money(u.price) + '، ' + u.status + ' والاستلام ' + u.handover + '.';
       var feats = u.features.length ? ' فيها ' + u.features.join(' و') + '.' : '';
-      return lines + feats + ' تحب أحجز لك معاينة؟';
+      return prefix + lines + feats + ' تحب أحجز لك معاينة؟';
     }
 
+    if (!p.district && !p.beds && !p.budget && !p.hint) {
+      return 'أقدر أساعدك في الوحدات المتاحة والمعاينات. عندنا وحدات في الملقا وحطين والنرجس والياسمين — أي حي تفضّل، وكم ميزانيتك؟';
+    }
     var closest = UNITS.slice().sort(function (a, b) { return a.price - b.price; })[0];
     var where = p.district ? 'في ' + p.district + ' ' : '';
     return 'ما عندي وحدة مطابقة ' + where + 'بالمواصفات اللي ذكرتها. ' +
@@ -395,6 +413,9 @@
     state.turn += 1;
 
     var p = parse(inbound.text);
+    p.hint = inbound.hint || null;
+    p.mediaKind = inbound.mediaKind || null;
+    p.reads = inbound.reads || null;
     var matches = matchUnits(p);
     var best = matches[0];
     var verdict = policyCheck(p, best);
@@ -464,7 +485,7 @@
         note: 'صورة · عيّنة محاكاة',
         stamp: nowStamp(),
       });
-      respond({ text: s.caption + ' ' + s.description, kindLabel: 'صورة · وصف مرفق بالعينة' });
+      respond({ text: s.caption + ' ' + s.description, kindLabel: 'صورة · وصف مرفق بالعينة', hint: s.unitHint, mediaKind: 'photo', reads: s.reads });
       return;
     }
     if (kind === 'video') {
@@ -476,7 +497,7 @@
         note: 'مقطع فيديو · عيّنة محاكاة',
         stamp: nowStamp(),
       });
-      respond({ text: s.caption + ' ' + s.description, kindLabel: 'فيديو · وصف مرفق بالعينة' });
+      respond({ text: s.caption + ' ' + s.description, kindLabel: 'فيديو · وصف مرفق بالعينة', hint: s.unitHint, mediaKind: 'video', reads: s.reads });
     }
   }
 
