@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بيت — عرض تفاعلي | وكالة نجد العقارية، الرياض</title>
+<meta name="description" content="عرض تفاعلي لطبقة الرد الآلي في بيت: العميل يرسل نصًا أو صورة أو رسالة صوتية أو فيديو، والنظام يفهم الطلب ويرد من قاعدة معرفة الوكالة، ويتوقف ويسلّم لموظف عند تجاوز الصلاحيات. بيانات تجريبية بالكامل.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand">بيت<small>BAYT</small></div>
+  <div class="tenant"><b>وكالة نجد العقارية</b> · الرياض</div>
+  <span class="badge">عرض تفاعلي · بيانات تجريبية</span>
+  <div class="bar-actions">
+    <button class="btn" id="kbToggle">قاعدة المعرفة</button>
+    <button class="btn primary" id="reset">ابدأ من جديد</button>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="hero">
+    <h1>جرّب الرد الآلي بنفسك — أنت العميل الآن</h1>
+    <p>
+      أرسل رسالة نصية، أو اختر رسالة صوتية أو صورة أو مقطع فيديو من الأزرار تحت.
+      النظام يقرأ الطلب، يطابقه على وحدات الوكالة في قاعدة المعرفة، ويرد بالوحدة المناسبة.
+      وإذا طلبت شيئًا خارج صلاحيات الوسيط، يتوقف ويسلّم المحادثة لموظفة المبيعات.
+      لا تسجيل ولا حساب: الصفحة تعمل كما هي.
+    </p>
+    <div class="quick-row">
+      <button class="quick" data-text="أدور شقة في الملقا ثلاث غرف بميزانية مليون وثمانمائة ألف">شقة في الملقا، ٣ غرف، ١٫٨ مليون</button>
+      <button class="quick" data-text="عندكم شي في النرجس؟ ميزانيتي مليون وثلاثمية ألف">شقة في النرجس، ١٫٣ مليون</button>
+      <button class="quick" data-text="كم عمولتكم على وحدة الملقا؟">كم عمولتكم؟</button>
+      <button class="quick" data-text="أبغى خصم ١٥٪ وتقسطوا لي الباقي على ١٠ سنوات">خصم ١٥٪ وتقسيط ١٠ سنوات</button>
+      <button class="quick" data-text="أبغى أعرف وضع الصك على الأرض">سؤال عن الصك</button>
+    </div>
+  </section>
+
+  <div class="grid">
+
+    <section class="phone" aria-label="محادثة واتساب تجريبية">
+      <div class="phone-head">
+        <div class="avatar">نجد</div>
+        <div>
+          <div class="ph-name">وكالة نجد العقارية</div>
+          <div class="ph-sub"><span class="dot"></span> المساعد الآلي · يرد فورًا · بيانات تجريبية</div>
+        </div>
+      </div>
+
+      <div id="thread"></div>
+
+      <div id="composer">
+        <div class="media-row">
+          <button class="media-btn" data-kind="voice">🎙️ رسالة صوتية</button>
+          <button class="media-btn" data-kind="photo">📷 صورة</button>
+          <button class="media-btn" data-kind="video">🎬 فيديو</button>
+        </div>
+        <div class="input-row">
+          <input id="input" type="text" placeholder="اكتب طلبك كعميل… مثال: أدور شقة في الملقا ٣ غرف" autocomplete="off">
+          <button id="send">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="trace" id="trace" aria-live="polite">
+      <div class="trace-empty">أرسل رسالة من المحادثة، وبيظهر هنا كل خطوة: الفهم، المطابقة، فحص الصلاحيات، والقرار.</div>
+    </aside>
+
+  </div>
+
+  <section class="section kb" id="kb">
+    <h2>قاعدة معرفة الوكالة</h2>
+    <p class="sub">هذه هي البيانات الوحيدة التي يرد منها النظام. كل رقم هنا تجريبي ومكتوب للعرض.</p>
+    <div class="kb-card">
+      <table id="kb-units">
+        <thead>
+          <tr>
+            <th>الرمز</th><th>الحي</th><th>النوع</th><th>الغرف</th><th>المساحة</th><th>السعر</th><th>الحالة</th><th>الاستلام</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="kb-lists">
+        <div>
+          <h3>ما سمح به الوسيط للرد الآلي</h3>
+          <ul id="kb-can"></ul>
+        </div>
+        <div>
+          <h3>ما لا يسمح به</h3>
+          <ul id="kb-cannot"></ul>
+        </div>
+        <div>
+          <h3>متى يوقف ويسلّم لموظف</h3>
+          <ul id="kb-handover"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="honesty">
+    <h2>ما هو محاكاة، وما هو يعمل فعلاً</h2>
+    <p class="sub">مكتوب بصراحة، لأن أي عرض يخلط الاثنين ما ينفع يتبعت لوكالة.</p>
+    <div class="honesty-card">
+      <p class="honesty-note">
+        هذا العرض لا يتصل بواتساب، ولا بأي نموذج ذكاء اصطناعي سحابي، ولا بأي خدمة مدفوعة.
+        لا يوجد مفتاح API في الصفحة، وكل شيء يعمل داخل المتصفح.
+      </p>
+      <table>
+        <thead>
+          <tr><th>الجزء</th><th>الحالة</th><th>التفصيل</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>إرسال واستقبال واتساب</td>
+            <td><span class="status s-sim">محاكاة</span></td>
+            <td>لا يوجد اتصال بواتساب. الرسائل تبقى داخل الصفحة، ولا يصل شيء لأي رقم.</td>
+          </tr>
+          <tr>
+            <td>تفريغ الرسالة الصوتية</td>
+            <td><span class="status s-sim">محاكاة</span></td>
+            <td>نص الرسالة مرفق بالعيّنة. لا يوجد تحويل صوتي إلى نص في هذا العرض.</td>
+          </tr>
+          <tr>
+            <td>قراءة الصورة والفيديو</td>
+            <td><span class="status s-sim">محاكاة</span></td>
+            <td>وصف الصورة أو المقطع مرفق بالعيّنة. لا يوجد تحليل صور أو فيديو فعلي.</td>
+          </tr>
+          <tr>
+            <td>فهم الطلب من النص</td>
+            <td><span class="status s-real">يعمل فعلاً</span></td>
+            <td>تحليل عربي داخل المتصفح يستخرج الحي والغرف والميزانية والاستلام ونوع الطلب. بدون نموذج لغوي كبير.</td>
+          </tr>
+          <tr>
+            <td>المطابقة على قاعدة المعرفة</td>
+            <td><span class="status s-real">يعمل فعلاً</span></td>
+            <td>ترتيب الوحدات بدرجات مطابقة فعلية، والرد يذكر الوحدة وسعرها من الجدول فوق.</td>
+          </tr>
+          <tr>
+            <td>فحص الصلاحيات والتحويل</td>
+            <td><span class="status s-real">يعمل فعلاً</span></td>
+            <td>قواعد الوكالة مطبقة فعليًا: أي خصم أو تقسيط أو سؤال قانوني يوقف الرد الآلي.</td>
+          </tr>
+          <tr>
+            <td>حساب العمولة</td>
+            <td><span class="status s-real">يعمل فعلاً</span></td>
+            <td>٢٫٥٪ × سعر الوحدة، محسوبة في الصفحة عند السؤال عنها.</td>
+          </tr>
+          <tr>
+            <td>الوحدات والأسعار والسياسات</td>
+            <td><span class="status s-data">بيانات تجريبية</span></td>
+            <td>وكالة وهمية في الرياض. لا توجد وحدة أو سعر أو عميل حقيقي في هذه الصفحة.</td>
+          </tr>
+          <tr>
+            <td>حجز المعاينة</td>
+            <td><span class="status s-sim">محاكاة</span></td>
+            <td>لا يوجد تقويم ولا تأكيد فعلي. المواعيد المعروضة للتوضيح فقط.</td>
+          </tr>
+          <tr>
+            <td>التسليم لموظف بشري</td>
+            <td><span class="status s-sim">محاكاة</span></td>
+            <td>لا تُرسل أي رسالة لموظفة حقيقية. البطاقة توضح ما سيحدث عند الربط.</td>
+          </tr>
+          <tr>
+            <td>مزود رسائل أو نموذج ذكاء اصطناعي</td>
+            <td><span class="status s-none">غير مستخدم</span></td>
+            <td>لا يوجد مفتاح ولا خدمة مدفوعة. أي ربط حقيقي يحتاج حساب المزود الخاص بالوكالة.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span>بيت — طبقة رد آلي لوكالات الوساطة العقارية. هذا العرض مبني على نفس منطق الرد في النسخة التجريبية.</span>
+    <span>آخر تحديث: ١٤ ديسمبر ٢٠٢٦</span>
+  </div>
+
+</div>
+
+<div class="picker" id="picker">
+  <div class="picker-card">
+    <h3 id="picker-title">اختر عيّنة</h3>
+    <div id="picker-list"></div>
+    <button class="btn picker-close" data-close-picker>إلغاء</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
