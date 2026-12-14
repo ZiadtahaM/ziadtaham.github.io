@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منتج رقمي — شراء مرة واحدة وتسليم تلقائي</title>
+<style>
+  :root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e;--bg:#f8fafc}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 60px}
+  .nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+  .badge{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;padding:4px 12px;font-size:13px}
+  h1{font-size:30px;margin:22px 0 8px;line-height:1.35}
+  p.lead{color:var(--muted);margin:0 0 24px;font-size:17px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+  .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .cover{width:120px;height:120px;border-radius:14px;background:linear-gradient(135deg,#0f766e,#14b8a6);display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px}
+  .price{font-size:26px;font-weight:700}
+  .old{color:var(--muted);text-decoration:line-through;font-size:15px;margin-inline-start:8px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-size:17px;cursor:pointer;font-family:inherit}
+  button:disabled{background:#94a3b8;cursor:default}
+  .steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+  .step b{display:block;margin-bottom:4px}
+  .muted{color:var(--muted);font-size:14px}
+  .done{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;padding:18px;display:none}
+  .done.on{display:block}
+  a.link{color:var(--accent)}
+  footer{margin-top:30px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><strong>استوديو رقمي</strong><span class="badge">تسليم فوري بعد الدفع</span></div>
+
+  <h1>تشترين مرة واحدة، ويوصلك الاكسس مباشرة</h1>
+  <p class="lead">هذه صفحة تجريبية تعرض الشكل الذي تبيعه فعلاً: العميل يدفع، والنظام يسلّم المنتج أو الاكسس بنفسه، بدون رسائل واتساب وبدون انتظار.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="cover">◈</div>
+      <div style="flex:1;min-width:220px">
+        <div style="font-size:20px;font-weight:700">باقة المنصة التعليمية — وصول كامل</div>
+        <div class="muted">دفعة واحدة · اكسس دائم لكل المحتوى · بدون اشتراك شهري</div>
+        <div style="margin-top:10px"><span class="price">٤٩٩ ر.س</span><span class="old">٧٤٩ ر.س</span></div>
+      </div>
+      <div><button id="buy">اشترِ الآن</button></div>
+    </div>
+  </div>
+
+  <div id="done" class="done">
+    <strong>تم الدفع — هذا هو الاكسس</strong>
+    <p class="muted" style="margin:6px 0 10px">في النسخة الحقيقية يفتح الرابط مباشرة، ويصل نفس الشيء على البريد، ويُسجّل الطلب في لوحة المتابعة.</p>
+    <a class="link" href="#">فتح المحتوى ←</a>
+  </div>
+
+  <div class="steps">
+    <div class="step"><b>١. يدفع</b><span class="muted">مدى أو Apple Pay أو تحويل، حسب ما يسمح به المتجر.</span></div>
+    <div class="step"><b>٢. يستلم تلقائيًا</b><span class="muted">الملف أو الاكسس يوصل بعد الدفع بثوانٍ، ونسخة على البريد.</span></div>
+    <div class="step"><b>٣. تراقب</b><span class="muted">كل عملية بيع مسجلة، وتقدر توقف الاكسس أو تجدده من لوحة واحدة.</span></div>
+  </div>
+
+  <footer>
+    صفحة تجريبية بُنيت للعرض فقط · لا تبيع شيئًا ولا تجمع أي بيانات · زر الشراء لا ينفذ دفعًا حقيقيًا.
+  </footer>
+</div>
+<script>
+  document.getElementById('buy').addEventListener('click',function(){
+    this.textContent='تم الدفع ✓'; this.disabled=true;
+    document.getElementById('done').classList.add('on');
+    document.getElementById('done').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+</script>
+</body>
+</html>
