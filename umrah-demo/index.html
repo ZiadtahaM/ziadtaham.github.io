@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حجز السكن في مكة والمدينة — نموذج تجريبي</title>
+<style>
+  :root{
+    --ink:#12211c; --muted:#5c6b64; --line:#e2e8e4; --bg:#f6f8f6;
+    --brand:#0f5c46; --brand-2:#14795c; --gold:#b9884a; --card:#fff;
+    --danger:#a3322b; --ok:#1c7a4f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  a{color:inherit}
+  header{background:var(--brand);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  header .logo{font-weight:700;font-size:20px;letter-spacing:.2px}
+  header .logo span{color:#d9c08a}
+  header nav{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+  header button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+  header button.active{background:#fff;color:var(--brand);font-weight:600}
+  main{max-width:1120px;margin:0 auto;padding:22px}
+  .hero{background:linear-gradient(135deg,#0f5c46,#177a5c 60%,#1f8f6b);color:#fff;border-radius:16px;padding:28px;margin-bottom:18px}
+  .hero h1{margin:0 0 6px;font-size:26px}
+  .hero p{margin:0;opacity:.9}
+  .search{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;background:#fff;border-radius:14px;padding:14px;margin-top:16px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+  input,select,button{font:inherit}
+  input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  .btn{background:var(--brand);color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600}
+  .btn:hover{background:var(--brand-2)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+  .btn.small{padding:6px 10px;font-size:13px;font-weight:500}
+  .btn.danger{background:#fbeceb;color:var(--danger);border:1px solid #f0cfcc}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card .thumb{height:120px;background:linear-gradient(135deg,#e8efe9,#d7e5dd);display:flex;align-items:center;justify-content:center;color:var(--brand);font-size:34px}
+  .card .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{margin:0;font-size:17px}
+  .meta{font-size:13px;color:var(--muted)}
+  .prices{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .price{background:#f2f7f4;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px}
+  .price b{color:var(--brand)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+  th{background:#eef4f0;font-weight:600;font-size:13px;color:#2c473d}
+  tr:last-child td{border-bottom:0}
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#eef4f0;color:var(--brand)}
+  .tag.warn{background:#fdf3e3;color:#8a5a13}
+  .tag.ok{background:#e8f6ee;color:var(--ok)}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+  .panel h2{margin:0 0 12px;font-size:18px}
+  .hidden{display:none!important}
+  .modal{position:fixed;inset:0;background:rgba(9,26,21,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:50}
+  .modal .box{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:20px}
+  .modal h3{margin:0 0 12px}
+  .field{margin-bottom:10px}
+  .note{font-size:13px;color:var(--muted)}
+  .ok-box{background:#e8f6ee;border:1px solid #c8e6d4;color:#145c3b;border-radius:10px;padding:12px;margin-top:10px}
+  .empty{color:var(--muted);padding:18px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:12px}
+  footer{max-width:1120px;margin:0 auto;padding:10px 22px 40px;color:var(--muted);font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .n{font-size:24px;font-weight:700;color:var(--brand)}
+  .kpi .l{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">مُقيم <span>والزائر</span></div>
+  <nav>
+    <button id="nav-guest" class="active">الحجز</button>
+    <button id="nav-admin">لوحة الإدارة</button>
+    <button id="nav-reset" title="إرجاع البيانات التجريبية">إعادة ضبط</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ GUEST ============ -->
+  <section id="view-guest">
+    <div class="hero">
+      <h1>سكن قريب من الحرم، بسرير أو غرفة كاملة</h1>
+      <p>غرف رباعية وثلاثية وثنائية في مكة والمدينة، الأسعار تُحدَّث من لوحة الإدارة.</p>
+      <div class="search">
+        <div><label for="q-city">المدينة</label>
+          <select id="q-city"><option value="">الكل</option><option>مكة</option><option>المدينة</option></select></div>
+        <div><label for="q-type">نوع الغرفة</label>
+          <select id="q-type"><option value="">الكل</option><option value="quad">رباعية</option><option value="triple">ثلاثية</option><option value="double">ثنائية</option></select></div>
+        <div><label for="q-checkin">تاريخ الوصول</label><input type="date" id="q-checkin"></div>
+        <div><label for="q-nights">عدد الليالي</label><input type="number" id="q-nights" value="3" min="1" max="30"></div>
+        <div><label for="q-guests">عدد الأفراد</label><input type="number" id="q-guests" value="2" min="1" max="8"></div>
+        <div style="display:flex;align-items:flex-end"><button class="btn" id="btn-search" style="width:100%">ابحث عن سكن</button></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:10px">
+      <h2 style="margin:0;font-size:18px">الفنادق المتاحة</h2>
+      <div class="spacer"></div>
+      <span class="note" id="result-count"></span>
+    </div>
+    <div class="grid" id="hotel-grid"></div>
+    <div id="no-results" class="empty hidden">لا يوجد سكن مطابق لهذا البحث. جرّب مدينة أخرى أو نوع غرفة مختلف.</div>
+
+    <div class="panel" style="margin-top:18px">
+      <h2>حجوزاتي في هذا المتصفح</h2>
+      <div id="my-bookings"></div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN ============ -->
+  <section id="view-admin" class="hidden">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="panel">
+      <div class="row"><h2 style="margin:0">الفنادق والأسعار</h2><div class="spacer"></div>
+        <button class="btn small" id="btn-add-hotel">إضافة فندق</button></div>
+      <div style="overflow:auto;margin-top:12px"><table id="tbl-hotels"></table></div>
+      <p class="note" style="margin:10px 0 0">السعر لكل سرير في الليلة. تعديل أي سعر هنا يظهر للعميل فوراً في صفحة الحجز.</p>
+    </div>
+
+    <div class="panel">
+      <h2>الحجوزات</h2>
+      <div style="overflow:auto"><table id="tbl-bookings"></table></div>
+    </div>
+
+    <div class="panel">
+      <h2>العروض المنشورة</h2>
+      <div id="offers-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  نموذج تجريبي يعمل بالكامل في المتصفح: البيانات تُحفظ محلياً على هذا الجهاز فقط، ولا يوجد سيرفر ولا دفع حقيقي.
+</footer>
+
+<!-- booking modal -->
+<div class="modal hidden" id="modal">
+  <div class="box">
+    <h3 id="modal-title">إتمام الحجز</h3>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const KEY = "muqim_demo_v1";
+const seed = {
+  hotels: [
+    {id:"h1", name:"فندق الصفوة الرباعي", city:"مكة", distance:"350 م من الحرم", map:"https://maps.google.com/?q=21.4225,39.8262", quad:120, triple:150, double:220, rooms:12, note:"إفطار شامل"},
+    {id:"h2", name:"أبراج المشاعر", city:"مكة", distance:"700 م من الحرم", map:"https://maps.google.com/?q=21.4180,39.8250", quad:95, triple:130, double:190, rooms:8, note:"مصعد مباشر للحرم"},
+    {id:"h3", name:"دار الهجرة", city:"المدينة", distance:"200 م من المسجد النبوي", map:"https://maps.google.com/?q=24.4672,39.6111", quad:80, triple:110, double:165, rooms:10, note:"قريب من باب السلام"},
+    {id:"h4", name:"سكن النور", city:"المدينة", distance:"900 م من المسجد النبوي", map:"https://maps.google.com/?q=24.4600,39.6100", quad:65, triple:95, double:140, rooms:6, note:"مناسب للعائلات"}
+  ],
+  offers: [
+    {id:"o1", title:"خصم 10% على الحجز 5 ليالٍ أو أكثر", active:true},
+    {id:"o2", title:"سرير مجاني لكل 10 أفراد في المجموعة", active:true},
+    {id:"o3", title:"نقل من المطار مجاناً للغرف الثنائية", active:false}
+  ],
+  bookings: []
+};
+function load(){ try{ const raw=localStorage.getItem(KEY); if(raw) return JSON.parse(raw);}catch(e){} return JSON.parse(JSON.stringify(seed)); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+let state = load();
+const TYPE_LABEL = {quad:"رباعية", triple:"ثلاثية", double:"ثنائية"};
+const money = n => new Intl.NumberFormat("ar-EG").format(n) + " ر.س";
+
+/* ---------- guest ---------- */
+function filtered(){
+  const city = document.getElementById("q-city").value;
+  const type = document.getElementById("q-type").value;
+  return state.hotels.filter(h => (!city || h.city===city) && (!type || (h[type]||0)>0));
+}
+function renderGuest(){
+  const grid = document.getElementById("hotel-grid");
+  const list = filtered();
+  grid.innerHTML = list.map(h => `
+    <article class="card">
+      <div class="thumb"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#0f5c46" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg></div>
+      <div class="body">
+        <h3>${h.name}</h3>
+        <div class="meta">${h.city} · ${h.distance}</div>
+        <div class="meta">${h.note || ""} · ${h.rooms} غرفة متاحة</div>
+        <div class="prices">
+          ${["quad","triple","double"].filter(t=>h[t]>0).map(t=>`<span class="price">${TYPE_LABEL[t]} <b>${money(h[t])}</b>/سرير</span>`).join("")}
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" onclick="openBooking('${h.id}')">احجز الآن</button>
+          <a class="btn small ghost" href="${h.map}" target="_blank" rel="noopener">الخريطة</a>
+        </div>
+      </div>
+    </article>`).join("");
+  document.getElementById("no-results").classList.toggle("hidden", list.length>0);
+  document.getElementById("result-count").textContent = list.length + " فندق";
+  renderMyBookings();
+}
+function renderMyBookings(){
+  const box = document.getElementById("my-bookings");
+  if(!state.bookings.length){ box.innerHTML = `<div class="empty">لا توجد حجوزات بعد.</div>`; return; }
+  box.innerHTML = `<table><thead><tr><th>المرجع</th><th>الفندق</th><th>نوع الغرفة</th><th>الوصول</th><th>الليالي</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody>
+    ${state.bookings.map(b=>`<tr><td>${b.ref}</td><td>${b.hotelName}</td><td>${TYPE_LABEL[b.type]}</td><td>${b.checkin}</td><td>${b.nights}</td><td>${money(b.total)}</td><td><span class="tag ${b.status==="مؤكد"?"ok":"warn"}">${b.status}</span></td></tr>`).join("")}
+  </tbody></table>`;
+}
+function openBooking(hotelId){
+  const h = state.hotels.find(x=>x.id===hotelId);
+  const types = ["quad","triple","double"].filter(t=>h[t]>0);
+  const checkin = document.getElementById("q-checkin").value || new Date().toISOString().slice(0,10);
+  const nights = Math.max(1, parseInt(document.getElementById("q-nights").value||"3",10));
+  const guests = Math.max(1, parseInt(document.getElementById("q-guests").value||"2",10));
+  document.getElementById("modal-title").textContent = "حجز في " + h.name;
+  document.getElementById("modal-body").innerHTML = `
+    <div class="field"><label>نوع الغرفة</label>
+      <select id="b-type">${types.map(t=>`<option value="${t}">${TYPE_LABEL[t]} — ${money(h[t])} / سرير</option>`).join("")}</select></div>
+    <div class="field"><label>عدد الأفراد</label><input id="b-guests" type="number" min="1" max="8" value="${guests}"></div>
+    <div class="field"><label>تاريخ الوصول</label><input id="b-checkin" type="date" value="${checkin}"></div>
+    <div class="field"><label>عدد الليالي</label><input id="b-nights" type="number" min="1" max="30" value="${nights}"></div>
+    <div class="field"><label>الاسم</label><input id="b-name" placeholder="الاسم كما في الهوية"></div>
+    <div class="field"><label>رقم الجوال (تجريبي)</label><input id="b-phone" placeholder="05xxxxxxxx" inputmode="tel"></div>
+    <div class="ok-box" id="b-total"></div>
+    <div class="row" style="margin-top:14px"><button class="btn" onclick="confirmBooking('${h.id}')">تأكيد الحجز</button>
+      <button class="btn ghost" onclick="closeModal()">إلغاء</button></div>`;
+  document.getElementById("modal").classList.remove("hidden");
+  ["b-type","b-guests","b-nights"].forEach(id=>document.getElementById(id).addEventListener("input",()=>updateTotal(h)));
+  updateTotal(h);
+}
+function updateTotal(h){
+  const type = document.getElementById("b-type").value;
+  const guests = Math.max(1, parseInt(document.getElementById("b-guests").value||"1",10));
+  const nights = Math.max(1, parseInt(document.getElementById("b-nights").value||"1",10));
+  const perBed = h[type]||0;
+  document.getElementById("b-total").innerHTML = `الإجمالي التقديري: <b>${money(perBed*guests*nights)}</b> <span class="note">(${guests} سرير × ${nights} ليلة × ${money(perBed)})</span>`;
+}
+function confirmBooking(hotelId){
+  const h = state.hotels.find(x=>x.id===hotelId);
+  const name = document.getElementById("b-name").value.trim();
+  const phone = document.getElementById("b-phone").value.trim();
+  if(name.length<3){ alert("اكتب الاسم أولاً"); return; }
+  if(phone.length<8){ alert("اكتب رقم جوال صحيح"); return; }
+  const type = document.getElementById("b-type").value;
+  const guests = Math.max(1, parseInt(document.getElementById("b-guests").value,10));
+  const nights = Math.max(1, parseInt(document.getElementById("b-nights").value,10));
+  const checkin = document.getElementById("b-checkin").value;
+  const total = h[type]*guests*nights;
+  const ref = "MQ-" + String(state.bookings.length+1).padStart(4,"0");
+  state.bookings.push({ref, hotelId, hotelName:h.name, type, guests, nights, checkin, name, phone, total, status:"بانتظار التأكيد", at:new Date().toISOString()});
+  save();
+  document.getElementById("modal-body").innerHTML = `<div class="ok-box"><b>تم إنشاء الحجز ${ref}</b><br>${h.name} — ${TYPE_LABEL[type]} — ${nights} ليالٍ — ${money(total)}<br><span class="note">الحجز ظاهر الآن في لوحة الإدارة بحالة "بانتظار التأكيد".</span></div>
+    <div class="row" style="margin-top:12px"><button class="btn" onclick="closeModal()">تم</button></div>`;
+  renderGuest(); renderAdmin();
+}
+function closeModal(){ document.getElementById("modal").classList.add("hidden"); }
+
+/* ---------- admin ---------- */
+function renderAdmin(){
+  const active = state.hotels.length;
+  const pending = state.bookings.filter(b=>b.status!=="مؤكد").length;
+  const revenue = state.bookings.reduce((s,b)=>s+b.total,0);
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi"><div class="n">${active}</div><div class="l">فنادق منشورة</div></div>
+    <div class="kpi"><div class="n">${state.bookings.length}</div><div class="l">حجوزات</div></div>
+    <div class="kpi"><div class="n">${pending}</div><div class="l">بانتظار التأكيد</div></div>
+    <div class="kpi"><div class="n">${money(revenue)}</div><div class="l">إجمالي قيمة الحجوزات</div></div>`;
+  document.getElementById("tbl-hotels").innerHTML = `
+    <thead><tr><th>الفندق</th><th>المدينة</th><th>المسافة</th><th>رباعية</th><th>ثلاثية</th><th>ثنائية</th><th>غرف</th><th></th></tr></thead>
+    <tbody>${state.hotels.map(h=>`<tr>
+      <td>${h.name}</td><td>${h.city}</td><td>${h.distance}</td>
+      <td><input type="number" value="${h.quad}" style="width:80px" onchange="setPrice('${h.id}','quad',this.value)"></td>
+      <td><input type="number" value="${h.triple}" style="width:80px" onchange="setPrice('${h.id}','triple',this.value)"></td>
+      <td><input type="number" value="${h.double}" style="width:80px" onchange="setPrice('${h.id}','double',this.value)"></td>
+      <td><input type="number" value="${h.rooms}" style="width:70px" onchange="setRooms('${h.id}',this.value)"></td>
+      <td><button class="btn small danger" onclick="delHotel('${h.id}')">حذف</button></td>
+    </tr>`).join("")}</tbody>`;
+  const b = state.bookings;
+  document.getElementById("tbl-bookings").innerHTML = b.length ? `
+    <thead><tr><th>المرجع</th><th>العميل</th><th>الفندق</th><th>الوصول</th><th>ليالٍ</th><th>الإجمالي</th><th>الحالة</th><th></th></tr></thead>
+    <tbody>${b.map(x=>`<tr><td>${x.ref}</td><td>${x.name}<br><span class="note">${x.phone}</span></td><td>${x.hotelName}</td><td>${x.checkin}</td><td>${x.nights}</td><td>${money(x.total)}</td>
+      <td><span class="tag ${x.status==="مؤكد"?"ok":"warn"}">${x.status}</span></td>
+      <td><button class="btn small" onclick="approve('${x.ref}')">تأكيد</button></td></tr>`).join("")}</tbody>`
+    : `<tbody><tr><td><div class="empty">لا حجوزات بعد. أنشئ حجزاً من صفحة الحجز لتظهر هنا.</div></td></tr></tbody>`;
+  document.getElementById("offers-list").innerHTML = state.offers.map(o=>`
+    <div class="row" style="border-bottom:1px solid var(--line);padding:8px 0">
+      <span>${o.title}</span><div class="spacer"></div>
+      <span class="tag ${o.active?"ok":"warn"}">${o.active?"منشور":"متوقف"}</span>
+      <button class="btn small ghost" onclick="toggleOffer('${o.id}')">${o.active?"إيقاف":"نشر"}</button>
+    </div>`).join("");
+}
+function setPrice(id,type,val){ const h=state.hotels.find(x=>x.id===id); h[type]=Math.max(0,parseInt(val||"0",10)); save(); renderGuest(); renderAdmin(); }
+function setRooms(id,val){ const h=state.hotels.find(x=>x.id===id); h.rooms=Math.max(0,parseInt(val||"0",10)); save(); renderAdmin(); }
+function delHotel(id){ if(!confirm("حذف الفندق من النموذج؟")) return; state.hotels=state.hotels.filter(h=>h.id!==id); save(); renderGuest(); renderAdmin(); }
+function approve(ref){ const b=state.bookings.find(x=>x.ref===ref); if(b){ b.status="مؤكد"; save(); renderAdmin(); renderGuest(); } }
+function toggleOffer(id){ const o=state.offers.find(x=>x.id===id); o.active=!o.active; save(); renderAdmin(); }
+document.getElementById("btn-add-hotel").onclick = () => {
+  const name = prompt("اسم الفندق"); if(!name) return;
+  const city = prompt("المدينة (مكة أو المدينة)","مكة") || "مكة";
+  const distance = prompt("المسافة من الحرم","500 م من الحرم") || "";
+  state.hotels.push({id:"h"+Date.now(), name, city, distance, map:"https://maps.google.com/?q=21.4225,39.8262", quad:100, triple:130, double:180, rooms:5, note:""});
+  save(); renderGuest(); renderAdmin();
+};
+
+/* ---------- nav ---------- */
+function show(which){
+  document.getElementById("view-guest").classList.toggle("hidden", which!=="guest");
+  document.getElementById("view-admin").classList.toggle("hidden", which!=="admin");
+  document.getElementById("nav-guest").classList.toggle("active", which==="guest");
+  document.getElementById("nav-admin").classList.toggle("active", which==="admin");
+}
+document.getElementById("nav-guest").onclick = ()=>show("guest");
+document.getElementById("nav-admin").onclick = ()=>{ renderAdmin(); show("admin"); };
+document.getElementById("nav-reset").onclick = ()=>{ if(confirm("إرجاع البيانات التجريبية وحذف الحجوزات؟")){ state=JSON.parse(JSON.stringify(seed)); save(); renderGuest(); renderAdmin(); } };
+document.getElementById("btn-search").onclick = renderGuest;
+["q-city","q-type"].forEach(id=>document.getElementById(id).addEventListener("change", renderGuest));
+renderGuest(); renderAdmin();
+if(new URLSearchParams(location.search).get("view")==="admin"){ renderAdmin(); show("admin"); }
+</script>
+</body>
+</html>
