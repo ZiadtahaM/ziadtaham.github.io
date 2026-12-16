@@ -278,6 +278,8 @@
   dateEl.min=iso(today);
   var max=new Date(); max.setDate(max.getDate()+60); dateEl.max=iso(max);
 
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  function ard(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
   function buildTimes(){
     timeEl.innerHTML='';
     if(!dateEl.value){ timeEl.innerHTML='<option>اختر التاريخ أولاً</option>'; return; }
@@ -293,7 +295,7 @@
       var h=Math.floor(t/60)%24, m=t%60;
       var h12=h%12; if(h12===0)h12=12;
       var suf = (t<12*60)?'ص':(t<24*60?'م':'ص');
-      opts.push({v:(h<10?'0':'')+h+':'+(m<10?'0':'')+m, label:h12+':'+(m<10?'0':'')+m+' '+suf});
+      opts.push({v:(h<10?'0':'')+h+':'+(m<10?'0':'')+m, label:ard(h12+':'+(m<10?'0':'')+m)+' '+suf});
     }
     opts.forEach(function(o){
       var op=document.createElement('option'); op.value=o.v; op.textContent=o.label; timeEl.appendChild(op);
