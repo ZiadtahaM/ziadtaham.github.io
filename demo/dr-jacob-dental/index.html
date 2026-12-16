@@ -257,6 +257,8 @@
   var today=new Date(); dateEl.min=iso(today);
   var max=new Date(); max.setDate(max.getDate()+45); dateEl.max=iso(max);
 
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  function ard(x){return String(x).replace(/[0-9]/g,function(d){return ARD[+d]})}
   function build(){
     timeEl.innerHTML=''; closedEl.style.display='none';
     if(!dateEl.value){timeEl.innerHTML='<option>اختر التاريخ أولاً</option>';return}
@@ -271,7 +273,7 @@
       var suf=(h<12)?'صباحاً':'مساءً';
       var val=(h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;
       var op=document.createElement('option');
-      op.value=val; op.textContent=h12+':'+(mi<10?'0':'')+mi+' '+suf;
+      op.value=val; op.textContent=ard(h12+':'+(mi<10?'0':'')+mi)+' '+suf;
       timeEl.appendChild(op);
     }
   }
