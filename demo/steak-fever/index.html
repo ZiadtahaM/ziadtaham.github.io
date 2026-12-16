@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0a09">
+<title>حجز طاولة — ستيك فيفر أبوظبي</title>
+<meta name="description" content="احجز طاولتك في ستيك فيفر أبوظبي: واغيو، قطع برايم، وشاورما الواغيو المميزة. اختر التاريخ والوقت وعدد الأشخاص ويصل طلبك للمطعم على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a09; --panel:#141210; --panel2:#1b1815; --line:#2b2520;
+    --cream:#f4ede2; --muted:#a99c8b; --gold:#c9a06a; --gold-dim:#8a6f4c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--cream);
+    font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-weight:400; line-height:1.7; -webkit-font-smoothing:antialiased;
+    padding-bottom:76px;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:760px;margin:0 auto;padding:0 18px}
+  h1,h2,h3{font-family:'Amiri',Georgia,'Times New Roman',serif;font-weight:700;line-height:1.35;margin:0}
+  .eyebrow{
+    font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+    font-weight:500;margin:0 0 10px
+  }
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;background:rgba(11,10,9,.92);
+    border-bottom:1px solid var(--line);backdrop-filter:blur(8px)
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .wordmark{font-family:Georgia,'Times New Roman',serif;font-size:19px;letter-spacing:.14em;font-weight:700}
+  .wordmark span{color:var(--gold)}
+  .nav a.call{font-size:13px;color:var(--muted);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(180deg,rgba(11,10,9,.55) 0%,rgba(11,10,9,.86) 55%,rgba(11,10,9,1) 100%),
+      url('https://steakfever.com/wp-content/uploads/2026/05/image-11.jpg') center/cover no-repeat,
+      #0b0a09;
+    padding:64px 0 46px;text-align:center
+  }
+  .hero h1{font-size:38px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lead{color:#d9cdbd;font-size:16px;margin:14px auto 0;max-width:460px;font-weight:300}
+  .rule{width:52px;height:1px;background:var(--gold);margin:22px auto}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+  .chip{
+    font-size:12px;color:#d9cdbd;border:1px solid var(--line);background:rgba(20,18,16,.7);
+    padding:7px 12px;border-radius:999px
+  }
+  .chip b{color:var(--gold);font-weight:500}
+  /* ---------- sections ---------- */
+  section{padding:44px 0}
+  .sec-head{margin-bottom:22px}
+  .sec-head h2{font-size:27px}
+  .sec-head p{color:var(--muted);font-size:14px;margin:6px 0 0}
+  /* ---------- booking form ---------- */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.45)
+  }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label{display:block;font-size:12.5px;color:var(--muted);margin:0 0 6px}
+  input,select,textarea{
+    width:100%;background:#0f0d0c;color:var(--cream);border:1px solid var(--line);
+    border-radius:10px;padding:12px 12px;font-family:inherit;font-size:15px;appearance:none
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold-dim);box-shadow:0 0 0 3px rgba(201,160,106,.12)}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+    background-position:calc(0% + 16px) 20px,calc(0% + 21px) 20px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  textarea{min-height:74px;resize:vertical}
+  .hint{font-size:11.5px;color:#7d7264;margin:6px 0 0}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--gold);
+    background:var(--gold);color:#181410;font-weight:700;font-size:16px;cursor:pointer;
+    font-family:inherit;margin-top:18px
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--gold);border-color:var(--gold-dim)}
+  .err{color:#e08a6a;font-size:12.5px;margin:10px 0 0;display:none}
+  /* ---------- menu ---------- */
+  .dishes{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .dish{padding:16px 0;border-bottom:1px solid var(--line)}
+  .dish h3{font-size:19px}
+  .dish p{margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:300}
+  .dish .tag{font-size:10.5px;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
+  .menu-link{display:inline-block;margin-top:16px;font-size:13.5px;color:var(--gold);border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+  /* ---------- info ---------- */
+  .info{background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rows{display:grid;gap:16px}
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .row .ic{flex:0 0 34px;height:34px;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  .row b{display:block;font-size:14px;font-weight:500;margin-bottom:2px}
+  .row span{color:var(--muted);font-size:13px;font-weight:300}
+  footer{padding:26px 0 34px;text-align:center;color:#6f665a;font-size:11.5px}
+  footer .mark{font-family:Georgia,serif;letter-spacing:.18em;color:#8a8072;font-size:12px;margin-bottom:8px}
+  /* ---------- sticky bar ---------- */
+  .bar{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;gap:10px;
+    padding:10px 14px;background:rgba(11,10,9,.96);border-top:1px solid var(--line);
+    backdrop-filter:blur(10px)
+  }
+  .bar a{flex:1;text-align:center;padding:13px;border-radius:11px;font-size:14.5px;font-weight:500}
+  .bar .primary{background:var(--gold);color:#181410;font-weight:700}
+  .bar .secondary{border:1px solid var(--line);color:var(--cream)}
+  @media(min-width:620px){
+    .hero{padding:88px 0 64px}
+    .hero h1{font-size:52px}
+    .dishes{grid-template-columns:1fr 1fr;column-gap:28px}
+    .bar{display:none}
+    body{padding-bottom:0}
+    .grid{grid-template-columns:1fr 1fr 1fr}
+    .full{grid-column:1/-1}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="wordmark">STEAK<span>FEVER</span></div>
+    <a class="call" href="tel:+971585669019">+971 58 566 9019</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">أبوظبي · السعادة</p>
+    <h1>احجز طاولتك في <em>ستيك فيفر</em></h1>
+    <p class="lead">واغيو وقطع برايم وشاورما الواغيو المميزة — تُقدَّم حتى آخر الليل، سبعة أيام في الأسبوع.</p>
+    <div class="rule"></div>
+    <div class="chips">
+      <div class="chip">الأحد – الخميس <b>١١:٣٠ ص – ١٢:٣٠ م</b></div>
+      <div class="chip">الجمعة والسبت <b>١١:٣٠ ص – ١:٣٠ ص</b></div>
+      <div class="chip">آخر حجز <b>قبل الإغلاق بساعة</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">الحجز</p>
+      <h2>اختر التفاصيل، والباقي علينا</h2>
+      <p>اختر الوقت من ساعات عمل المطعم. يصل طلبك إلى فريق الحجوزات على واتساب ويؤكّدونه معك.</p>
+    </div>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="guests">عدد الأشخاص</label>
+          <select id="guests">
+            <option>١</option><option>٢</option><option selected>٣</option><option>٤</option>
+            <option>٥</option><option>٦</option><option>٧</option><option>٨</option>
+            <option>٩</option><option>١٠</option><option>١١</option><option>١٢</option>
+            <option>أكثر من ١٢</option>
+          </select>
+        </div>
+        <div>
+          <label for="date">التاريخ</label>
+          <input id="date" type="date">
+        </div>
+        <div class="full">
+          <label for="time">الوقت</label>
+          <select id="time"><option>اختر التاريخ أولاً</option></select>
+        </div>
+        <div>
+          <label for="occasion">المناسبة (اختياري)</label>
+          <select id="occasion">
+            <option value="">بدون مناسبة</option>
+            <option>عيد ميلاد</option>
+            <option>ذكرى</option>
+            <option>عشاء عمل</option>
+            <option>عائلي</option>
+          </select>
+        </div>
+        <div>
+          <label for="name">الاسم</label>
+          <input id="name" type="text" placeholder="الاسم الكامل" autocomplete="name">
+        </div>
+        <div>
+          <label for="phone">رقم الجوال</label>
+          <input id="phone" type="tel" placeholder="05x xxx xxxx" inputmode="tel" autocomplete="tel">
+        </div>
+        <div class="full">
+          <label for="notes">ملاحظات (اختياري)</label>
+          <textarea id="notes" placeholder="طاولة بعيدة عن الباب، كرسي أطفال، حساسية غذائية..."></textarea>
+        </div>
+      </div>
+      <p class="err" id="err">اكتب الاسم ورقم الجوال، واختر التاريخ والوقت.</p>
+      <button class="btn" id="send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>
+        أرسل الحجز على واتساب
+      </button>
+      <p class="hint">لا يُخصم أي مبلغ. الحجز يُثبَّت بعد رد المطعم على واتساب.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">من قائمتهم</p>
+      <h2>ما ينتظرك على الطاولة</h2>
+    </div>
+    <div class="dishes">
+      <div class="dish"><div class="tag">التوقيع</div><h3>شاورما الواغيو</h3><p>الطبق الذي لا يوجد عند غيرهم — واغيو متبّل على الطريقة الشرقية.</p></div>
+      <div class="dish"><div class="tag">الستيك</div><h3>ريب آي معتّق جاف</h3><p>يُشوى على اللهب المباشر ويُقدّم مع البطاطس والصلصات.</p></div>
+      <div class="dish"><div class="tag">الواغيو</div><h3>قطع واغيو</h3><p>درجات واغيو مختارة، تُقطع وتُقدّم مع الأرز أو البطاطس.</p></div>
+      <div class="dish"><div class="tag">المشاوي</div><h3>أضلاع وقطع برايم</h3><p>من قسم اللحوم والدجاج، مع الأرز والصلصات.</p></div>
+      <div class="dish"><div class="tag">أخرى</div><h3>برجر ومأكولات بحرية</h3><p>وبجانبها المقبلات والسلطات والحلويات والمشروبات.</p></div>
+      <div class="dish"><div class="tag">المناسبات</div><h3>عشاء خاص ومجموعات</h3><p>أعياد الميلاد والذكرى وعشاء الشركات — اطلب قائمة المناسبات.</p></div>
+    </div>
+    <a class="menu-link" href="https://menu.plato.ae/en/steak-fever/home" target="_blank" rel="noopener">القائمة الكاملة والأسعار ↗</a>
+  </div>
+</section>
+
+<section class="info">
+  <div class="wrap">
+    <div class="rows">
+      <div class="row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <div><b>الموقع</b><span>شارع جبل مريشد، السعادة، المنطقة ١، أبوظبي — موقف مجاني في الموقع.</span></div>
+      </div>
+      <div class="row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><b>ساعات العمل</b><span>الأحد – الخميس: ١١:٣٠ صباحاً – ١٢:٣٠ بعد منتصف الليل<br>الجمعة والسبت: ١١:٣٠ صباحاً – ١:٣٠ بعد منتصف الليل</span></div>
+      </div>
+      <div class="row">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div><b>الحجز والاستفسار</b><span>واتساب وهاتف على الرقم نفسه: <a href="tel:+971585669019" style="color:var(--gold)">+971 58 566 9019</a></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">STEAK FEVER · ABU DHABI</div>
+    نموذج تجريبي لعرض فكرة الحجز الإلكتروني — ليس الموقع الرسمي للمطعم، وكل البيانات مأخوذة من موقعه المنشور.
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="primary" href="#book">احجز طاولة</a>
+  <a class="secondary" href="tel:+971585669019">اتصل</a>
+</div>
+
+<script>
+(function(){
+  var dateEl=document.getElementById('date');
+  var timeEl=document.getElementById('time');
+  var guestsEl=document.getElementById('guests');
+  var occEl=document.getElementById('occasion');
+  var nameEl=document.getElementById('name');
+  var phoneEl=document.getElementById('phone');
+  var notesEl=document.getElementById('notes');
+  var errEl=document.getElementById('err');
+  var sendBtn=document.getElementById('send');
+  var WA='https://wa.me/971585669019';
+  var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function iso(d){return d.toISOString().slice(0,10)}
+  var today=new Date();
+  dateEl.min=iso(today);
+  var max=new Date(); max.setDate(max.getDate()+60); dateEl.max=iso(max);
+
+  function buildTimes(){
+    timeEl.innerHTML='';
+    if(!dateEl.value){ timeEl.innerHTML='<option>اختر التاريخ أولاً</option>'; return; }
+    var d=new Date(dateEl.value+'T12:00:00');
+    var wd=d.getDay(); // 0=Sun
+    var lateNight = (wd===5||wd===6); // Fri, Sat close 01:30
+    // last reservation one hour before close:
+    // Sun-Thu close 00:30 -> last 23:30 ; Fri-Sat close 01:30 -> last 00:30
+    var last = lateNight ? (24*60+30) : (23*60+30); // absolute minutes
+    var start = 11*60+30;
+    var opts=[];
+    for(var t=start;t<=last;t+=30){
+      var h=Math.floor(t/60)%24, m=t%60;
+      var h12=h%12; if(h12===0)h12=12;
+      var suf = (t<12*60)?'ص':(t<24*60?'م':'ص');
+      opts.push({v:(h<10?'0':'')+h+':'+(m<10?'0':'')+m, label:h12+':'+(m<10?'0':'')+m+' '+suf});
+    }
+    opts.forEach(function(o){
+      var op=document.createElement('option'); op.value=o.v; op.textContent=o.label; timeEl.appendChild(op);
+    });
+  }
+  dateEl.addEventListener('change',buildTimes);
+
+  function waText(){
+    var d=new Date(dateEl.value+'T12:00:00');
+    var dateStr=DAYS[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];
+    var t=timeEl.options[timeEl.selectedIndex].textContent;
+    var lines=[
+      'مرحباً ستيك فيفر، أرغب بحجز طاولة.',
+      'الاسم: '+nameEl.value.trim(),
+      'عدد الأشخاص: '+guestsEl.value,
+      'التاريخ: '+dateStr,
+      'الوقت: '+t
+    ];
+    if(occEl.value) lines.push('المناسبة: '+occEl.value);
+    if(notesEl.value.trim()) lines.push('ملاحظات: '+notesEl.value.trim());
+    lines.push('جوال التواصل: '+phoneEl.value.trim());
+    return lines.join('\n');
+  }
+  sendBtn.addEventListener('click',function(){
+    if(!nameEl.value.trim()||!phoneEl.value.trim()||!dateEl.value||!timeEl.value){
+      errEl.style.display='block'; return;
+    }
+    errEl.style.display='none';
+    window.open(WA+'?text='+encodeURIComponent(waText()),'_blank');
+  });
+})();
+</script>
+</body>
+</html>
