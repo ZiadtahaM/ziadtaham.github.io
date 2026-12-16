@@ -233,7 +233,7 @@
     var el=document.createElement('div');
     el.className='card';
     el.innerHTML='<div><div class="nm">'+p[0]+'</div><div class="pr">من '+ar(p[1])+' ر.س <small>/ عبوة</small></div></div>'+
-      '<div class="add"><button class="plus" data-i="'+i+'" aria-label="أضف">+</button><div class="q" id="q'+i+'">٠</div><button data-i="'+i+'" class="minus" aria-label="أنقص">−</button></div>';
+      '<div class="add"><button data-i="'+i+'" class="minus" aria-label="أنقص">−</button><div class="q" id="q'+i+'">٠</div><button class="plus" data-i="'+i+'" aria-label="أضف">+</button></div>';
     grid.appendChild(el);
   });
   grid.addEventListener('click',function(e){
