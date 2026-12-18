@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فحص جاهزية الفاتورة الإلكترونية لمتجرك — عشر أسئلة في دقيقتين</title>
+<meta name="description" content="فحص ذاتي مجاني لمتاجر سلة وزد: عشر أسئلة تعرف بها ما ينقص متجرك قبل موعد الربط بالفاتورة الإلكترونية (الموجة ٢٥، ١ فبراير ٢٠٢٧).">
+<meta name="robots" content="index,follow">
+<style>
+  :root{
+    --ink:#1c1b19; --ink2:#5a5750; --line:#e3ded4; --page:#fbf9f5; --card:#ffffff;
+    --ok:#1f6f4a; --bad:#8a2b1e; --warn:#8a6a1e;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);
+    font-family:"Segoe UI","Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.85}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 18px 64px}
+  header h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+  header p{margin:0 0 8px;color:var(--ink2);font-size:16px}
+  .meta{font-size:13px;color:var(--ink2);margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+  fieldset{border:0;padding:0;margin:0}
+  .q{padding:14px 0;border-bottom:1px solid var(--line)}
+  .q:last-of-type{border-bottom:0}
+  .q label.qt{display:block;font-size:16px;margin:0 0 10px}
+  .q .hint{display:block;font-size:13px;color:var(--ink2);margin-top:4px}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;min-height:46px;border:1px solid var(--line);background:#fff;border-radius:10px;
+    font-size:15px;color:var(--ink);cursor:pointer;font-family:inherit}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  input[type=text]{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);
+    border-radius:10px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+  .go{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--ink);color:#fff;
+    font-size:17px;font-family:inherit;cursor:pointer;margin-top:6px}
+  .go:active{opacity:.9}
+  .note{font-size:13px;color:var(--ink2);margin-top:10px}
+  #result{display:none}
+  .score{display:flex;align-items:baseline;gap:10px;margin:0 0 6px}
+  .score b{font-size:44px;line-height:1}
+  .score span{color:var(--ink2);font-size:14px}
+  .counts{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--ink2);margin:0 0 18px}
+  ul.checks{list-style:none;padding:0;margin:0}
+  ul.checks li{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;background:#fff}
+  ul.checks li.ok{border-inline-start:4px solid var(--ok)}
+  ul.checks li.no{border-inline-start:4px solid var(--bad)}
+  ul.checks li.unk{border-inline-start:4px solid var(--warn)}
+  ul.checks .h{display:flex;gap:8px;align-items:center;margin:0 0 6px;font-size:15px}
+  ul.checks .h em{font-style:normal;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--ink2)}
+  ul.checks li.no .h em{color:var(--bad);border-color:var(--bad)}
+  ul.checks li.ok .h em{color:var(--ok);border-color:var(--ok)}
+  ul.checks li.unk .h em{color:var(--warn);border-color:var(--warn)}
+  ul.checks p{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+  ul.checks p.fix{color:var(--ink)}
+  h2{font-size:20px;margin:26px 0 12px}
+  .gap{border-inline-start:4px solid var(--ink2)}
+  footer{margin-top:30px;font-size:13px;color:var(--ink2)}
+  footer a{color:inherit}
+  .hidden{display:none}
+  @media(min-width:768px){ .wrap{padding:40px 24px 80px} header h1{font-size:30px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>فحص جاهزية الفاتورة الإلكترونية لمتجرك</h1>
+    <p>عشر أسئلة، دقيقتان، وتقرير يقول لك ما ينقص متجرك قبل موعد الربط — ومن أين تبدأ.</p>
+    <p class="meta">لمتاجر سلة وزد. الفحص يعمل داخل متصفحك ولا يُرسل بياناتك إلى أي مكان.</p>
+  </header>
+
+  <form id="form" novalidate>
+    <div class="card">
+      <fieldset>
+        <div class="q">
+          <label class="qt" for="vat">رقم التسجيل الضريبي في المتجر
+            <span class="hint">خمسة عشر رقمًا، يبدأ وينتهي بالرقم ٣.</span>
+          </label>
+          <input type="text" id="vat" inputmode="numeric" autocomplete="off" placeholder="3xxxxxxxxxxxxx3">
+        </div>
+
+        <div class="q">
+          <span class="qt">هل رقم السجل التجاري مضاف في بيانات المتجر؟</span>
+          <div class="seg" data-q="cr"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل العنوان الوطني مكتمل: مدينة، شارع، ورمز بريدي؟</span>
+          <div class="seg" data-q="address"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل نسبة الضريبة ١٥٪ مطبقة على المنتجات الخاضعة؟</span>
+          <div class="seg" data-q="rate"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button><button type="button" data-v="idk" aria-pressed="false">لا أعرف</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل كل المنتجات لها سعر أكبر من صفر؟</span>
+          <div class="seg" data-q="price"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل كل المنتجات الخاضعة للضريبة معلَّمة في المتجر كخاضعة؟</span>
+          <div class="seg" data-q="taxable"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button><button type="button" data-v="idk" aria-pressed="false">لا أعرف</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل لكل منتج كود SKU؟</span>
+          <div class="seg" data-q="sku"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل تجمع رقم ضريبة المشتري في طلبات الشركات؟</span>
+          <div class="seg" data-q="buyer"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل أرقام الفواتير متسلسلة بلا فراغ ولا تكرار؟</span>
+          <div class="seg" data-q="numbering"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button><button type="button" data-v="idk" aria-pressed="false">لا أعرف</button></div>
+        </div>
+
+        <div class="q">
+          <span class="qt">هل تعرف ما تفعله عند استرجاع مبلغ أو إلغاء طلب؟</span>
+          <div class="seg" data-q="credit"><button type="button" data-v="yes" aria-pressed="false">نعم</button><button type="button" data-v="no" aria-pressed="false">لا</button></div>
+        </div>
+      </fieldset>
+      <button type="submit" class="go">اعرض التقرير</button>
+      <p class="note">الفحص ذاتي: لا يتصل بمنصة سلة أو زد ولا بهيئة الزكاة، ولا يصدر فواتير.</p>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <div class="card">
+      <div class="score"><b id="score">0٪</b><span id="scoreNote"></span></div>
+      <div class="counts" id="counts"></div>
+      <ul class="checks" id="list"></ul>
+      <h2>ما لا تستطيع المنصة عمله</h2>
+      <ul class="checks">
+        <li class="gap">
+          <div class="h"><em>خارج إعدادات المنصة</em> <strong>رمز QR والتوقيع الرقمي</strong></div>
+          <p>إعدادات المتجر وحدها لا تُصدر فاتورة موقعة تحمل رمز QR مطابقًا وتربطها بمنصة فاتورة؛ هذا يحتاج نظامًا أو تطبيقًا يبني الفاتورة ويرسلها.</p>
+          <p class="fix">التالي: هذه هي الحلقة التي يُبنى لها تطبيق أو مزوّد ربط، وليست إعدادًا في لوحة المتجر.</p>
+        </li>
+      </ul>
+      <p class="note"><button type="button" id="copy" style="min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:15px;cursor:pointer">انسخ التقرير نصًا</button></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>هذا فحص ذاتي وليس شهادة، ولا يمثل اعتمادًا من هيئة الزكاة والضريبة والجمارك. القواعد المرجعية في صفحات الهيئة الرسمية:
+      <a href="https://zatca.gov.sa/ar/E-Invoicing/Pages/default.aspx" rel="noopener">الفوترة الإلكترونية</a> و
+      <a href="https://zatca.gov.sa/ar/MediaCenter/News/Pages/Wave25-E-invoicing.aspx" rel="noopener">الموجة الخامسة والعشرون</a>.
+    </p>
+    <p>الموجة ٢٥ تشمل المنشآت التي تجاوزت إيراداتها الخاضعة للضريبة ١٨٧٥٠٠ ريال في أي من ٢٠٢٢ أو ٢٠٢٣ أو ٢٠٢٤ أو ٢٠٢٥، والربط في موعد أقصاه ١ فبراير ٢٠٢٧.</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var answers = {};
+  document.querySelectorAll('.seg').forEach(function(seg){
+    seg.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      seg.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      b.setAttribute('aria-pressed','true');
+      answers[seg.getAttribute('data-q')] = b.getAttribute('data-v');
+    });
+  });
+
+  var VAT = /^3\d{13}3$/;
+
+  function item(status, title, detail, fix){
+    return {status:status, title:title, detail:detail, fix:fix};
+  }
+
+  function build(){
+    var vat = (document.getElementById('vat').value || '').replace(/\s|-/g,'');
+    var out = [];
+
+    if(!vat){
+      out.push(item('no','رقم التسجيل الضريبي','لا يوجد رقم مسجل. الفاتورة الإلكترونية لا تصدر بدونه.','أدخل رقمك الضريبي في بيانات المتجر.'));
+    } else if(!VAT.test(vat)){
+      out.push(item('no','رقم التسجيل الضريبي','الرقم المدخل ليس بالصيغة الصحيحة: خمسة عشر رقمًا يبدأ وينتهي بـ٣.','راجع الرقم في شهادة التسجيل الضريبي.'));
+    } else {
+      out.push(item('ok','رقم التسجيل الضريبي','الرقم موجود وبالصيغة الصحيحة.',''));
+    }
+
+    var map = [
+      ['cr','السجل التجاري','رقم السجل التجاري مطلوب في بيانات البائع على الفاتورة.','أضف رقم السجل التجاري أو ارفع شهادته في بيانات المتجر.'],
+      ['address','عنوان البائع','العنوان الوطني مطلوب على الفاتورة.','أكمل المدينة والشارع والرمز البريدي.'],
+      ['rate','نسبة الضريبة','النسبة القياسية ١٥٪.','اضبط النسبة على ١٥٪ ما لم يكن لديك سبب نظامي مختلف.'],
+      ['price','أسعار المنتجات','المنتج بدون سعر لا يمكن أن يظهر في فاتورة صحيحة.','صحح أسعار المنتجات أو احذف غير الجاهز منها.'],
+      ['taxable','خضوع المنتجات للضريبة','منتج خاضع ومعلَّم كغير خاضع يخرج بضريبة صفر.','فعّل الضريبة على المنتجات الخاضعة، واحتفظ بما يثبت الإعفاء لغيرها.'],
+      ['sku','أكواد المنتجات','ليست شرطًا نظاميًا، لكنها تقلل أخطاء المطابقة.','أضف SKU لكل منتج قبل الإصدار.'],
+      ['buyer','رقم ضريبة المشتري','فواتير الشركات تحتاج رقم المشتري الضريبي.','أضف حقلًا اختياريًا في إتمام الطلب، وأكمله يدويًا لفواتير الشركات.'],
+      ['numbering','تسلسل أرقام الفواتير','الفراغ أو التكرار يكسر السلسلة ويرفض الفواتير التالية.','راجع صفحة الطلبات وتأكد أن الأرقام متسلسلة.'],
+      ['credit','الاسترجاع والإلغاء','الإلغاء الخاطئ يفسد سلسلة الفواتير.','اكتب إجراءً واضحًا: إشعار دائن بدل تعديل فاتورة صادرة.']
+    ];
+
+    map.forEach(function(row){
+      var v = answers[row[0]];
+      if(v === 'yes') out.push(item('ok', row[1], 'مؤكد من إجابتك.', ''));
+      else if(v === 'no') out.push(item('no', row[1], row[2], row[3]));
+      else out.push(item('unk', row[1], 'لم تُجب، أو لا تعرف. هذا بند يحتاج تأكيدًا قبل الموعد.', row[3]));
+    });
+
+    return out;
+  }
+
+  function render(){
+    var items = build();
+    var applicable = items.filter(function(i){ return i.status !== 'unk'; });
+    var passed = applicable.filter(function(i){ return i.status === 'ok'; }).length;
+    var score = applicable.length ? Math.round(passed/applicable.length*100) : 0;
+    var blockers = items.filter(function(i){ return i.status === 'no'; }).length;
+    var unknowns = items.filter(function(i){ return i.status === 'unk'; }).length;
+
+    document.getElementById('score').textContent = score + '٪';
+    document.getElementById('scoreNote').textContent = 'سليمة ' + passed + ' من ' + applicable.length + ' نقطة قابلة للفحص';
+    document.getElementById('counts').innerHTML =
+      '<span>' + blockers + ' تحتاج إصلاحًا</span><span>' + unknowns + ' تحتاج تأكيدًا</span>';
+
+    var labels = {ok:'سليم', no:'يحتاج إصلاح', unk:'يحتاج تأكيد'};
+    var cls = {ok:'ok', no:'no', unk:'unk'};
+    document.getElementById('list').innerHTML = items.map(function(i){
+      return '<li class="' + cls[i.status] + '"><div class="h"><em>' + labels[i.status] + '</em><strong>' +
+        i.title + '</strong></div><p>' + i.detail + '</p>' +
+        (i.fix ? '<p class="fix">الإصلاح: ' + i.fix + '</p>' : '') + '</li>';
+    }).join('');
+
+    var res = document.getElementById('result');
+    res.style.display = 'block';
+    res.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  document.getElementById('form').addEventListener('submit', function(e){ e.preventDefault(); render(); });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var lines = ['تقرير جاهزية الفاتورة الإلكترونية — ' + new Date().toLocaleDateString('ar-SA'),
+      'النتيجة: ' + document.getElementById('score').textContent,
+      document.getElementById('scoreNote').textContent, ''];
+    document.querySelectorAll('#list li').forEach(function(li){
+      lines.push('- ' + li.querySelector('strong').textContent + ': ' + li.querySelector('p').textContent);
+    });
+    var text = lines.join('\n');
+    var btn = this;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ btn.textContent = 'تم النسخ'; },
+        function(){ btn.textContent = 'تعذر النسخ'; });
+    } else {
+      var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand('copy'); btn.textContent = 'تم النسخ'; }
+      catch(err){ btn.textContent = 'تعذّر النسخ'; } document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
