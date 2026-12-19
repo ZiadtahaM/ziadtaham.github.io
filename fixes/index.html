@@ -27,18 +27,18 @@
 <body>
 <div class="wrap">
   <h1>Three pages, three fixes</h1>
-  <p class="lede">Three businesses whose own websites were losing them something - an order route that did not work, a name cut in half at the edge of the screen, and a menu laid over the first thing a visitor reads. Each image is their real page, captured as it is, beside the same page with the one thing fixed. Nothing else was changed.</p>
+  <p class="lede">Three businesses whose own websites were losing them something - an order route that did not work, a name cut in half at the edge of the screen, and a menu laid over the first thing a visitor reads. Each image is their real page, captured as it is, beside the same page with the one thing fixed. Nothing else was changed. All three were measured and captured on 19 December 2026.</p>
 
   <section class="study">
     <h2>A laundry in Sharjah</h2>
     <p class="place">Laundry and dry cleaning, Sharjah, UAE</p>
-    <p class="what"><strong>What was broken.</strong> Every WhatsApp route on the page was dead. The icon in the header pointed at an image file that no longer exists, and the floating WhatsApp button had no working link.</p>
+    <p class="what"><strong>What was broken.</strong> The WhatsApp button showed a broken image. Both WhatsApp buttons on the page - the one in the header and the floating one - draw their icon from a file on another domain that no longer exists, so each renders as the browser's broken-image glyph. The links behind them work; the picture a visitor sees is broken, and a contact button that looks broken is one most visitors will not press.</p>
     <div class="shots">
       <figure><figcaption>Their page before</figcaption><img src="img/case-1-before.png" alt="Before"></figure>
       <figure><figcaption>With the fix</figcaption><img src="img/case-1-after.png" alt="After"></figure>
     </div>
-    <p class="cost"><strong>What it cost them.</strong> The button they advertise for taking pickup orders could not take an order.</p>
-    <p class="how">Captured at 1280px viewport, full window, same frame before and after.</p>
+    <p class="cost"><strong>What it cost them.</strong> Their pickup orders come through WhatsApp, and the button for it was the one thing on the page that looked broken.</p>
+    <p class="how">Captured at 1280px viewport, full window, same frame before and after, on 19 December 2026. A capture cannot show an HTTP status, so, checked in the page's source on 19 December 2026: the icon file the buttons point at returns 404, while both buttons' links point at a working WhatsApp number. The fault is the image, not the route. The after frame shows the icon restored.</p>
   </section>
   <section class="study">
     <h2>A tours operator in Amman</h2>
@@ -49,7 +49,7 @@
       <figure><figcaption>With the fix</figcaption><img src="img/case-2-after.png" alt="After"></figure>
     </div>
     <p class="cost"><strong>What it cost them.</strong> The first thing a visitor sees is the company's own name, half missing.</p>
-    <p class="how">Captured at 1280px viewport, full window, same frame before and after - measured 1381px wide before, 1280 after.</p>
+    <p class="how">Captured at 1280px viewport, full window, same frame before and after - measured 1381px wide before, 1280 after, on 19 December 2026.</p>
   </section>
   <section class="study">
     <h2>A skin clinic in Dubai</h2>
@@ -60,7 +60,7 @@
       <figure><figcaption>With the fix</figcaption><img src="img/case-3-after.png" alt="After"></figure>
     </div>
     <p class="cost"><strong>What it cost them.</strong> The headline the clinic pays to show - where Dubai goes for beauty - could not be read past the menu on top of it.</p>
-    <p class="how">Captured at 1280px viewport, full window, no hover and no click, same frame before and after. One rule changed: the dropdown is hidden until it is hovered, instead of being laid over the page.</p>
+    <p class="how">Captured at 1280px viewport, full window, no hover and no click, same frame before and after, on 19 December 2026. One rule changed: the dropdown is hidden until it is hovered, instead of being laid over the page.</p>
   </section>
 </div>
 </body>
