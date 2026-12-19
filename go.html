@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening…</title>
+<meta name="robots" content="noindex">
+<style>body{font:16px/1.5 system-ui,-apple-system,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f4efec;color:#251f21}a{color:#251f21}</style>
+</head>
+<body>
+<p id="fallback">Opening…</p>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  function clean(v, fallback) {
+    var s = (v || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+    return s || fallback;
+  }
+  var to = clean(params.get('to'), 'hub');
+  var src = clean(params.get('src'), 'direct');
+  var dest = {
+    shop: 'https://ziadtaham.github.io/shop/',
+    portfolio: 'https://ziadtaham.github.io/ziad-taha-portfolio/',
+    hub: 'https://ziadtaham.github.io/bio/v3/',
+    kits: 'https://ziadtaham.github.io/kits/',
+    checklist: 'https://github.com/ZiadtahaM/arabic-storefront-checklist'
+  }[to] || 'https://ziadtaham.github.io/bio/v3/';
+
+  // One count per destination and source. No cookies, no storage, no identifiers:
+  // the request carries nothing but this key, and the page stores nothing.
+  var img = new Image();
+  img.referrerPolicy = 'no-referrer';
+  img.src = 'https://abacus.jasoncameron.dev/hit/ziadtaha/' + to + '-' + src;
+
+  document.getElementById('fallback').innerHTML = 'Opening <a href="' + dest + '">' + dest + '</a>';
+  setTimeout(function () { location.replace(dest); }, 150);
+})();
+</script>
+</body>
+</html>
