@@ -258,7 +258,8 @@ footer p{margin:0 0 6px}
 <script data-goatcounter="https://ziadtaha.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 <script>
-addEventListener("load",function(){document.querySelectorAll('a[href^="http"], a[href^="mailto:"]').forEach(function(a){var h=a.getAttribute("href");if(h.indexOf("ziadtaham.github.io")>-1)return;a.addEventListener("click",function(){if(!window.goatcounter||!window.goatcounter.count)return;var p=h.replace(/^mailto:/,"mailto/").replace(/^https?:\/\//,"").split("?")[0];window.goatcounter.count({path:"outbound/"+p,title:h,event:true});});});});
+addEventListener("load",function(){document.querySelectorAll('a[href^="http"], a[href^="mailto:"]').forEach(function(a){var h=a.getAttribute("href");if(h.indexOf("ziadtaham.github.io")>-1)return;a.addEventListener("click",function(){if(!window.goatcounter||!window.goatcounter.count)return;var p;if(h.indexOf("mailto:")===0){p="mailto";}else{p=h.replace(/^https?:\/\//,"").split("?")[0].split("#")[0];}var t=(a.innerText||"").trim().slice(0,80);window.goatcounter.count({path:"outbound/"+p,title:t,referrer:"",event:true});});});});
 </script>
+
 </body>
 </html>
