@@ -19,8 +19,14 @@ import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = execSync('git rev-parse --show-toplevel', { cwd: HERE, encoding: 'utf8' }).trim();
-const SITE = path.basename(REPO); // ziadtaham.github.io
-const PAGES_ROOT = `https://${SITE}/demo-shells`;
+const REMOTE = execSync('git remote get-url origin', { cwd: HERE, encoding: 'utf8' }).trim();
+const m = REMOTE.match(/github\.com[:/]([^/]+)\/(.+?)(?:\.git)?$/);
+if (!m) fail(`cannot read the GitHub repo from origin: ${REMOTE}`);
+const [, OWNER, REPO_NAME] = m;
+const SITE_ROOT = REPO_NAME.toLowerCase() === `${OWNER.toLowerCase()}.github.io`
+  ? `https://${REPO_NAME}/`
+  : `https://${OWNER}.github.io/${REPO_NAME}/`;
+const PAGES_ROOT = SITE_ROOT.replace(/\/$/, '') + '/demo-shells';
 
 const DEFAULTS = {
   gulf: { accent: '#0f5132' },
@@ -64,13 +70,18 @@ const isPlaceholder = (v) => {
   return !d || /^0*1?0*$/.test(d);
 };
 
+const needsPhone = vertical === 'egypt' || vertical === 'school';
 const phone = digits(args.phone);
-if (!phone) fail('--phone is required: a demo cannot go out without a real number');
-if (phone.length < 8) fail('--phone looks too short');
-if (isPlaceholder(phone)) fail('--phone is a placeholder (all zeros). Pass the real number.');
+if (needsPhone) {
+  if (!phone) fail('--phone is required: a demo cannot go out without a real number');
+  if (phone.length < 8) fail('--phone looks too short');
+  if (isPlaceholder(phone)) fail('--phone is a placeholder (all zeros). Pass the real number.');
+} else if (phone && isPlaceholder(phone)) {
+  fail('--phone is a placeholder (all zeros). Pass the real number or leave it out.');
+}
 
 const whatsapp = digits(args.whatsapp) || (phone.startsWith('0') ? '20' + phone.slice(1) : phone);
-if (isPlaceholder(whatsapp)) fail('--whatsapp is a placeholder (all zeros). Pass the real number.');
+if (needsPhone && isPlaceholder(whatsapp)) fail('--whatsapp is a placeholder (all zeros). Pass the real number.');
 
 const waitSeconds = Number(args.wait || 240);
 if (!Number.isFinite(waitSeconds) || waitSeconds < 10) fail('--wait must be a number of seconds, 10 or more');
@@ -101,8 +112,10 @@ cfg._note = `PROSPECT DEMO for ${name}. Sample items; replace with their own bef
 cfg.name = name;
 cfg.initials = initials;
 cfg.accent = accent;
-cfg.phone = phone;
-cfg.whatsapp = whatsapp;
+if (needsPhone) {
+  cfg.phone = phone;
+  cfg.whatsapp = whatsapp;
+}
 fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
 
 // 3. commit and push
@@ -136,5 +149,5 @@ if (!live) {
 }
 
 console.log(`\n  ✓ ${vertical} shell "${name}" — ${url}`);
-console.log(`    initials ${initials} · accent ${accent} · phone ${phone} · whatsapp ${whatsapp}`);
+console.log(`    initials ${initials} · accent ${accent}${needsPhone ? ` · phone ${phone} · whatsapp ${whatsapp}` : ''}`);
 console.log(`    pushed in ${pushTime}s, live after ${total}s\n`);

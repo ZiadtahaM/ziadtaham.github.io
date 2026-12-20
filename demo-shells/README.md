@@ -50,11 +50,15 @@ It copies the template for that vertical into `noor-prep/`, fills `config.json` 
 from the name, accent, phone, whatsapp derived from the phone), commits, pushes, waits for Pages
 and prints the live URL and the elapsed time. `--accent #7c3a2d` overrides the vertical's colour.
 
-**The phone is required and checked.** The command refuses to run without `--phone`, refuses a
-number shorter than 8 digits, and refuses an all-zero placeholder, so a demo cannot go out with a
-dialer that calls nobody. `whatsapp` defaults to the same number in international form (`01…` →
-`201…`). If a hand-edited `config.json` has no `phone`/`whatsapp`, the page itself shows a red
-"رقم التواصل غير مضبوط" banner and disables the call and WhatsApp buttons.
+**The phone is required for egypt and school, and checked.** For those two the command refuses to
+run without `--phone`, refuses a number shorter than 8 digits, and refuses an all-zero placeholder,
+so a demo cannot go out with a dialer that calls nobody. `whatsapp` defaults to the same number in
+international form (`01…` → `201…`). If a hand-edited `config.json` has no `phone`/`whatsapp`, the
+page itself shows a red "رقم التواصل غير مضبوط" banner and disables the call and WhatsApp buttons.
+The gulf shell has no contact field, so it takes no `--phone`; passing one anyway is refused only if
+it is all zeros.
+
+`--wait <seconds>` (default 240) caps how long the command waits for Pages before it gives up.
 
 Manual route, if you prefer: copy a template folder, edit its `config.json`, commit, push, open the
 URL. Same result, one minute longer.
