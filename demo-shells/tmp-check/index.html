@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>متجر — نموذج عرض</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#0f5132;
+    --accent-ink:#ffffff;
+    --ink:#14181c;
+    --muted:#6b7280;
+    --line:#e6e8eb;
+    --page:#ffffff;
+    --soft:#f6f7f8;
+    --radius:14px;
+    --tab-h:62px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"IBM Plex Sans Arabic",-apple-system,"Segoe UI",Tahoma,sans-serif;
+    color:var(--ink);
+    background:var(--soft);
+    -webkit-text-size-adjust:100%;
+    padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom,0px) + 8px);
+  }
+  img{max-width:100%;display:block}
+  button{font-family:inherit}
+
+  /* demo chrome: ours, not the store's */
+  .demo-bar{
+    display:flex;align-items:center;gap:8px;justify-content:space-between;
+    padding:7px 12px;background:#111418;color:#cfd4da;font-size:11px;line-height:1.4;
+  }
+  .demo-bar b{font-weight:600;color:#fff}
+  .demo-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .demo-switch{flex:0 0 auto}
+  .demo-switch{display:flex;gap:2px;background:#262b31;border-radius:999px;padding:2px}
+  .demo-switch button{
+    border:0;background:transparent;color:#aeb6bf;font-size:11px;font-weight:600;
+    padding:4px 10px;border-radius:999px;cursor:pointer;
+  }
+  .demo-switch button[aria-pressed="true"]{background:#fff;color:#111418}
+
+  .wrap{max-width:1060px;margin:0 auto;background:var(--page);min-height:100vh}
+  .store{padding:0 14px}
+
+  /* 1. announcement: a strip in the flow, never over the products */
+  .announce{
+    display:flex;align-items:center;gap:8px;
+    background:color-mix(in srgb, var(--accent) 10%, #fff);
+    color:color-mix(in srgb, var(--accent) 78%, #000);
+    border-bottom:1px solid color-mix(in srgb, var(--accent) 22%, #fff);
+    padding:9px 14px;font-size:13px;font-weight:500;
+  }
+  .announce .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .announce .txt{flex:1 1 auto}
+  .announce .x{
+    border:0;background:transparent;color:inherit;opacity:.55;font-size:15px;
+    line-height:1;padding:2px 4px;cursor:pointer;flex:0 0 auto;
+  }
+  .announce[hidden]{display:none}
+
+  /* header */
+  .head{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;flex:0 0 auto;
+    background:var(--accent);color:var(--accent-ink);
+    display:grid;place-items:center;font-weight:700;font-size:16px;letter-spacing:0;
+    overflow:hidden;
+  }
+  .logo img{width:100%;height:100%;object-fit:cover}
+  .who{flex:1 1 auto;min-width:0}
+  .who h1{margin:0;font-size:17px;font-weight:700;line-height:1.25}
+  .who p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .cart{
+    position:relative;border:1px solid var(--line);background:#fff;border-radius:12px;
+    width:42px;height:42px;display:grid;place-items:center;cursor:pointer;flex:0 0 auto;
+  }
+  .cart svg{width:19px;height:19px}
+  .cart .n{
+    position:absolute;top:-5px;inset-inline-end:-5px;background:var(--accent);color:var(--accent-ink);
+    font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:999px;
+    display:grid;place-items:center;padding:0 4px;
+  }
+
+  /* chips */
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);
+    font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+  /* hero */
+  .hero{
+    border-radius:18px;padding:22px 18px;margin-bottom:16px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 26%, #fff) 0%, transparent 60%),
+      color-mix(in srgb, var(--accent) 8%, #fff);
+    border:1px solid color-mix(in srgb, var(--accent) 18%, #fff);
+  }
+  .hero .kicker{
+    font-size:11px;font-weight:700;letter-spacing:.08em;
+    color:color-mix(in srgb, var(--accent) 70%, #000);margin:0 0 6px;
+  }
+  .hero h2{margin:0;font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+  .hero p{margin:6px 0 14px;font-size:13px;color:var(--muted);line-height:1.6}
+  .hero .cta{
+    display:inline-block;background:var(--accent);color:var(--accent-ink);
+    border:0;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:22px}
+  .card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .thumb{aspect-ratio:1/1;background:var(--soft);position:relative;overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .tile{
+    width:100%;height:100%;display:grid;place-items:center;
+    background:
+      radial-gradient(90% 90% at 20% 10%, color-mix(in srgb, var(--accent) 30%, #fff) 0%, transparent 65%),
+      color-mix(in srgb, var(--accent) 12%, #fff);
+    color:color-mix(in srgb, var(--accent) 55%, #000);
+    font-size:34px;font-weight:700;
+  }
+  .tag{
+    position:absolute;top:8px;inset-inline-start:8px;background:#fff;color:var(--ink);
+    font-size:10px;font-weight:600;padding:3px 7px;border-radius:6px;border:1px solid var(--line);
+  }
+  .body{padding:10px 10px 12px}
+  .name{margin:0;font-size:13.5px;font-weight:600;line-height:1.45;min-height:39px}
+  .price-row{display:flex;align-items:baseline;gap:7px;margin-top:6px;flex-wrap:wrap}
+  .price{font-size:15px;font-weight:700;letter-spacing:0}
+  .price small{font-size:11px;font-weight:600;margin-inline-start:2px}
+  .old{font-size:12px;color:var(--muted);text-decoration:line-through}
+  .add{
+    margin-top:10px;width:100%;border:1px solid var(--accent);background:#fff;color:var(--accent);
+    border-radius:9px;padding:8px 0;font-size:12.5px;font-weight:600;cursor:pointer;
+  }
+
+  /* tab bar */
+  .tabbar{
+    position:fixed;bottom:0;inset-inline:0;z-index:40;
+    background:#fff;border-top:1px solid var(--line);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    display:grid;grid-template-columns:repeat(5,1fr);
+    height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px));
+  }
+  .tab{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    color:var(--muted);font-size:10.5px;font-weight:500;text-decoration:none;padding:0 2px;
+  }
+  .tab svg{width:21px;height:21px}
+  .tab[aria-current="page"]{color:var(--accent)}
+  .tab .lbl{white-space:nowrap}
+
+  .foot{padding:18px 14px 26px;text-align:center;color:var(--muted);font-size:11px;line-height:1.7}
+  .foot b{color:var(--ink);font-weight:600}
+  .foot a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--accent) 40%, #fff)}
+
+  @media (min-width:760px){
+    .store{padding:0 26px}
+    .grid{grid-template-columns:repeat(4,1fr);gap:16px}
+    .hero h2{font-size:28px}
+    .tabbar{max-width:1060px;margin:0 auto}
+  }
+
+  /* ---------- the defect, reproduced ---------- */
+  .is-broken .announce{
+    position:fixed;inset-inline:5%;bottom:calc(var(--tab-h) + 14px);z-index:60;
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 22px 60px rgba(0,0,0,.38);padding:18px 16px;font-size:15px;font-weight:600;
+  }
+  .is-broken .announce .x{font-size:12px;opacity:.4;padding:0 2px}
+  .is-broken .tabbar{display:flex;overflow:hidden}
+  .is-broken .tab{flex:0 0 92px;overflow:hidden}
+  .is-broken .tab .lbl{
+    display:block;width:50px;height:15px;overflow:hidden;white-space:nowrap;
+    text-overflow:clip;font-size:13px;text-align:center;
+  }
+  .is-broken .price-row{display:block;margin-top:0}
+  .is-broken .card .price{
+    position:absolute;inset-inline-start:10px;bottom:52px;z-index:3;
+    font-size:17px;background:rgba(255,255,255,.0);
+  }
+  .is-broken .card .old{display:none}
+  .is-broken .name{padding-bottom:2px}
+</style>
+</head>
+<body>
+<div class="demo-bar">
+  <span class="demo-note"><b>نموذج عرض</b> — بيانات تجريبية</span>
+  <div class="demo-switch" role="group" aria-label="عرض قبل وبعد الإصلاح">
+    <button type="button" id="btn-before" aria-pressed="false">قبل</button>
+    <button type="button" id="btn-after" aria-pressed="true">بعد</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="announce" id="announce">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="txt" id="announce-text">توصيل مجاني للطلبات فوق 200 ر.س</span>
+    <button class="x" type="button" id="announce-x" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div class="store">
+    <header class="head">
+      <div class="logo" id="logo" aria-hidden="true">دل</div>
+      <div class="who">
+        <h1 id="store-name">اسم المتجر</h1>
+        <p id="store-tag">الوصف المختصر</p>
+      </div>
+      <button class="cart" type="button" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="n" id="cart-n">0</span>
+      </button>
+    </header>
+
+    <nav class="chips" id="chips" aria-label="الأقسام"></nav>
+
+    <section class="hero">
+      <p class="kicker" id="hero-kicker">تشكيلة جديدة</p>
+      <h2 id="hero-title">عنوان العرض</h2>
+      <p id="hero-sub">سطر قصير يشرح العرض.</p>
+      <button class="cta" type="button" id="hero-cta">تسوّق الآن</button>
+    </section>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="foot"><b>نموذج عرض</b> — صفحة تجريبية تعرض إصلاح المشكلة، وليست موقع المتجر.<br>
+      من تنفيذ زياد طه — <a href="https://akasiagum.com" target="_blank" rel="noopener">akasiagum.com</a></p>
+  </div>
+</div>
+
+<nav class="tabbar" aria-label="التنقل">
+  <a class="tab" href="#" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+    <span class="lbl">الرئيسية</span>
+  </a>
+  <a class="tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    <span class="lbl">الأقسام</span>
+  </a>
+  <a class="tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 4 2.5 5.2 5.5.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.5-.8L12 4Z"/></svg>
+    <span class="lbl">العروض</span>
+  </a>
+  <a class="tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span class="lbl">السلة</span>
+  </a>
+  <a class="tab" href="#">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.9-3.6 3.6-5.5 7-5.5s6.1 1.9 7 5.5"/></svg>
+    <span class="lbl">حسابي</span>
+  </a>
+</nav>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var before = document.getElementById('btn-before');
+  var after = document.getElementById('btn-after');
+
+  function setMode(broken) {
+    root.classList.toggle('is-broken', broken);
+    before.setAttribute('aria-pressed', String(broken));
+    after.setAttribute('aria-pressed', String(!broken));
+  }
+  before.addEventListener('click', function () { setMode(true); });
+  after.addEventListener('click', function () { setMode(false); });
+
+  document.getElementById('announce-x').addEventListener('click', function () {
+    document.getElementById('announce').hidden = true;
+  });
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function render(cfg) {
+    document.title = cfg.name + ' — نموذج عرض';
+    root.style.setProperty('--accent', cfg.accent || '#0f5132');
+    root.style.setProperty('--accent-ink', cfg.accentInk || '#ffffff');
+
+    var nameEl = document.getElementById('store-name');
+    nameEl.textContent = cfg.name || 'اسم المتجر';
+    document.getElementById('store-tag').textContent = cfg.tagline || '';
+
+    var logo = document.getElementById('logo');
+    logo.textContent = '';
+    if (cfg.logo) {
+      var im = document.createElement('img');
+      im.src = cfg.logo;
+      im.alt = cfg.name || '';
+      logo.appendChild(im);
+    } else {
+      logo.textContent = cfg.initials || (cfg.name || '').slice(0, 2);
+    }
+
+    if (cfg.announce) {
+      document.getElementById('announce-text').textContent = cfg.announce;
+    } else {
+      document.getElementById('announce').hidden = true;
+    }
+
+    var hero = cfg.hero || {};
+    document.getElementById('hero-kicker').textContent = hero.kicker || '';
+    document.getElementById('hero-title').textContent = hero.title || '';
+    document.getElementById('hero-sub').textContent = hero.sub || '';
+    document.getElementById('hero-cta').textContent = hero.cta || 'تسوّق الآن';
+
+    var chips = document.getElementById('chips');
+    chips.textContent = '';
+    (cfg.categories || ['الكل']).forEach(function (c, i) {
+      var b = el('button', 'chip', c);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(i === 0));
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        applyFilter(i === 0 ? null : c);
+      });
+      chips.appendChild(b);
+    });
+
+    var cur = cfg.currency || 'ر.س';
+    var grid = document.getElementById('grid');
+    grid.textContent = '';
+    var all = (cfg.items || []).slice(0, 8);
+    all.forEach(function (it) {
+      var card = el('article', 'card');
+      var thumb = el('div', 'thumb');
+      if (it.image) {
+        var im = document.createElement('img');
+        im.src = it.image;
+        im.alt = it.name || '';
+        im.loading = 'lazy';
+        thumb.appendChild(im);
+      } else {
+        thumb.appendChild(el('div', 'tile', (it.name || '؟').trim().charAt(0)));
+      }
+      if (it.tag) thumb.appendChild(el('span', 'tag', it.tag));
+      card.appendChild(thumb);
+
+      var body = el('div', 'body');
+      body.appendChild(el('h3', 'name', it.name || ''));
+      var row = el('div', 'price-row');
+      var p = el('span', 'price');
+      p.textContent = String(it.price);
+      p.appendChild(el('small', null, cur));
+      row.appendChild(p);
+      if (it.oldPrice) row.appendChild(el('span', 'old', it.oldPrice + ' ' + cur));
+      body.appendChild(row);
+      var add = el('button', 'add', 'أضف للسلة');
+      add.type = 'button';
+      add.addEventListener('click', function () {
+        count += 1;
+        document.getElementById('cart-n').textContent = String(count);
+        add.textContent = 'تمت الإضافة';
+        add.disabled = true;
+        setTimeout(function () { add.textContent = 'أضف للسلة'; add.disabled = false; }, 1200);
+      });
+      body.appendChild(add);
+      card.appendChild(body);
+      card.dataset.cat = it.category || '';
+      grid.appendChild(card);
+    });
+
+    function applyFilter(cat) {
+      Array.prototype.forEach.call(grid.children, function (card) {
+        var show = !cat || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    }
+  }
+
+  var count = 0;
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('state') === 'before' || location.hash === '#before') setMode(true);
+  var slug = (params.get('c') || '').replace(/[^a-z0-9-]/gi, '');
+  var primary = slug ? 'configs/' + slug + '.json' : 'config.json';
+
+  function load(url, fallback) {
+    return fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .catch(function (e) {
+        if (fallback) return load(fallback, null);
+        throw e;
+      });
+  }
+
+  load(primary, 'config.json').then(render).catch(function () {
+    document.getElementById('store-name').textContent = 'تعذّر تحميل الإعدادات';
+  });
+})();
+</script>
+</body>
+</html>
