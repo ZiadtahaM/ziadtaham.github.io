@@ -28,35 +28,40 @@
       "price": 245,
       "oldPrice": 295,
       "tag": "الأكثر مبيعًا",
-      "image": null
+      "image": null,
+      "category": "عبايات"
     },
     {
       "name": "شيلة مطرزة بحواف ذهبية",
       "price": 110,
       "oldPrice": null,
       "tag": null,
-      "image": null
+      "image": null,
+      "category": "شيل"
     },
     {
       "name": "عباية كتف مطرزة",
       "price": 390,
       "oldPrice": null,
       "tag": "جديد",
-      "image": null
+      "image": null,
+      "category": "عبايات"
     },
     {
       "name": "طقم عباية وشيلة",
       "price": 465,
       "oldPrice": 520,
       "tag": null,
-      "image": null
+      "image": null,
+      "category": "أطقم"
     },
     {
       "name": "إيشارب ساتان",
       "price": 55,
       "oldPrice": null,
       "tag": null,
-      "image": null
+      "image": null,
+      "category": "إكسسوار"
     }
   ]
 }

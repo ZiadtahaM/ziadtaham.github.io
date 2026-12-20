@@ -214,7 +214,7 @@
       </div>
       <button class="cart" type="button" aria-label="السلة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
-        <span class="n">2</span>
+        <span class="n" id="cart-n">0</span>
       </button>
     </header>
 
@@ -322,6 +322,7 @@
       b.addEventListener('click', function () {
         Array.prototype.forEach.call(chips.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
         b.setAttribute('aria-pressed', 'true');
+        applyFilter(i === 0 ? null : c);
       });
       chips.appendChild(b);
     });
@@ -329,7 +330,8 @@
     var cur = cfg.currency || 'ر.س';
     var grid = document.getElementById('grid');
     grid.textContent = '';
-    (cfg.items || []).slice(0, 8).forEach(function (it) {
+    var all = (cfg.items || []).slice(0, 8);
+    all.forEach(function (it) {
       var card = el('article', 'card');
       var thumb = el('div', 'thumb');
       if (it.image) {
@@ -355,11 +357,28 @@
       body.appendChild(row);
       var add = el('button', 'add', 'أضف للسلة');
       add.type = 'button';
+      add.addEventListener('click', function () {
+        count += 1;
+        document.getElementById('cart-n').textContent = String(count);
+        add.textContent = 'تمت الإضافة';
+        add.disabled = true;
+        setTimeout(function () { add.textContent = 'أضف للسلة'; add.disabled = false; }, 1200);
+      });
       body.appendChild(add);
       card.appendChild(body);
+      card.dataset.cat = it.category || '';
       grid.appendChild(card);
     });
+
+    function applyFilter(cat) {
+      Array.prototype.forEach.call(grid.children, function (card) {
+        var show = !cat || card.dataset.cat === cat;
+        card.style.display = show ? '' : 'none';
+      });
+    }
   }
+
+  var count = 0;
 
   var params = new URLSearchParams(location.search);
   if (params.get('state') === 'before' || location.hash === '#before') setMode(true);

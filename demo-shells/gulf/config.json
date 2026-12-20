@@ -14,13 +14,54 @@
     "sub": "ألوان الشتاء وصلت: أسود، كحلي، ورمادي دافئ.",
     "cta": "تسوّق التشكيلة"
   },
-  "categories": ["الكل", "عبايات", "شيل", "أطقم", "إكسسوار"],
+  "categories": [
+    "الكل",
+    "عبايات",
+    "شيل",
+    "أطقم",
+    "إكسسوار"
+  ],
   "currency": "ر.س",
   "items": [
-    { "name": "عباية كلاسيك بقصة مستقيمة", "price": 289, "oldPrice": 349, "tag": "الأكثر مبيعًا", "image": null },
-    { "name": "شيلة حرير مطرزة على الأطراف", "price": 95, "oldPrice": null, "tag": null, "image": null },
-    { "name": "عباية مطرزة بخطوط الأزهار", "price": 420, "oldPrice": 480, "tag": "جديد", "image": null },
-    { "name": "طقم عباية وشيلة بلون واحد", "price": 510, "oldPrice": null, "tag": null, "image": null },
-    { "name": "حجاب قطني خفيف للاستخدام اليومي", "price": 45, "oldPrice": 60, "tag": null, "image": null }
+    {
+      "name": "عباية كلاسيك بقصة مستقيمة",
+      "price": 289,
+      "oldPrice": 349,
+      "tag": "الأكثر مبيعًا",
+      "image": null,
+      "category": "عبايات"
+    },
+    {
+      "name": "شيلة حرير مطرزة على الأطراف",
+      "price": 95,
+      "oldPrice": null,
+      "tag": null,
+      "image": null,
+      "category": "شيل"
+    },
+    {
+      "name": "عباية مطرزة بخطوط الأزهار",
+      "price": 420,
+      "oldPrice": 480,
+      "tag": "جديد",
+      "image": null,
+      "category": "عبايات"
+    },
+    {
+      "name": "طقم عباية وشيلة بلون واحد",
+      "price": 510,
+      "oldPrice": null,
+      "tag": null,
+      "image": null,
+      "category": "أطقم"
+    },
+    {
+      "name": "حجاب قطني خفيف للاستخدام اليومي",
+      "price": 45,
+      "oldPrice": 60,
+      "tag": null,
+      "image": null,
+      "category": "إكسسوار"
+    }
   ]
 }

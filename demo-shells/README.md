@@ -28,7 +28,9 @@ The page is plain HTML, CSS and JS. No build step, no dependencies, no framework
 ## Config fields
 
 **gulf** — `name`, `tagline`, `initials` (or `logo` URL), `accent`, `accentInk`, `announce`,
-`hero{kicker,title,sub,cta}`, `categories[]`, `currency`, `items[{name,price,oldPrice,tag,image}]`.
+`hero{kicker,title,sub,cta}`, `categories[]`, `currency`,
+`items[{name,price,oldPrice,tag,image,category}]`. A chip filters the grid by `category`; the first
+chip is "all". `أضف للسلة` increments the cart badge.
 
 **egypt** — `name`, `tagline`, `initials` (or `logo`), `accent`, `accentInk`, `phone`,
 `whatsapp`, `chips[]`, `hero{lines[],sub}`, `services[{name,detail}]`, `steps[]`,
@@ -45,7 +47,8 @@ The page is plain HTML, CSS and JS. No build step, no dependencies, no framework
 4. Open `https://ziadtaham.github.io/demo-shells/<new-slug>/` on a phone.
 
 For a one-off prospect without a new folder: copy `config.json` to `configs/<slug>.json`, change
-it, push, and send `?c=<slug>`.
+it, push, and send `?c=<slug>`. Two worked examples are already in the repo:
+`gulf/?c=rawa` and `egypt/?c=nukhba`.
 
 ## Rules that keep a demo honest
 
