@@ -1,0 +1,26 @@
+{
+  "vertical": "gulf-store",
+  "_note": "SAMPLE DATA. Fictional store and prices, used only to show the layout fix. Replace name, initials, accent and items with the merchant's own before sending.",
+  "name": "دار لمسة",
+  "tagline": "عبايات وطرح",
+  "initials": "دل",
+  "logo": null,
+  "accent": "#0f5132",
+  "accentInk": "#ffffff",
+  "announce": "توصيل مجاني للطلبات فوق 200 ر.س",
+  "hero": {
+    "kicker": "تشكيلة الشتاء",
+    "title": "عبايات بقصّات هادئة وأقمشة ثقيلة",
+    "sub": "ألوان الشتاء وصلت: أسود، كحلي، ورمادي دافئ.",
+    "cta": "تسوّق التشكيلة"
+  },
+  "categories": ["الكل", "عبايات", "شيل", "أطقم", "إكسسوار"],
+  "currency": "ر.س",
+  "items": [
+    { "name": "عباية كلاسيك بقصة مستقيمة", "price": 289, "oldPrice": 349, "tag": "الأكثر مبيعًا", "image": null },
+    { "name": "شيلة حرير مطرزة على الأطراف", "price": 95, "oldPrice": null, "tag": null, "image": null },
+    { "name": "عباية مطرزة بخطوط الأزهار", "price": 420, "oldPrice": 480, "tag": "جديد", "image": null },
+    { "name": "طقم عباية وشيلة بلون واحد", "price": 510, "oldPrice": null, "tag": null, "image": null },
+    { "name": "حجاب قطني خفيف للاستخدام اليومي", "price": 45, "oldPrice": 60, "tag": null, "image": null }
+  ]
+}
