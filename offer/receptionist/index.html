@@ -82,13 +82,13 @@ a{color:var(--accent)}
   <label>رقم واتساب العيادة<input name="whatsapp" required inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" style="width:100%;padding:10px;margin-top:4px"></label>
   <label>اسم صفحتك على ماسنجر، ومواعيد العمل، وأكتر سؤال بيتكرر<textarea name="message" rows="4" required style="width:100%;padding:10px;margin-top:4px"></textarea></label>
   <input type="hidden" name="_subject" value="Receptionist offer - new request">
-  <button type="submit" style="padding:12px;font-weight:700;cursor:pointer">ابعت الطلب</button>
+  <button id="sb" type="submit" style="padding:12px;font-weight:700;cursor:pointer">ابعت الطلب</button>
   <p id="ok" hidden style="color:#0a7d32;font-weight:700">وصلني. هرد عليك على نفس الرقم.</p>
   <p id="er" hidden style="color:#b00020">مابعتهاش. جرّب تاني أو ابعت على البريد اللي تحت.</p>
 </form>
 </div>
 <script>
-(function(){var f=document.getElementById('rq');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('ok'),er=document.getElementById('er');ok.hidden=true;er.hidden=true;fetch('https://formsubmit.co/ajax/e303a01b57e2b64fca0c518440b724c7',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){ok.hidden=false;f.reset()}).catch(function(){er.hidden=false})});})();
+(function(){var f=document.getElementById('rq');if(!f)return;var b=document.getElementById('sb'),ok=document.getElementById('ok'),er=document.getElementById('er'),lbl=b?b.textContent:'';f.addEventListener('submit',function(e){e.preventDefault();if(f.dataset.sending==='1')return;f.dataset.sending='1';if(b){b.disabled=true;b.textContent='بينبع...';}ok.hidden=true;er.hidden=true;function done(){delete f.dataset.sending;if(b){b.disabled=false;b.textContent=lbl;}}fetch('https://formsubmit.co/ajax/e303a01b57e2b64fca0c518440b724c7',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){ok.hidden=false;f.reset();done()}).catch(function(){er.hidden=false;done()});});})();
 </script>
 <p class="muted">أو على البريد: ziad.taha3456@gmail.com</p>
 
