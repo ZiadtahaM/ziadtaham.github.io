@@ -56,6 +56,7 @@ a{color:var(--accent)}
 <table>
   <tr><th>الخدمة</th><th>السعر المعلن</th><th>ما تشمله</th></tr>
   <tr><td>هذا العرض</td><td><b>149 دولارًا شهريًا</b>، الإعداد مشمول</td><td>حتى 300 محادثة شهريًا، على ماسنجر</td></tr>
+  <tr><td>هذا العرض - مصر</td><td><b>4,900 جنيه مصري شهريًا</b>، الإعداد مشمول</td><td>حتى 300 محادثة شهريًا، على ماسنجر، عربي أولًا</td></tr>
   <tr><td>Celery Agency (وكلالة واتساب)</td><td>إعداد من 890 دولارًا، ثم 190 دولارًا شهريًا</td><td>حتى 500 محادثة شهريًا</td></tr>
   <tr><td>ai-receptionist.ie (استقبال هاتفي، أيرلندا)</td><td>من 227 يورو شهريًا</td><td>استقبال على الهاتف، لا على ماسنجر</td></tr>
 </table>
@@ -75,13 +76,26 @@ a{color:var(--accent)}
   <li>بعد موافقتك يعمل، وتدفع شهريًا. يمكنك إيقافه في أي شهر.</li>
 </ol>
 
-<a class="cta" href="https://wa.me/201028785511">راسلني على واتساب</a>
+<div class="card" style="max-width:560px;margin:0 auto;text-align:right">
+<form id="rq" style="display:grid;gap:10px">
+  <label>اسمك<input name="name" required autocomplete="name" style="width:100%;padding:10px;margin-top:4px"></label>
+  <label>رقم واتساب العيادة<input name="whatsapp" required inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" style="width:100%;padding:10px;margin-top:4px"></label>
+  <label>اسم صفحتك على ماسنجر، ومواعيد العمل، وأكتر سؤال بيتكرر<textarea name="message" rows="4" required style="width:100%;padding:10px;margin-top:4px"></textarea></label>
+  <input type="hidden" name="_subject" value="Receptionist offer - new request">
+  <button type="submit" style="padding:12px;font-weight:700;cursor:pointer">ابعت الطلب</button>
+  <p id="ok" hidden style="color:#0a7d32;font-weight:700">وصلني. هرد عليك على نفس الرقم.</p>
+  <p id="er" hidden style="color:#b00020">مابعتهاش. جرّب تاني أو ابعت على البريد اللي تحت.</p>
+</form>
+</div>
+<script>
+(function(){var f=document.getElementById('rq');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('ok'),er=document.getElementById('er');ok.hidden=true;er.hidden=true;fetch('https://formsubmit.co/ajax/e303a01b57e2b64fca0c518440b724c7',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(){ok.hidden=false;f.reset()}).catch(function(){er.hidden=false})});})();
+</script>
 <p class="muted">أو على البريد: ziad.taha3456@gmail.com</p>
 
 <div class="en">
 <h2>Messenger receptionist, in short</h2>
 <p>A working n8n workflow connected to your Facebook page's Messenger. It answers in seconds at any hour, asks the questions you need (service, preferred time, first visit), books the appointment, confirms it, and hands over anything it cannot answer.</p>
-<p><b>US$149 a month, setup included, up to 300 conversations a month.</b> No annual contract. Meta's per-message fee is passed through at cost, with no markup from me.</p>
+<p><b>Egypt: EGP 4,900 a month, setup included.</b> Gulf and elsewhere: US$149 a month, setup included. Up to 300 conversations a month. No annual contract. Meta's per-message fee is passed through at cost, with no markup from me.</p>
 <p>Published comparison, read from the providers' own pages on 19 December 2026: Celery Agency charges from US$890 setup then US$190 a month for up to 500 AI conversations; ai-receptionist.ie charges from €227 a month for a phone receptionist, not Messenger.</p>
 <p>Not included: ad management, content writing, more than 300 conversations a month. No promise of more patients or income. It replies and it books.</p>
 </div>
