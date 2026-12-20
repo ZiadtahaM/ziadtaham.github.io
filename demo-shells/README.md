@@ -39,12 +39,34 @@ chip is "all". `أضف للسلة` increments the cart badge.
 **school** — `name`, `tagline`, `initials` (or `logo`), `accent`, `accentInk`, `stage`,
 `hero{kicker,title,sub}`, `lesson{meta[],title,goal,steps[{what,note}],output}`, `topics[{name,detail}]`.
 
-## Make the fourth one
+## Make the fourth one — one command
 
-1. `cp -r gulf/ <new-slug>/` (or copy one of the other two folders).
-2. Edit `<new-slug>/config.json`: name, initials, accent, and the five items. Keep `_note`.
-3. `git add . && git commit -m "add <new-slug> shell" && git push`
-4. Open `https://ziadtaham.github.io/demo-shells/<new-slug>/` on a phone.
+```
+node demo-shells/make-shell.mjs --vertical school --slug noor-prep \
+     --name "مدرسة النور الإعدادية" --phone 01001234567
+```
+
+It copies the template for that vertical into `noor-prep/`, fills `config.json` (name, initials
+from the name, accent, phone, whatsapp derived from the phone), commits, pushes, waits for Pages
+and prints the live URL and the elapsed time. `--accent #7c3a2d` overrides the vertical's colour.
+
+**The phone is required and checked.** The command refuses to run without `--phone`, refuses a
+number shorter than 8 digits, and refuses an all-zero placeholder, so a demo cannot go out with a
+dialer that calls nobody. `whatsapp` defaults to the same number in international form (`01…` →
+`201…`). If a hand-edited `config.json` has no `phone`/`whatsapp`, the page itself shows a red
+"رقم التواصل غير مضبوط" banner and disables the call and WhatsApp buttons.
+
+Manual route, if you prefer: copy a template folder, edit its `config.json`, commit, push, open the
+URL. Same result, one minute longer.
+
+## What each "قبل" state reproduces
+
+- **gulf** — all three defects the merchant letters name: the popup becomes a card over the
+  products, the bottom tab bar clips its labels and cuts the fifth tab, and the price sits on top
+  of the product name with the old price hidden.
+- **egypt** — the desktop page shrunk onto a phone: tiny text, the number as underlined text with
+  no tap target, no sticky call/WhatsApp bar.
+- **school** — a scanned timetable image instead of a readable lesson, plus three dead PDF links.
 
 For a one-off prospect without a new folder: copy `config.json` to `configs/<slug>.json`, change
 it, push, and send `?c=<slug>`. Two worked examples are already in the repo:
