@@ -58,8 +58,13 @@ const args = parse(process.argv.slice(2));
 const vertical = args.vertical;
 if (!DEFAULTS[vertical]) fail(`--vertical must be one of: ${Object.keys(DEFAULTS).join(', ')}`);
 
-const slug = (args.slug || '').toLowerCase();
-if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) fail('--slug must be 2-41 chars of a-z, 0-9 and dashes');
+const slug = args.slug || '';
+if (slug !== slug.toLowerCase()) {
+  fail(`--slug must be lowercase: "${slug}" has capitals. Use "${slug.toLowerCase()}".`);
+}
+if (!/^[a-z0-9][a-z0-9-]{1,40}$/.test(slug)) {
+  fail('--slug must be 2-41 chars of lowercase a-z, 0-9 and dashes (no spaces, underscores or Arabic)');
+}
 
 const name = (args.name || '').trim();
 if (!name) fail('--name is required (the business or school name shown on the page)');
@@ -90,7 +95,9 @@ const accent = args.accent || DEFAULTS[vertical].accent;
 if (!/^#[0-9a-f]{6}$/i.test(accent)) fail('--accent must be a hex colour such as #0f5132');
 
 const target = path.join(HERE, slug);
-if (fs.existsSync(target)) fail(`folder ${slug}/ already exists — pick another slug or delete it`);
+if (fs.existsSync(target)) {
+  fail(`folder demo-shells/${slug}/ already exists. Nothing was written. Pick another slug, or delete that folder yourself if it is the one you want to replace.`);
+}
 
 const words = name.split(/\s+/).filter(Boolean);
 const initials = words.length > 1
