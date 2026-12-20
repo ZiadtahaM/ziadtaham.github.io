@@ -73,8 +73,7 @@ URL. Same result, one minute longer.
 - **school** — a scanned timetable image instead of a readable lesson, plus three dead PDF links.
 
 For a one-off prospect without a new folder: copy `config.json` to `configs/<slug>.json`, change
-it, push, and send `?c=<slug>`. Two worked examples are already in the repo:
-`gulf/?c=rawa` and `egypt/?c=nukhba`.
+it, push, and send `?c=<slug>`. A worked example is already in the repo: `gulf/?c=rawa` — a per-prospect config with no new folder.
 
 ## Rules that keep a demo honest
 
