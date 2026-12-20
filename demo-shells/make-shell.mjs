@@ -3,7 +3,7 @@
  * make-shell.mjs — build a prospect demo shell from a JSON config, in one command.
  *
  *   node demo-shells/make-shell.mjs --vertical school --slug noor-prep \
- *        --name "مدرسة النور الإعدادية" --phone 01001234567
+ *        --name "مدرسة النور الإعدادية" --phone 01001234567 [--accent "#7c3a2d"] [--wait 240]
  *
  * It copies the template for the vertical into a new folder, fills config.json
  * (name, initials, accent, phone, whatsapp), commits, pushes, then waits until the
@@ -72,6 +72,9 @@ if (isPlaceholder(phone)) fail('--phone is a placeholder (all zeros). Pass the r
 const whatsapp = digits(args.whatsapp) || (phone.startsWith('0') ? '20' + phone.slice(1) : phone);
 if (isPlaceholder(whatsapp)) fail('--whatsapp is a placeholder (all zeros). Pass the real number.');
 
+const waitSeconds = Number(args.wait || 240);
+if (!Number.isFinite(waitSeconds) || waitSeconds < 10) fail('--wait must be a number of seconds, 10 or more');
+
 const accent = args.accent || DEFAULTS[vertical].accent;
 if (!/^#[0-9a-f]{6}$/i.test(accent)) fail('--accent must be a hex colour such as #0f5132');
 
@@ -113,7 +116,7 @@ const pushed = Date.now();
 const url = `${PAGES_ROOT}/${slug}/`;
 const cfgUrl = `${url}config.json`;
 let live = false;
-for (let i = 0; i < 48; i++) {
+for (let i = 0; i < Math.ceil(waitSeconds / 5); i++) {
   try {
     const r = await fetch(cfgUrl + '?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
