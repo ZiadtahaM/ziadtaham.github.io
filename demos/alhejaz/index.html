@@ -1,0 +1,87 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدرسة الحجاز العالمية — تواصل مع القبول والتسجيل</title>
+<style>
+:root{--ink:#12211c;--muted:#5b6b65;--brand:#0f5c43;--bg:#fbfaf7;--line:#e6e2d8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 40px}
+header{padding:28px 0 6px}
+.eyebrow{color:var(--muted);font-size:14px;margin:0 0 6px}
+h1{font-size:26px;line-height:1.25;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 22px;font-size:16px}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+.field{margin:0 0 16px}
+input,select{width:100%;font:inherit;font-size:17px;padding:14px 14px;border:1px solid #d9d4c7;border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand);outline-offset:1px}
+button{width:100%;font:inherit;font-size:18px;font-weight:700;padding:17px;border:0;border-radius:14px;background:var(--brand);color:#fff;cursor:pointer}
+button:active{transform:translateY(1px)}
+.hint{color:var(--muted);font-size:14px;margin:10px 0 0;text-align:center}
+section.info{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
+.info h2{font-size:18px;margin:0 0 8px}
+.info p{margin:0 0 10px;color:var(--ink)}
+.promise{background:#eef5f1;border:1px solid #cfe3d8;border-radius:12px;padding:14px;color:#14503a;font-weight:600}
+.hours{color:var(--muted)}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+</style></head><body>
+<div class="wrap">
+<header>
+<p class="eyebrow">مدرسة الحجاز العالمية</p>
+<h1>تواصل مع القبول والتسجيل</h1>
+<p class="lead">اكتب اسم الطالب والمرحلة والقسم، وسيفتح الزر واتساب ورسالتك مكتوبة جاهزة — بدون نماذج طويلة وبدون انتظار.</p>
+</header>
+
+<form id="f" novalidate>
+  <div class="field">
+    <label for="name">اسم الطالب</label>
+    <input id="name" name="name" type="text" autocomplete="off" placeholder="الاسم الكامل للطالب" required>
+  </div>
+  <div class="field">
+    <label for="stage">المرحلة</label>
+    <select id="stage" name="stage" required>
+      <option value="" selected disabled>اختر المرحلة</option>
+      <option>رياض الأطفال</option>
+      <option>المرحلة الابتدائية</option>
+      <option>المرحلة المتوسطة</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="branch">القسم</label>
+    <select id="branch" name="branch" required>
+      <option value="" selected disabled>اختر القسم</option>
+      <option>قسم البنين</option>
+      <option>قسم البنات</option>
+    </select>
+  </div>
+  <button type="submit">أرسل على واتساب</button>
+  <p class="hint" id="hint">الرسالة تُفتح في واتساب على الرقم ‎+966 54 190 5409‎</p>
+</form>
+
+<section class="info">
+  <h2>أوقات التواصل</h2>
+  <p class="hours">من الأحد إلى الخميس، من ٧:٣٠ صباحًا إلى ٣:٠٠ عصرًا.</p>
+  <p class="promise">نرد على رسائلكم خلال ٢٤ ساعة.</p>
+</section>
+
+<footer>هذه الصفحة نموذج تجريبي أُعدّ لصالح المدرسة، وليست الصفحة الرسمية للمدرسة.</footer>
+</div>
+<script>
+(function(){
+  var phone='966541905409';
+  var f=document.getElementById('f');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('name').value.trim();
+    var s=document.getElementById('stage').value;
+    var b=document.getElementById('branch').value;
+    var hint=document.getElementById('hint');
+    if(!n||!s||!b){hint.textContent='اكتب اسم الطالب واختر المرحلة والقسم أولًا.';hint.style.color='#9a2d2d';return;}
+    var msg='السلام عليكم، مدرسة الحجاز العالمية.\nاسم الطالب: '+n+'\nالمرحلة: '+s+'\nالقسم: '+b+'\nأرغب في الاستفسار عن التسجيل.';
+    var url='https://wa.me/'+phone+'?text='+encodeURIComponent(msg);
+    hint.textContent='جارٍ فتح واتساب…';
+    hint.style.color='#5b6b65';
+    window.location.href=url;
+  });
+})();
+</script>
+</body></html>
