@@ -10,10 +10,16 @@ name: CV guard
 # so the check cannot be defeated by deleting the thing it compares against.
 # On any drift or deletion the run fails loudly with the path, what it found and what it
 # expects. The proof lane's 30-minute check does the restoring.
+#
+# 21 Dec 15:16Z: the schedule had never fired once (0 runs with event=schedule since
+# the file was created at 07:50Z). Cron rewritten from */15 to explicit minutes to
+# force the schedule to be registered again, and the fourth served copy at
+# assets/cv/ added to the check. If a scheduled run still never appears, the
+# problem is GitHub's scheduler for this repo, not the cron line.
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0,15,30,45 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,7 +38,7 @@ jobs:
           EXP_BYTES=43764
 
           FAIL=0
-          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf; do
+          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf; do
             if [ ! -f "$f" ]; then
               echo "::error title=CV guard::$f is MISSING from the repository; expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
               FAIL=1
