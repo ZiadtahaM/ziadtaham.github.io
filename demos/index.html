@@ -1,6 +1,6 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demo sites — Ziad Taha</title>
-<meta name="description" content="Ten hand-built marketing sites for local businesses, plus three Irish demo pages. Six pages each, no framework, no page builder.">
+<meta name="description" content="Sixteen hand-built marketing sites for local businesses, plus three Irish demo pages. Six pages each, no framework, no page builder.">
 <style>
 body{margin:0;font:17px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fbfaf7;color:#12211c}
 .wrap{max-width:860px;margin:0 auto;padding:34px 18px 60px}
@@ -22,7 +22,7 @@ ul.irish li{background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:
 <h1>Demo sites</h1>
 <p class="sub">Hand-built marketing sites for local businesses: six pages each, one stylesheet, no framework, no page builder, no external fonts or scripts. Every page carries a band saying it is a demo and that the contact details are placeholders.</p>
 
-<h2>Ten sites, built for a UK studio's typical job</h2>
+<h2>Sixteen sites, built for a UK studio's typical job</h2>
 <table><thead><tr><th>Site</th><th>Pages</th><th>Load</th><th>Weight</th></tr></thead><tbody>
 <tr><td><a href="hartley-dental/">Hartley Dental Care</a><div class="muted">Dental practice &middot; Headingley, Leeds</div></td><td>6</td><td>62 ms</td><td>10.5 KB</td></tr>
 <tr><td><a href="bramley-plumbing/">Bramley Plumbing &amp; Heating</a><div class="muted">Plumber &middot; Bramley, Leeds</div></td><td>6</td><td>61 ms</td><td>10.1 KB</td></tr>
@@ -35,7 +35,18 @@ ul.irish li{background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:
 <tr><td><a href="willow-sage-beauty/">Willow &amp; Sage Beauty</a><div class="muted">Beauty salon &middot; Norwich</div></td><td>6</td><td>59 ms</td><td>10.0 KB</td></tr>
 <tr><td><a href="oakfield-vets/">Oakfield Veterinary Clinic</a><div class="muted">Veterinary practice &middot; York</div></td><td>6</td><td>64 ms</td><td>10.5 KB</td></tr>
 </tbody></table>
-<div class="note">Load is the median of five fetches of the home page and its stylesheet with caching disabled: total time from request to last byte, measured with curl. It is not a Lighthouse score, and no Lighthouse score is quoted here because none was taken. The weight column is the whole page: HTML and CSS together, and nothing else is downloaded.</div>
+<div class="note">Load is the median of five fetches of the home page with caching disabled, measured with curl: total time from request to last byte. The stylesheet is a second request of about 6 KB, at the same 60 to 65 ms; a browser fetches it in parallel with the HTML, so the two numbers do not add up on screen. This is not a Lighthouse score, and no Lighthouse score is quoted here because none was taken. The weight column is the whole page: HTML and CSS together, and nothing else is downloaded.</div>
+
+<h2>Six more, for the trades we are pitching now</h2>
+<table><thead><tr><th>Site</th><th>Pages</th><th>Load</th><th>Weight</th></tr></thead><tbody>
+<tr><td><a href="fernhill-kitchen/">Fernhill Kitchen</a><div class="muted">Restaurant &middot; Bedminster, Bristol</div></td><td>6</td><td>60 ms</td><td>10.9 KB</td></tr>
+<tr><td><a href="ironbridge-strength/">Ironbridge Strength &amp; Fitness</a><div class="muted">Gym &middot; Stockport</div></td><td>6</td><td>60 ms</td><td>10.9 KB</td></tr>
+<tr><td><a href="pemberton-motors/">Pemberton Motor Works</a><div class="muted">Car workshop &middot; Chester</div></td><td>6</td><td>61 ms</td><td>11.2 KB</td></tr>
+<tr><td><a href="kings-and-co-barbers/">Kings &amp; Co Barbers</a><div class="muted">Barber &middot; Canton, Cardiff</div></td><td>6</td><td>62 ms</td><td>10.9 KB</td></tr>
+<tr><td><a href="fixwell-repairs/">Fixwell Phone Repairs</a><div class="muted">Phone repair &middot; Leicester</div></td><td>6</td><td>61 ms</td><td>11.3 KB</td></tr>
+<tr><td><a href="ashby-hardware/">Ashby Hardware &amp; Home</a><div class="muted">Hardware shop &middot; Bury St Edmunds</div></td><td>6</td><td>57 ms</td><td>10.8 KB</td></tr>
+</tbody></table>
+<div class="note">Same build, same method, same six pages. The gym carries its class timetable on the services page, the workshop quotes from the registration and books its courtesy cars with the job, and the barber keeps two chairs out of the appointment book all day.</div>
 
 <h2>Three Irish demo pages</h2>
 <ul class="irish">
