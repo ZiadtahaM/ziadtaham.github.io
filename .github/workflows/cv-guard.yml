@@ -5,8 +5,9 @@ name: CV guard
 # This does not touch the record file itself; it only restores copies of it.
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
+  # Schedule disabled 21 Dec 2026 on Main's order (10:14:46): the anchor this guard
+  # restored was the 40,021 build (sha 187f6ce6), which is not the CV of record.
+  # The record is https://ziad-taha-links.pages.dev/cv/Ziad-Taha-CV.pdf, 28,802 / 98a4b5f9.
   workflow_dispatch:
 
 permissions:
