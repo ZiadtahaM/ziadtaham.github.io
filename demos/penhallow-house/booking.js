@@ -137,11 +137,11 @@
         var status = !fits ? "Too small for " + guests
                    : free2 ? "Free" : "Booked";
         if (fits && free2) free++;
-        rows += "<tr><td>" + room.name + "<div class='small' style='font-size:13px;color:#5c6a6d'>sleeps " + room.sleeps + "</div></td>" +
-                "<td class='num'>" + status + "</td>" +
-                "<td class='num'>" + money(q.nightly) + "</td>" +
-                "<td class='num'>" + q.nights + "</td>" +
-                "<td class='num'>" + money(q.total) + "</td></tr>";
+        rows += "<tr><td class='room'>" + room.name + "<span class='small' style='font-size:13px;color:#5c6a6d;display:block'>sleeps " + room.sleeps + "</span></td>" +
+                "<td class='num' data-label='Availability'>" + status + "</td>" +
+                "<td class='num' data-label='Per night'>" + money(q.nightly) + "</td>" +
+                "<td class='num' data-label='Nights'>" + q.nights + "</td>" +
+                "<td class='num' data-label='Total'>" + money(q.total) + "</td></tr>";
       });
 
       rangeErr.classList.remove("show");
