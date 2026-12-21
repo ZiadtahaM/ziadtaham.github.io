@@ -1,0 +1,64 @@
+name: CV guard
+
+# Keeps the CV of record at the two root paths the sent mail cites.
+# The record build is 40,021 bytes, sha256 187f6ce6...
+# This does not touch the record file itself; it only restores copies of it.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cv-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore the record build where it differs
+        run: |
+          set -euo pipefail
+          EXPECT=187f6ce69c9bc9aabd350f6c62066ee19ed42d5e52e4f01b91388f6c5bb185e9
+          SRC=assets/cv/Ziad-Taha-CV-2026-12.pdf
+          if [ ! -f "$SRC" ]; then
+            echo "::error::anchor missing: $SRC"
+            exit 1
+          fi
+          GOT=$(sha256sum "$SRC" | cut -d' ' -f1)
+          echo "anchor sha256: $GOT"
+          if [ "$GOT" != "$EXPECT" ]; then
+            echo "::error::anchor no longer the record build ($GOT); refusing to copy it"
+            exit 1
+          fi
+
+          CHANGED=0
+          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf; do
+            if [ ! -f "$f" ]; then
+              echo "$f: missing"
+              cp "$SRC" "$f"; CHANGED=1
+            else
+              CUR=$(sha256sum "$f" | cut -d' ' -f1)
+              echo "$f: $CUR"
+              if [ "$CUR" != "$EXPECT" ]; then
+                cp "$SRC" "$f"; CHANGED=1
+                echo "$f: restored"
+              fi
+            fi
+          done
+
+          if [ "$CHANGED" = "1" ]; then
+            git config user.name "Instinct lane"
+            git config user.email "instinct@users.noreply.github.com"
+            git add Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf
+            git commit -m "CV guard: restore the record build at the root paths (Instinct lane)"
+            git push
+          else
+            echo "both root paths already carry the record build; nothing to do"
+          fi
