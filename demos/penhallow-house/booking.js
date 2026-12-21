@@ -149,7 +149,7 @@
         "<p class='sub'>" + nightsBetween(ci, co) + " night" + (nightsBetween(ci, co) === 1 ? "" : "s") +
         ", " + guests + " guest" + (guests === 1 ? "" : "s") + ". " + free + " of " + ROOMS.length +
         " rooms free for those dates.</p>" +
-        "<table class='price'><thead><tr><th>Room</th><th class='num'>Availability</th><th class='num'>Per night</th><th class='num'>Nights</th><th class='num'>Total</th></tr></thead><tbody>" +
+        "<table class='price stack'><thead><tr><th>Room</th><th class='num'>Availability</th><th class='num'>Per night</th><th class='num'>Nights</th><th class='num'>Total</th></tr></thead><tbody>" +
         rows + "</tbody></table>";
       note.hidden = false;
     });

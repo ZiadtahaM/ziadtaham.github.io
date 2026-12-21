@@ -78,12 +78,12 @@ footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
 .lede-list li{margin-bottom:8px}
 @media(max-width:600px){
   table.price th,table.price td{padding:9px 7px;font-size:14px}
-  #results table.price thead{display:none}
-  #results table.price,#results table.price tbody{display:block;border:0;background:none}
-  #results table.price tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 0;margin-bottom:10px}
-  #results table.price td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 12px;text-align:right}
-  #results table.price td:before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left}
-  #results table.price td.room{font-weight:600;font-size:16px;padding-bottom:6px}
-  #results table.price td.room:before{content:""}
-  #results table.price td.room .small{display:block;font-weight:400}
+  table.stack thead{display:none}
+  table.stack,table.stack tbody{display:block;border:0;background:none}
+  table.stack tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 0;margin-bottom:10px}
+  table.stack td{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 12px;text-align:right}
+  table.stack td:before{content:attr(data-label);font-weight:600;color:var(--muted);text-align:left}
+  table.stack td.room{font-weight:600;font-size:16px;padding-bottom:6px}
+  table.stack td.room:before{content:""}
+  table.stack td.room .small{display:block;font-weight:400}
 }
