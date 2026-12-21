@@ -6,9 +6,10 @@ name: CV guard
 # The build with ziad-taha-dev and 45 across 34 is superseded and must not be served.
 # No order to the contrary exists.
 #
-# If either root path stops serving the record, this run fails loudly with the path,
-# the byte count and the sha it found. The 30-minute check owned by the proof lane
-# does the restoring, because it can tell a drift from a legitimate new CV.
+# The expected bytes and sha are constants in this file, not a file in the repository,
+# so the check cannot be defeated by deleting the thing it compares against.
+# On any drift or deletion the run fails loudly with the path, what it found and what it
+# expects. The proof lane's 30-minute check does the restoring.
 
 on:
   schedule:
@@ -24,27 +25,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the record build at both root paths
+      - name: Check the record build at every served path
         run: |
           set -euo pipefail
           EXPECT=187f6ce69c9bc9aabd350f6c62066ee19ed42d5e52e4f01b91388f6c5bb185e9
           EXP_BYTES=40021
-          SRC=assets/cv/Ziad-Taha-CV-2026-12.pdf
-
-          if [ ! -f "$SRC" ]; then
-            echo "::error title=CV guard::anchor missing: $SRC"
-            exit 1
-          fi
-          GOT=$(sha256sum "$SRC" | cut -d' ' -f1)
-          if [ "$GOT" != "$EXPECT" ]; then
-            echo "::error title=CV guard anchor::the anchor copy is not the record build: $GOT"
-            exit 1
-          fi
 
           FAIL=0
-          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf; do
+          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf; do
             if [ ! -f "$f" ]; then
-              echo "::error title=CV guard::$f is missing from the repository"
+              echo "::error title=CV guard::$f is MISSING from the repository; expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
               FAIL=1
               continue
             fi
@@ -59,7 +49,7 @@ jobs:
           done
 
           if [ "$FAIL" = "1" ]; then
-            echo "::error title=CV guard::a root CV path is not the record build; the proof lane restores it"
+            echo "::error title=CV guard::a served CV path is missing or not the record build; the proof lane restores it"
             exit 1
           fi
-          echo "Both root paths carry the record build."
+          echo "All served CV paths carry the record build."
