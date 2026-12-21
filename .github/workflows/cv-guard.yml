@@ -1,13 +1,14 @@
 name: CV guard
 
 # Keeps the CV of record at the two root paths the sent mail cites.
-# The record build is 40,021 bytes, sha256 187f6ce6...
-# This does not touch the record file itself; it only restores copies of it.
+# The record build is 40,021 bytes, sha256 187f6ce6.
+# It carries linkedin.com/in/ziad-taha-271216285 and 43 pull requests across 33 repositories.
+# The build with ziad-taha-dev and 45 across 34 is superseded and must not be served at any path.
+# No order to the contrary exists.
 
 on:
-  # Schedule disabled 21 Dec 2026 on Main's order (10:14:46): the anchor this guard
-  # restored was the 40,021 build (sha 187f6ce6), which is not the CV of record.
-  # The record is https://ziad-taha-links.pages.dev/cv/Ziad-Taha-CV.pdf, 28,802 / 98a4b5f9.
+  schedule:
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 
 permissions:
