@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Availability - Penhallow House</title>
+<meta name="description" content="Check dates against the rooms and see the total for the stay.">
+<meta name="theme-color" content="#1d4e57">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-band"><b>Demo site</b> built by Ziad Taha as a work sample for a small hotel. Not a real hotel, the contact details are placeholders, the rooms are examples, and no booking is taken.</div>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html">Penhallow House<span>Small hotel &middot; St Ives, Cornwall</span></a>
+  <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="rates.html">Rates</a><a href="availability.html" aria-current="page">Availability</a><a href="booking.html">Book</a><a href="house-rules.html">House rules</a></nav>
+  <a class="call" href="tel:01632960517">Call 01632 960 517</a>
+</div></header>
+<main id="main">
+
+<section><div class="wrap">
+  <h1>Check dates</h1>
+  <p class="sub">Pick the nights you want and the page works out which rooms are free and what the stay costs. The availability on this page is example data generated for the demo, not a live booking system.</p>
+  <form class="book" id="check-form" novalidate>
+    <div class="row2">
+      <div><label for="ci">Check-in</label><input id="ci" name="ci" type="date" required><p class="err" id="ci-err"></p></div>
+      <div><label for="co">Check-out</label><input id="co" name="co" type="date" required><p class="err" id="co-err"></p></div>
+    </div>
+    <div class="row2">
+      <div><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="1" max="6" value="2"></div>
+      <div><label for="children">Children</label><input id="children" name="children" type="number" min="0" max="4" value="0"></div>
+    </div>
+    <p><button class="btn" type="submit">Check these dates</button></p>
+  </form>
+  <p class="err" id="range-err"></p>
+  <div id="results"></div>
+  <p class="note" id="results-note" hidden>Example availability for a demonstration site. Nothing is held and nothing is charged.</p>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap cols">
+  <div>
+    <p><strong>Penhallow House</strong><br>12 Warren Lane, St Ives, Cornwall TR26 1AA</p>
+    <p>Phone 01632 960 517<br>Email stay@penhallow-house.example</p>
+    <p class="note">This is a demonstration website built by Ziad Taha as a work sample. It is not a real hotel, the contact details are placeholders, the room rates are examples, and nothing here takes a payment.</p>
+  </div>
+  <div>
+    <p><strong>Reception</strong></p>
+    <p>Every day, 8:00am to 8:00pm</p>
+    <p>Check-in from 3:00pm<br>Check-out by 11:00am</p>
+  </div>
+  <div>
+    <p><strong>Pages</strong></p>
+    <p><a href="rooms.html">Rooms</a><br><a href="rates.html">Rates</a><br><a href="availability.html">Availability</a><br><a href="booking.html">Book</a><br><a href="house-rules.html">House rules</a></p>
+  </div>
+</div></footer>
+<script src="booking.js"></script>
+</body>
+</html>

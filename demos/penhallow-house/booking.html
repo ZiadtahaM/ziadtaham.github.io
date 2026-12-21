@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book a room - Penhallow House</title>
+<meta name="description" content="Pick dates and a room; the form checks them and shows the total.">
+<meta name="theme-color" content="#1d4e57">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demo-band"><b>Demo site</b> built by Ziad Taha as a work sample for a small hotel. Not a real hotel, the contact details are placeholders, the rooms are examples, and no booking is taken.</div>
+<header class="site"><div class="wrap bar">
+  <a class="brand" href="index.html">Penhallow House<span>Small hotel &middot; St Ives, Cornwall</span></a>
+  <nav class="main" aria-label="Main"><a href="index.html">Home</a><a href="rooms.html">Rooms</a><a href="rates.html">Rates</a><a href="availability.html">Availability</a><a href="booking.html" aria-current="page">Book</a><a href="house-rules.html">House rules</a></nav>
+  <a class="call" href="tel:01632960517">Call 01632 960 517</a>
+</div></header>
+<main id="main">
+
+<section><div class="wrap">
+  <h1>Book a room</h1>
+  <p class="sub">This form checks the dates, works out the price and shows you the total before anything is sent. It is a demonstration: nothing is transmitted, no room is held, and no card is asked for.</p>
+  <div class="grid g2">
+    <div>
+      <form class="book" id="book-form" novalidate>
+        <div class="row2">
+          <div><label for="ci">Check-in</label><input id="ci" name="ci" type="date" required><p class="err" id="ci-err"></p></div>
+          <div><label for="co">Check-out</label><input id="co" name="co" type="date" required><p class="err" id="co-err"></p></div>
+        </div>
+        <div><label for="room">Room</label><select id="room" name="room"><option value="sea">Sea Room - from £145 a night</option><option value="garden">Garden Room - from £125 a night</option><option value="family">Family Room - from £195 a night</option><option value="loft">Loft Suite - from £225 a night</option><option value="single">Single Room - from £95 a night</option></select><p class="err" id="room-err"></p></div>
+        <div class="row2">
+          <div><label for="adults">Adults</label><input id="adults" name="adults" type="number" min="1" max="6" value="2"><p class="err" id="adults-err"></p></div>
+          <div><label for="children">Children</label><input id="children" name="children" type="number" min="0" max="4" value="0"></div>
+        </div>
+        <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><p class="err" id="name-err"></p></div>
+        <div class="row2">
+          <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="err" id="email-err"></p></div>
+          <div><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"><p class="err" id="phone-err"></p></div>
+        </div>
+        <div><label for="notes">Anything we should know? (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div>
+        <p><button class="btn" type="submit">Show the booking summary</button></p>
+        <p class="note">This form does not send anywhere. It exists to show the validation and the price calculation working.</p>
+      </form>
+    </div>
+    <div>
+      <div class="summary" id="summary" aria-live="polite">
+        <h3>Your stay</h3>
+        <p class="small" id="summary-empty">Choose dates and a room, and the total appears here before you send anything.</p>
+        <div id="summary-body" hidden></div>
+      </div>
+      <p class="warn" id="sent" hidden></p>
+    </div>
+  </div>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap cols">
+  <div>
+    <p><strong>Penhallow House</strong><br>12 Warren Lane, St Ives, Cornwall TR26 1AA</p>
+    <p>Phone 01632 960 517<br>Email stay@penhallow-house.example</p>
+    <p class="note">This is a demonstration website built by Ziad Taha as a work sample. It is not a real hotel, the contact details are placeholders, the room rates are examples, and nothing here takes a payment.</p>
+  </div>
+  <div>
+    <p><strong>Reception</strong></p>
+    <p>Every day, 8:00am to 8:00pm</p>
+    <p>Check-in from 3:00pm<br>Check-out by 11:00am</p>
+  </div>
+  <div>
+    <p><strong>Pages</strong></p>
+    <p><a href="rooms.html">Rooms</a><br><a href="rates.html">Rates</a><br><a href="availability.html">Availability</a><br><a href="booking.html">Book</a><br><a href="house-rules.html">House rules</a></p>
+  </div>
+</div></footer>
+<script src="booking.js"></script>
+</body>
+</html>
