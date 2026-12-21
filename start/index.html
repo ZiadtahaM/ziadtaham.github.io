@@ -59,7 +59,7 @@ footer a{color:var(--ink)}
   <section class="hero">
     <h1>٨ أسئلة قبل أي عرض سعر</h1>
     <p>ورقة اكتشاف العميل: بتسألها للعميل قبل ما تكتب العرض، فبتطلع منها بالنطاق والميزانية وصاحب القرار. أحسن من إنك تتفق على سعر وتكتشف بعد أسبوع إن الشغل ضعف اللي قلت عليه.</p>
-    <a class="cta" id="free" href="#" rel="noopener">حمّل الورقة مجانًا</a>
+    <a class="cta" id="free" href="https://whop.com/ziad-taha-freelance-kits/client-discovery-sheet/" rel="noopener">حمّل الورقة مجانًا</a>
     <div class="micro">PDF وWord · تتكتب على الكمبيوتر أو الموبايل · مفيش تسجيل</div>
     <div class="sheet"><span><b>اللي جواها:</b> ٨ أسئلة عن العميل، الهدف، الميعاد، الميزانية، اللي هو بيوفره، واللي برّه الاتفاق.</span></div>
   </section>
@@ -76,31 +76,21 @@ footer a{color:var(--ink)}
 
   <h2>لو عايز تعمق أكتر</h2>
 
-  <div class="card">
-    <div class="top"><h3>NestJS من الصفر — الكتاب الكامل</h3><span class="price"><s>$29</s>$17.40</span></div>
-    <p>١٠ فصول و١٨ صفحة: كود شغال وشرح ليه الكود مكتوب كده، من أول module لحد النشر على سيرفر.</p>
-    <a class="buy" data-product="nestjs-complete" href="#" rel="noopener">اشتري بـ ٤٠٪ خصم</a>
-  </div>
+
 
   <div class="card">
-    <div class="top"><h3>NestJS من الصفر — كتاب الكود</h3><span class="price"><s>$19</s>$11.40</span></div>
-    <p>١٢ صفحة: الفصول ٤ إلى ١٠، لو انت عارف الأساسيات وعايز الجزء العملي.</p>
-    <a class="buy" data-product="nestjs-arabic" href="#" rel="noopener">اشتري بـ ٤٠٪ خصم</a>
-  </div>
-
-  <div class="card">
-    <div class="top"><h3>حقيبة التقديم للوظائف بالعربي</h3><span class="price"><s>$12</s>$7.20</span></div>
+    <div class="top"><h3>حقيبة التقديم للوظائف بالعربي</h3><span class="price">$12</span></div>
     <p>٧ ملفات Word قابلة للتعديل (CV، cover letter، متابعة) وملف Excel لمتابعة كل طلب بعته.</p>
-    <a class="buy" data-product="arabic-job-kit" href="#" rel="noopener">اشتري بـ ٤٠٪ خصم</a>
+    <a class="buy" href="https://whop.com/ziad-taha-freelance-kits/cv-cover-letter-kit-ar-en/" rel="noopener">اشتري</a>
   </div>
 
   <div class="card">
     <div class="top"><h3>عُدّة المستقل — النسخة الكاملة</h3><span class="price">$39</span></div>
     <p>٣٧ ملفًا: ١١ وثيقة عربية (عرض سعر، نطاق عمل، عقد، محضر إغلاق)، ١١ عرضًا تقديميًا، وحاسبة تسعير.</p>
-    <a class="buy" data-product="oddat-almstaqel-complete" href="#" rel="noopener">شوف النسخة الكاملة</a>
+    <a class="buy" href="https://whop.com/ziad-taha-freelance-kits/95ee9c0f-41ab-4fed-ab63-f3c533a0ca82/" rel="noopener">شوف النسخة الكاملة</a>
   </div>
 
-  <div class="note">الخصم ٤٠٪ بينزل لوحده في اللينك، مفيش كود بتكتبه. ساري لغاية ٢٤ ديسمبر.</div>
+  <div class="note">الدفع من متجر Whop. كود <b>LAUNCH30</b> في صفحة الشراء.</div>
 
   <footer>
     عايز شغل مخصوص على متجرك أو على مشروعك؟ <a href="mailto:ziad.taha3456@gmail.com">ziad.taha3456@gmail.com</a><br>
@@ -111,18 +101,17 @@ footer a{color:var(--ink)}
 <script>
 (function(){
   // Outbound store links carry the channel that brought the visitor here.
-  // Main, 21 Dec 2026 04:45: read utm_source/utm_medium/utm_campaign from this page's URL and
-  // append them to every outbound store link. If the page is opened with no UTM, the links are
-  // left exactly as they are - no invented "funnel" channel.
+  // Main, 21 Dec 2026: read utm_source/utm_medium/utm_campaign from this page's URL and append them
+  // to every outbound store link. No UTM in the URL means the links are left exactly as they are.
   var STORE_HOSTS = ["whop.com", "gumroad.com"];
-  var BASE = "https://ziadtaha.gumroad.com/l/";
-  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+  var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   var q = new URLSearchParams(location.search);
   var incoming = {}, any = false, k;
   for (k = 0; k < KEYS.length; k++) {
     var v = q.get(KEYS[k]);
     if (v) { incoming[KEYS[k]] = v; any = true; }
   }
+  if (!any) return;
   function isStore(href) {
     try {
       var h = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
@@ -132,32 +121,17 @@ footer a{color:var(--ink)}
     } catch (e) {}
     return false;
   }
-  function stamp(href, placement) {
-    var u = new URL(href);
-    for (var key in incoming) { if (incoming.hasOwnProperty(key)) u.searchParams.set(key, incoming[key]); }
-    if (placement && !u.searchParams.get("utm_term")) u.searchParams.set("utm_term", placement);
-    return u.toString();
-  }
-  var free = document.getElementById("free");
-  if (free) free.href = BASE + "bstqdo";
-  var prods = document.querySelectorAll("[data-product]");
-  for (var i = 0; i < prods.length; i++) {
-    var slug = prods[i].getAttribute("data-product");
-    var url = BASE + slug;
-    if (slug !== "oddat-almstaqel-complete") url += "?code=EARLY40";
-    prods[i].href = url;
-  }
-  if (!any) return;  // no UTM in the URL: leave every link as it is
   var links = document.querySelectorAll("a[href]");
   for (var j = 0; j < links.length; j++) {
     var a = links[j];
     if (!isStore(a.href)) continue;
-    var placement = a.id === "free" ? "hero-free-sheet"
-      : (a.getAttribute("data-product") ? "card-" + a.getAttribute("data-product") : "");
-    a.href = stamp(a.href, placement);
+    var u = new URL(a.href);
+    for (var key in incoming) { if (incoming.hasOwnProperty(key)) u.searchParams.set(key, incoming[key]); }
+    a.href = u.toString();
   }
 })();
 </script>
 </body>
 </html>
+
 
