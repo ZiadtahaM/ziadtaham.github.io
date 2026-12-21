@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ziad Taha - CV</title>
+<meta name="author" content="Ziad Taha">
+<meta name="description" content="Ziad Taha - Full-Stack JavaScript Developer">
+<style>
+  /* Print: A4, single column, real text only (ATS-readable). */
+  @page { size: A4; margin: 0.6in 0.6in 0.55in 0.6in; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 15px;
+    color: #000;
+  }
+
+  /* ---------- header ---------- */
+  h1 {
+    margin: 0;
+    font-size: 21px;
+    line-height: 24px;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .role {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    line-height: 17px;
+    font-weight: 700;
+  }
+  .contact {
+    margin: 3px 0 0 0;
+    font-size: 11px;
+    line-height: 13.5px;
+  }
+
+  /* ---------- sections ---------- */
+  h2 {
+    margin: 16px 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 0.6px solid #000;
+    font-size: 13px;
+    line-height: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  p { margin: 0; }
+
+  .job { margin-top: 9px; }
+  .job:first-of-type { margin-top: 0; }
+  .job-title {
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 3px 0 0 0;
+    padding-left: 0;
+    list-style: none;      /* bullet is a real text character, so it survives text extraction */
+  }
+  li {
+    margin: 0 0 3px 0;
+    padding-left: 16px;
+    text-indent: -16px;
+  }
+  .b { display: inline-block; width: 16px; text-indent: 0; }
+  li:last-child { margin-bottom: 0; }
+
+  .skills p { margin: 0 0 2px 0; }
+  .skills p:last-child { margin-bottom: 0; }
+  .skills strong { font-weight: 700; }
+
+  .education-entry { margin: 0; }
+
+  /* Keep blocks whole where it helps, but never hide overflow. */
+  .job { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ziad Taha</h1>
+  <p class="role">Full-Stack JavaScript Developer | Angular, NestJS, Node.js</p>
+  <p class="contact">Egypt | +201030645364 | ziad.taha3456@gmail.com | github.com/ZiadtahaM | linkedin.com/in/ziad-taha-271216285</p>
+  <p class="contact">Portfolio: ziadtaham.github.io/ziad-taha-portfolio | dev.to/ziadtaha</p>
+</header>
+
+<section>
+  <h2>SUMMARY</h2>
+  <p>Full-stack JavaScript developer: Angular and TypeScript in internships and training since February 2024, and in client work since 2025. NestJS on the backend since 2025. I build REST APIs on PostgreSQL with Prisma, and on MySQL and MongoDB, using Docker and Jest. I deliver client work end to end, from database and API through to deployment: a live Angular e-commerce storefront I built for akasiagum.com, a client selling in Saudi Arabia, and my own multi-tenant real-estate WhatsApp assistant with an approval gateway.</p>
+</section>
+
+<section>
+  <h2>EXPERIENCE</h2>
+
+  <div class="job">
+    <p class="job-title">Freelance Full-Stack Developer | Client work | 2025 - Present</p>
+    <ul>
+      <li><span class="b">•</span>Built and maintain a client storefront that is live at akasiagum.com, in Angular and TypeScript.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <p class="job-title">Back-End Developer | Huma-volve | Jan 2026 - Mar 2026 (remote technical work simulation)</p>
+    <ul>
+      <li><span class="b">•</span>Built multi-tenant, role-based authentication services in NestJS and TypeScript, with JWT and role guards.</li>
+      <li><span class="b">•</span>Modelled PostgreSQL schemas with Prisma, wrote Jest tests for the auth and validation paths, and documented the REST API with OpenAPI and Swagger.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <p class="job-title">Angular Developer Intern | Digital Egypt Pioneers Initiative (DEPI) | Jun 2025 - Dec 2025 (training programme, Angular track)</p>
+    <ul>
+      <li><span class="b">•</span>Built single-page applications in Angular 15+ and TypeScript, turning UI mockups into features and reusable components against an existing design system.</li>
+      <li><span class="b">•</span>Wrote Angular services for REST APIs with error handling, managed component state with RxJS, and built one SPA end to end as the track capstone.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <p class="job-title">Frontend Developer Trainee | Route | Feb 2024 - Aug 2024 (frontend development programme)</p>
+    <ul>
+      <li><span class="b">•</span>Built responsive interfaces with HTML5, CSS3 and JavaScript (ES6+), and projects in Angular and React with Bootstrap and Sass, with REST API integration and Git.</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <p class="job-title">SELF-DIRECTED PROJECTS AND OWN PRODUCTS | 2025 - Present</p>
+    <ul>
+      <li><span class="b">•</span>Built Bayt, an own product for real-estate brokers: a multi-tenant WhatsApp assistant with a manager dashboard for reviewing and approving drafted messages before they send, row-level security scoped per tenant, and an idempotency key on every send.</li>
+      <li><span class="b">•</span>Landed 46 pull requests merged into other maintainers&rsquo; projects across 35 repositories, fixing defects in codebases I did not write.</li>
+      <li><span class="b">•</span>Keep attendance recording available when the recognition service fails, measured by nine Jest suites and forty-five passing tests including attendance-consistency and vision-bulk, by moving the Python model behind a three-state circuit breaker and an append-only write-ahead log. FaceMark: NestJS, MySQL, Python, DeepFace. The Hugging Face page is a static UI preview only, with no working backend.</li>
+      <li><span class="b">•</span>Built zatca-salla-bridge, a public TypeScript and Node.js repository for a ZATCA Phase 2 e-invoicing integration for Salla stores, covering request signing and the clearance and reporting flows.</li>
+      <li><span class="b">•</span>Built Al-Baraa, a React and TypeScript prototype for an education platform with prepaid lesson-minute billing and teacher payouts.</li>
+      <li><span class="b">•</span>Built Saraha, an anonymous messaging API on Node.js, Express and MongoDB.</li>
+      <li><span class="b">•</span>Demo builds, front-end with sample data: Studio OS 3D studio experience, Edu-Pro Portal, FlowDesk bilingual booking and revenue operations, and an Ecommerce storefront with cart and checkout.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>EDUCATION</h2>
+  <p class="education-entry">BSc Computer Science | Egyptian E-Learning University (EELU) | Graduated 2026</p>
+</section>
+
+<section class="skills">
+  <h2>SKILLS</h2>
+  <p><strong>Languages:</strong> TypeScript, JavaScript (ES6+), HTML5, CSS3/SCSS</p>
+  <p><strong>Back end:</strong> NestJS, Node.js, Express, REST APIs, Prisma, JWT auth and role guards</p>
+  <p><strong>Front end:</strong> Angular, RxJS, Angular Material, Bootstrap, responsive design, REST integration</p>
+  <p><strong>Databases:</strong> PostgreSQL, MySQL, MongoDB</p>
+  <p><strong>Testing and delivery:</strong> Jest, CI/CD, Git, Docker, Redis</p>
+  <p><strong>Practices:</strong> debugging and troubleshooting across browser and API, and contribution inside other maintainers&rsquo; codebases and review conventions</p>
+</section>
+
+</body>
+</html>

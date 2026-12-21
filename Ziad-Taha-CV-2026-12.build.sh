@@ -7,12 +7,14 @@ cd "$(dirname "$0")"
 SRC="Ziad-Taha-CV-2026-12.source.html"
 OUT="${1:-Ziad-Taha-CV-2026-12.pdf}"
 
-# THE SOURCE IS NOT PUBLIC AND MUST NOT BE TAMPERED WITH (Main, 21 Dec 2026 04:26):
-# it was reverted twice by a web-UI commit - once to the wrong phone, once to the wrong
-# LinkedIn handle - and each time the build would have produced a plausible wrong document.
-# Refuse to build unless the contact line is the one of record.
-PHONE="+201028785511"
-LINKEDIN="linkedin.com/in/ziad-taha-dev"
+# Main's ruling, 21 Dec 2026 04:25 EET (sent to this lane and to the Proof lane):
+#   +201030645364 is his number and it stays; +201028785511 is not his (it belonged to the
+#   old Instinct account). linkedin.com/in/ziad-taha-271216285 is the live profile;
+#   linkedin.com/in/ziad-taha-dev is dead.
+# The source is public and gets edited from the web UI, so refuse to build unless the
+# contact line is the ruled one.
+PHONE="+201030645364"
+LINKEDIN="linkedin.com/in/ziad-taha-271216285"
 if ! grep -q "$PHONE" "$SRC"; then
   echo "REFUSE: $SRC does not carry $PHONE. The source has been tampered with; do not build." >&2
   exit 3
@@ -21,8 +23,12 @@ if ! grep -q "$LINKEDIN" "$SRC"; then
   echo "REFUSE: $SRC does not carry $LINKEDIN. The source has been tampered with; do not build." >&2
   exit 3
 fi
-if grep -q "+201030645364" "$SRC"; then
-  echo "REFUSE: $SRC still carries +201030645364 somewhere. Do not build." >&2
+if grep -q "+201028785511" "$SRC"; then
+  echo "REFUSE: $SRC carries +201028785511, the old account's number. Do not build." >&2
+  exit 3
+fi
+if grep -q "ziad-taha-dev" "$SRC"; then
+  echo "REFUSE: $SRC carries the dead LinkedIn handle ziad-taha-dev. Do not build." >&2
   exit 3
 fi
 
