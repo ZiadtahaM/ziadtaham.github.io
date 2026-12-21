@@ -19,7 +19,7 @@ nav.main a[aria-current="page"]{background:var(--wash);color:var(--accent)}
 nav.main a:hover{background:var(--wash);text-decoration:none}
 .call{background:var(--accent);color:#fff;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
 .call:hover{background:var(--accent-2);text-decoration:none;color:#fff}
-@media(max-width:760px){header.site .bar{flex-wrap:wrap;padding:10px 0}nav.main{order:3;width:100%;overflow:auto}.call{margin-left:auto}}
+@media(max-width:760px){header.site .bar{flex-wrap:wrap;padding:10px 0}nav.main{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:2px}nav.main a{white-space:nowrap}.call{margin-left:auto}}
 .hero{padding:56px 0 44px;background:linear-gradient(180deg,#eaf4f3 0%,#ffffff 100%)}
 .hero h1{font:600 33px/1.15 'Segoe UI',system-ui,sans-serif;margin:0 0 14px;max-width:20ch}
 .hero p.lede{font-size:19px;color:var(--muted);max-width:56ch;margin:0 0 24px}
