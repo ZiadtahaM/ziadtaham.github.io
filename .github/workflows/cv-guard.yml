@@ -1,9 +1,11 @@
 name: CV guard
 
 # Alarm only. This workflow never writes to the repository.
-# The CV of record is 43,764 bytes, sha256 034bc7fa: it carries
-# linkedin.com/in/ziad-taha-271216285 and 43 pull requests across 33 repositories.
-# The build with ziad-taha-dev and 45 across 34 is superseded and must not be served.
+# The CV of record is 43,511 bytes, sha256 f451b8b3. It carries no phone number -
+# email is the contact - and its links are live: linkedin.com/in/ziad-taha-271216285
+# and 43 pull requests across 33 repositories.
+# Superseded and must not be served: the 43,764 / 034bc7fa build, which carried
+# +201028785511 (not his number), and the build with ziad-taha-dev and 45 across 34.
 # No order to the contrary exists.
 #
 # The expected bytes and sha are constants in this file, not a file in the repository,
@@ -34,8 +36,8 @@ jobs:
       - name: Check the record build at every served path
         run: |
           set -euo pipefail
-          EXPECT=034bc7fa903b62a7340a7dc902d79d37b7150be1aace1314b4eeea21b76246f8
-          EXP_BYTES=43764
+          EXPECT=f451b8b3b26cf8ab1f8abc4512dd0abd9c64994c0e8403d6d3028017ead2da56
+          EXP_BYTES=43511
 
           FAIL=0
           for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf; do
