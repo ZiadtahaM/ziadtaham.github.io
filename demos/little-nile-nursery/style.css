@@ -6,7 +6,8 @@ body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.75 'Segoe UI',Tah
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.skip{position:absolute;left:-9999px}
+.skip{position:absolute;top:-9999px;right:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:9}
+.skip:focus{top:12px}
 header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);z-index:5}
 header.site .bar{display:flex;align-items:center;gap:16px;min-height:70px;flex-wrap:nowrap}
 .brand{flex:0 0 auto;white-space:nowrap;font:700 25px/1.25 'Segoe UI',Tahoma,sans-serif;color:var(--ink);margin-left:auto}
