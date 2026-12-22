@@ -68,7 +68,7 @@ footer.site .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
 footer.site .en{direction:ltr;text-align:right;font-size:13px;margin-top:8px}
 .wrap.split{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
 @media(max-width:860px){.wrap.split{grid-template-columns:1fr}}
-.hero .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.hero .panel{align-self:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
 .hero .panel h2{font-size:19px;margin:0 0 8px}
 .hero .panel p{margin:0;color:var(--muted);font-size:15.5px}
 .wa{display:inline-flex;align-items:center;gap:9px;background:#128c7e;color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;font-size:17px}
