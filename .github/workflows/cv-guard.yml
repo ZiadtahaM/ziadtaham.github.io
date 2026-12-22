@@ -1,15 +1,16 @@
 name: CV guard
 
 # Alarm only. This workflow never writes to the repository.
-# The CV of record is 54,636 bytes, sha256 ea923392: the merged build. Its text is the
-# 53,099-byte build that another hand pushed over the record on 21 Dec 22:16Z, with the
-# seven link annotations put back: tel +201028785511, mailto, GitHub, LinkedIn
-# ziad-taha-271216285, the portfolio, dev.to and akasiagum.com.
+# The CV of record is 54,622 bytes, sha256 00985ebc: the build with the seven link
+# annotations (tel +201028785511, mailto, GitHub, LinkedIn ziad-taha-dev, the portfolio,
+# dev.to, akasiagum.com) and the canonical LinkedIn slug. The numeric alias
+# ziad-taha-271216285 is retired as of 00:20 on 22 Dec 2026 and must not be served.
 # The counts are counted, not carried: 46 pull requests merged across 35 distinct
 # repositories, from the GitHub search API on 21 Dec 2026.
-# Superseded and must not be served: 46,289 / 3330d4d9, 43,764 / 034bc7fa,
+# Superseded and must not be served: 54,636 / ea923392 (numeric LinkedIn alias),
+# 53,151 / 9927047f, 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa,
 # 43,511 / f451b8b3, and any build with zero link annotations.
-# No order to the contrary exists.
+# Main's order at 02:59 on 22 Dec 2026: one build on every surviving path.
 #
 # The expected bytes and sha are constants in this file, not a file in the repository,
 # so the check cannot be defeated by deleting the thing it compares against.
@@ -39,11 +40,11 @@ jobs:
       - name: Check the record build at every served path
         run: |
           set -euo pipefail
-          EXPECT=ea92339297d1a9d43c189a85fb106abb4152abf764b0ffc17203c09812e0b12c
-          EXP_BYTES=54636
+          EXPECT=00985ebcc75f484f09098242ebb325e4865bcb21e8778d5ea54e15ff5ada5232
+          EXP_BYTES=54622
 
           FAIL=0
-          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf; do
+          for f in cv/Ziad-Taha-CV.pdf cv/Ziad-Taha-CV-2026-12.pdf Ziad-Taha-CV-2026-12.pdf assets/cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
             if [ ! -f "$f" ]; then
               echo "::error title=CV guard::$f is MISSING from the repository; expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
               FAIL=1
