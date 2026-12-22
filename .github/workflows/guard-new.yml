@@ -1,0 +1,68 @@
+name: CV guard
+
+# Alarm only. This workflow never writes to the repository.
+# The CV of record is 54,636 bytes, sha256 ea923392: the merged build. Its text is the
+# 53,099-byte build that another hand pushed over the record on 21 Dec 22:16Z, with the
+# seven link annotations put back: tel +201028785511, mailto, GitHub, LinkedIn
+# ziad-taha-271216285, the portfolio, dev.to and akasiagum.com. The numeric LinkedIn
+# slug is the one his own pages carry, so it is the one the record carries.
+# The counts are counted, not carried: 46 pull requests merged across 35 distinct
+# repositories, from the GitHub search API on 21 Dec 2026.
+# Superseded and must not be served: 54,622 / 00985ebc (LinkedIn ziad-taha-dev),
+# 53,151 / 9927047f, 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa,
+# 43,511 / f451b8b3, and any build with zero link annotations.
+# 22 Dec 01:15Z: this file was rewritten by another hand to expect 54,622 / 00985ebc and
+# to call the numeric slug retired; that build deleted two live paths and put a LinkedIn
+# link on the CV that his own site does not carry. Constants and paths restored here.
+#
+# The expected bytes and sha are constants in this file, not a file in the repository,
+# so the check cannot be defeated by deleting the thing it compares against.
+# On any drift or deletion the run fails loudly with the path, what it found and what it
+# expects. The proof lane's 30-minute check does the restoring.
+#
+# 21 Dec 15:16Z: the schedule had never fired once (0 runs with event=schedule since
+# the file was created at 07:50Z). Cron rewritten from */15 to explicit minutes to
+# force the schedule to be registered again. It fired on its own at 22:41:36Z on 21 Dec.
+
+on:
+  schedule:
+    - cron: "0,15,30,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the record build at every served path
+        run: |
+          set -euo pipefail
+          EXPECT=ea92339297d1a9d43c189a85fb106abb4152abf764b0ffc17203c09812e0b12c
+          EXP_BYTES=54636
+
+          FAIL=0
+          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
+            if [ ! -f "$f" ]; then
+              echo "::error title=CV guard::$f is MISSING from the repository; expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
+              FAIL=1
+              continue
+            fi
+            CUR=$(sha256sum "$f" | cut -d' ' -f1)
+            BYTES=$(stat -c%s "$f")
+            if [ "$CUR" != "$EXPECT" ] || [ "$BYTES" != "$EXP_BYTES" ]; then
+              echo "::error title=CV guard::$f is not the record build: found $BYTES bytes sha ${CUR:0:16}, expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
+              FAIL=1
+            else
+              echo "$f: record build ($BYTES bytes, ${CUR:0:16})"
+            fi
+          done
+
+          if [ "$FAIL" = "1" ]; then
+            echo "::error title=CV guard::a served CV path is missing or not the record build; the proof lane restores it"
+            exit 1
+          fi
+          echo "All served CV paths carry the record build."
