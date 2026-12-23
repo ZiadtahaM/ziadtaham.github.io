@@ -1,27 +1,28 @@
 name: CV guard
 
 # Alarm only. This workflow never writes to the repository.
-# The CV of record is 54,622 bytes, sha256 00985ebc: the seven link annotations with the
-# canonical LinkedIn URL, linkedin.com/in/ziad-taha-dev. Settled at 07:13Z on 22 Dec from
-# his own LinkedIn account, signed in: the Public profile settings page reads "Edit your
-# custom URL: www.linkedin.com/in/ziad-taha-dev", and /in/ziad-taha-271216285 redirects
-# there. The numeric alias is an alias, not the profile.
+# The CV of record is 63,560 bytes, sha256 fc0d2548: one page, seven link annotations,
+# the canonical LinkedIn URL linkedin.com/in/ziad-taha-dev, and the header phone
+# +201030645364. Retargeted at 01:50 EET on 24 Dec 2026 on main's order, after the
+# corrected build was published to every served path.
+# Superseded and must not be served: 54,622 / 00985ebc (the build whose header carried
+# +201028785511), 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
+# 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa, 43,511 / f451b8b3, and any
+# build with zero link annotations.
+# The slug question stays closed on evidence: the Public profile settings page reads
+# "Edit your custom URL: www.linkedin.com/in/ziad-taha-dev", and /in/ziad-taha-271216285
+# redirects there. The numeric alias is an alias, not the profile.
 # The counts are counted, not carried: 46 pull requests merged across 35 distinct
 # repositories, from the GitHub search API on 21 Dec 2026.
-# Superseded and must not be served: 54,636 / ea923392 (numeric alias on the CV),
-# 53,151 / 9927047f, 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa,
-# 43,511 / f451b8b3, and any build with zero link annotations.
-# 22 Dec 07:13Z: the slug question is closed on evidence, not on a commit message, and
-# every served path and this file now carry the same build.
+#
+# Nine paths are served in public; eight of them are files in this repository and are
+# checked here. The ninth, https://ziad-taha-links.pages.dev/cv/Ziad-Taha-CV.pdf, is a
+# Cloudflare Pages deployment with no repository behind it and is not checked here.
 #
 # The expected bytes and sha are constants in this file, not a file in the repository,
 # so the check cannot be defeated by deleting the thing it compares against.
 # On any drift or deletion the run fails loudly with the path, what it found and what it
 # expects. The proof lane's 30-minute check does the restoring.
-#
-# 21 Dec 15:16Z: the schedule had never fired once (0 runs with event=schedule since
-# the file was created at 07:50Z). Cron rewritten from */15 to explicit minutes to
-# force the schedule to be registered again. It fired on its own at 22:41:36Z on 21 Dec.
 
 on:
   push:
@@ -44,11 +45,11 @@ jobs:
       - name: Check the record build at every served path
         run: |
           set -euo pipefail
-          EXPECT=00985ebcc75f484f09098242ebb325e4865bcb21e8778d5ea54e15ff5ada5232
-          EXP_BYTES=54622
+          EXPECT=fc0d2548078d6dc78852002fabcb964e5da7611c02880ad13f94bcfa48789a72
+          EXP_BYTES=63560
 
           FAIL=0
-          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
+          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf cv/Ziad-Taha-CV-2026-12.pdf assets/cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
             if [ ! -f "$f" ]; then
               echo "::error title=CV guard::$f is MISSING from the repository; expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
               FAIL=1
@@ -69,6 +70,7 @@ jobs:
           import sys
           from pypdf import PdfReader
           files = ["Ziad-Taha-CV.pdf", "Ziad-Taha-CV-2026-12.pdf", "cv/Ziad-Taha-CV.pdf",
+                   "cv/Ziad-Taha-CV-2026-12.pdf", "assets/cv/Ziad-Taha-CV.pdf",
                    "assets/cv/Ziad-Taha-CV-2026-12.pdf", "ziad-taha-portfolio/Ziad-Taha-CV.pdf",
                    "ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf"]
           bad = 0
