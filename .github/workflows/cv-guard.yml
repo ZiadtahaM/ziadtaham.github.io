@@ -1,18 +1,21 @@
 name: CV guard
 
 # Alarm only. This workflow never writes to the repository.
-# The CV of record is 93,624 bytes, sha256 0e7bcbe0: one page, seven link annotations,
+# The CV of record is 64,152 bytes, sha256 060a6d0f: one page, seven link annotations,
 # the canonical LinkedIn URL linkedin.com/in/ziad-taha-dev, and the header phone
-# +201028785511. Retargeted at 17:29 EET on 24 Dec 2026 on main's order, in the same pass
-# that published that build to every served path, because the number the CV prints is his
-# to settle and he settled it in his own words at 16:44.
-# Superseded and must not be served: 63,560 / fc0d2548 (the build whose header carried
+# +201028785511. Retargeted at 20:50 EET on 24 Dec 2026, in the same pass that published
+# this build to every served path: it carries exactly one tel: annotation, where the 93,624
+# build left a dead second tel: object in the file.
+# Superseded and must not be served: 93,624 / 0e7bcbe0 (dead second tel: object), 63,560 / fc0d2548 (the build whose header carried
 # +201030645364), 54,622 / 00985ebc, 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
 # 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa, 43,511 / f451b8b3, and any
 # build with zero link annotations.
 # The slug question stays closed on evidence: the Public profile settings page reads
-# "Edit your custom URL: www.linkedin.com/in/ziad-taha-dev", and /in/ziad-taha-271216285
-# redirects there. The numeric alias is an alias, not the profile.
+# "Edit your custom URL: www.linkedin.com/in/ziad-taha-dev". Re-verified on 24 Dec 2026 from
+# that same settings page, signed in: the custom-URL field held "ziad-taha-dev", and the
+# logged-out profile renders under it with his name, Egypt and ELEU. A 12 Dec note that called
+# the dev slug broken read a redirect as a dead link and was wrong. /in/ziad-taha-271216285 is
+# an alias, not the profile.
 # The counts are counted, not carried: 46 pull requests merged across 35 distinct
 # repositories, from the GitHub search API on 21 Dec 2026.
 #
@@ -46,8 +49,8 @@ jobs:
       - name: Check the record build at every served path
         run: |
           set -euo pipefail
-          EXPECT=0e7bcbe027251a74e6795eb4e29d22d0cfcb2c6e572e4021bf10efc8067ffbab
-          EXP_BYTES=93624
+          EXPECT=060a6d0fcf5dd092c6d361013e1b419519e2bce07ac7da3e39db30f3a82094e9
+          EXP_BYTES=64152
 
           FAIL=0
           for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf cv/Ziad-Taha-CV-2026-12.pdf assets/cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
