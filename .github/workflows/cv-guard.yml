@@ -1,12 +1,13 @@
 name: CV guard
 
 # Alarm only. This workflow never writes to the repository.
-# The CV of record is 63,560 bytes, sha256 fc0d2548: one page, seven link annotations,
+# The CV of record is 93,624 bytes, sha256 0e7bcbe0: one page, seven link annotations,
 # the canonical LinkedIn URL linkedin.com/in/ziad-taha-dev, and the header phone
-# +201030645364. Retargeted at 01:50 EET on 24 Dec 2026 on main's order, after the
-# corrected build was published to every served path.
-# Superseded and must not be served: 54,622 / 00985ebc (the build whose header carried
-# +201028785511), 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
+# +201028785511. Retargeted at 17:29 EET on 24 Dec 2026 on main's order, in the same pass
+# that published that build to every served path, because the number the CV prints is his
+# to settle and he settled it in his own words at 16:44.
+# Superseded and must not be served: 63,560 / fc0d2548 (the build whose header carried
+# +201030645364), 54,622 / 00985ebc, 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
 # 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa, 43,511 / f451b8b3, and any
 # build with zero link annotations.
 # The slug question stays closed on evidence: the Public profile settings page reads
@@ -45,8 +46,8 @@ jobs:
       - name: Check the record build at every served path
         run: |
           set -euo pipefail
-          EXPECT=fc0d2548078d6dc78852002fabcb964e5da7611c02880ad13f94bcfa48789a72
-          EXP_BYTES=63560
+          EXPECT=0e7bcbe027251a74e6795eb4e29d22d0cfcb2c6e572e4021bf10efc8067ffbab
+          EXP_BYTES=93624
 
           FAIL=0
           for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf cv/Ziad-Taha-CV-2026-12.pdf assets/cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
