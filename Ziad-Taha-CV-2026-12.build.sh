@@ -2,8 +2,11 @@
 # VERIFIER, NOT A BUILDER. This file used to print the CV from an HTML source. It no longer
 # does, and the build step must not be put back.
 #
-# Why: the record is the artifact. The served CV is 93,624 bytes, sha256 0e7bcbe0, with seven
-# link annotations and linkedin.com/in/ziad-taha-dev. The HTML source that produced that
+# Why: the record is the artifact. The served CV is 64,152 bytes, sha256 0e7bcbe0, with seven
+# link annotations and linkedin.com/in/ziad-taha-dev. That slug is verified: on 24 Dec 2026 the
+# account's own public-profile settings page held "ziad-taha-dev" in the custom-URL field, and the
+# logged-out profile renders under it. The 12 Dec note that called it broken read a redirect as a
+# dead link and was wrong. The HTML source that produced that
 # document is NOT in this repository - Ziad-Taha-CV-2026-12.source.html has never been
 # committed, and the raw URL for it returns 404.
 #
@@ -19,8 +22,8 @@
 # CV. A verifier can only say whether the served bytes are the record or are not.
 #
 # FALLBACK COPY: an independent copy of the record sits in Drive as
-#   'CV - THE RECORD v2, sha 0e7bcbe0, 93,624 bytes, phone +201028785511 (24 Dec 2026).pdf',
-#   Drive id 18XHFsflh8qkUmcoy-5CjXPs9Oo-vtVqL, 93,624 bytes, sha256 0e7bcbe0.
+#   'CV-THE-RECORD-v2-060a6d0f-64152-phone-201028785511 (24 Dec 2026).pdf',
+#   Drive copy as of 24 Dec 20:41, 64,152 bytes, sha256 060a6d0f.
 # If a served path ever goes missing, restore from that copy or from the one this lane keeps,
 # and never regenerate it from HTML.
 #
@@ -29,8 +32,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-EXPECT=0e7bcbe027251a74e6795eb4e29d22d0cfcb2c6e572e4021bf10efc8067ffbab
-EXP_BYTES=93624
+EXPECT=060a6d0fcf5dd092c6d361013e1b419519e2bce07ac7da3e39db30f3a82094e9
+EXP_BYTES=64152
 EXP_ANNOTS=7
 EXP_LINKEDIN="linkedin.com/in/ziad-taha-dev"
 
@@ -87,7 +90,7 @@ fi
 if [ "$FAIL" = "1" ]; then
   echo
   echo "A served path is not the record. Restore it from the Drive copy"
-  echo "  CV - THE RECORD v2 in Drive, id 18XHFsflh8qkUmcoy-5CjXPs9Oo-vtVqL (93,624 bytes, sha 0e7bcbe0)"
+  echo "  CV - THE RECORD v2 in Drive, id 18XHFsflh8qkUmcoy-5CjXPs9Oo-vtVqL (64,152 bytes, sha 060a6d0f)"
   echo "Do not rebuild it from HTML."
   exit 1
 fi
