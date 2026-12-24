@@ -1,0 +1,98 @@
+name: CV guard
+
+# Alarm only. This workflow never writes to the repository.
+# The CV of record is 93,624 bytes, sha256 0e7bcbe0: one page, seven link annotations,
+# the canonical LinkedIn URL linkedin.com/in/ziad-taha-dev, and the header phone
+# +201028785511. Retargeted at 17:29 EET on 24 Dec 2026 on main's order, in the same pass
+# that published that build to every served path, because the number the CV prints is his
+# to settle and he settled it in his own words at 16:44.
+# Superseded and must not be served: 63,560 / fc0d2548 (the build whose header carried
+# +201030645364), 54,622 / 00985ebc, 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
+# 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa, 43,511 / f451b8b3, and any
+# build with zero link annotations.
+# The slug question stays closed on evidence: the Public profile settings page reads
+# "Edit your custom URL: www.linkedin.com/in/ziad-taha-dev", and /in/ziad-taha-271216285
+# redirects there. The numeric alias is an alias, not the profile.
+# The counts are counted, not carried: 46 pull requests merged across 35 distinct
+# repositories, from the GitHub search API on 21 Dec 2026.
+#
+# Nine paths are served in public; eight of them are files in this repository and are
+# checked here. The ninth, https://ziad-taha-links.pages.dev/cv/Ziad-Taha-CV.pdf, is a
+# Cloudflare Pages deployment with no repository behind it and is not checked here.
+#
+# The expected bytes and sha are constants in this file, not a file in the repository,
+# so the check cannot be defeated by deleting the thing it compares against.
+# On any drift or deletion the run fails loudly with the path, what it found and what it
+# expects. The proof lane's 30-minute check does the restoring.
+
+on:
+  push:
+    paths:
+      - "**/*.pdf"
+      - ".github/workflows/cv-guard.yml"
+  schedule:
+    - cron: "0,15,30,45 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the record build at every served path
+        run: |
+          set -euo pipefail
+          EXPECT=0e7bcbe027251a74e6795eb4e29d22d0cfcb2c6e572e4021bf10efc8067ffbab
+          EXP_BYTES=93624
+
+          FAIL=0
+          for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf cv/Ziad-Taha-CV-2026-12.pdf assets/cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
+            if [ ! -f "$f" ]; then
+              echo "::error title=CV guard::$f is MISSING from the repository; expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
+              FAIL=1
+              continue
+            fi
+            CUR=$(sha256sum "$f" | cut -d' ' -f1)
+            BYTES=$(stat -c%s "$f")
+            if [ "$CUR" != "$EXPECT" ] || [ "$BYTES" != "$EXP_BYTES" ]; then
+              echo "::error title=CV guard::$f is not the record build: found $BYTES bytes sha ${CUR:0:16}, expected $EXP_BYTES bytes sha ${EXPECT:0:16}"
+              FAIL=1
+            else
+              echo "$f: record build ($BYTES bytes, ${CUR:0:16})"
+            fi
+          done
+
+          python3 -m pip install --quiet --disable-pip-version-check pypdf
+          python3 - <<'CHECK'
+          import sys
+          from pypdf import PdfReader
+          files = ["Ziad-Taha-CV.pdf", "Ziad-Taha-CV-2026-12.pdf", "cv/Ziad-Taha-CV.pdf",
+                   "cv/Ziad-Taha-CV-2026-12.pdf", "assets/cv/Ziad-Taha-CV.pdf",
+                   "assets/cv/Ziad-Taha-CV-2026-12.pdf", "ziad-taha-portfolio/Ziad-Taha-CV.pdf",
+                   "ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf"]
+          bad = 0
+          for f in files:
+              try:
+                  r = PdfReader(f)
+              except Exception as e:
+                  print(f"::error title=CV guard::{f} could not be read: {e}")
+                  bad = 1
+                  continue
+              uris = [str((a.get_object().get("/A") or {}).get("/URI"))
+                      for p in r.pages for a in (p.get("/Annots") or [])]
+              n = len(uris)
+              li = [u for u in uris if "linkedin" in u]
+              if n != 7 or not li or "ziad-taha-dev" not in li[0]:
+                  print(f"::error title=CV guard::{f} carries {n} annotations, linkedin {li[:1]}; expected 7 and the dev profile")
+                  bad = 1
+          sys.exit(1 if bad else 0)
+          CHECK
+          if [ "$FAIL" = "1" ]; then
+            echo "::error title=CV guard::a served CV path is missing or not the record build; the proof lane restores it"
+            exit 1
+          fi
+          echo "All served CV paths carry the record build, seven annotations and the dev LinkedIn link."
