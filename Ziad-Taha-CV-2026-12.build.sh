@@ -2,7 +2,7 @@
 # VERIFIER, NOT A BUILDER. This file used to print the CV from an HTML source. It no longer
 # does, and the build step must not be put back.
 #
-# Why: the record is the artifact. The served CV is 54,622 bytes, sha256 00985ebc, with seven
+# Why: the record is the artifact. The served CV is 93,624 bytes, sha256 0e7bcbe0, with seven
 # link annotations and linkedin.com/in/ziad-taha-dev. The HTML source that produced that
 # document is NOT in this repository - Ziad-Taha-CV-2026-12.source.html has never been
 # committed, and the raw URL for it returns 404.
@@ -11,7 +11,7 @@
 # LinkedIn handle removed 21 Dec..."), and it builds something materially different. Built
 # with headless Chrome on 22 Dec 2026 it produced 43,439 bytes, Producer Skia/PDF m159, ZERO
 # link annotations, 575 words, the retired numeric LinkedIn address and no phone number,
-# against the record's 54,622 bytes, Producer pypdf, seven annotations, 586 words,
+# against the record's 54,622 bytes, Producer pypdf, seven annotations, 569 words,
 # linkedin.com/in/ziad-taha-dev and +201028785511. Its SUMMARY sentence is an older draft.
 #
 # That is why the build step is gone. A builder here is a trap: someone runs it in six
@@ -19,7 +19,8 @@
 # CV. A verifier can only say whether the served bytes are the record or are not.
 #
 # FALLBACK COPY: an independent copy of the record sits in Drive as
-#   Ziad-Taha-CV-v5-2026-12-20.pdf, 54,622 bytes, sha256 00985ebc.
+#   'CV - THE RECORD v2, sha 0e7bcbe0, 93,624 bytes, phone +201028785511 (24 Dec 2026).pdf',
+#   Drive id 18XHFsflh8qkUmcoy-5CjXPs9Oo-vtVqL, 93,624 bytes, sha256 0e7bcbe0.
 # If a served path ever goes missing, restore from that copy or from the one this lane keeps,
 # and never regenerate it from HTML.
 #
@@ -28,8 +29,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-EXPECT=00985ebcc75f484f09098242ebb325e4865bcb21e8778d5ea54e15ff5ada5232
-EXP_BYTES=54622
+EXPECT=0e7bcbe027251a74e6795eb4e29d22d0cfcb2c6e572e4021bf10efc8067ffbab
+EXP_BYTES=93624
 EXP_ANNOTS=7
 EXP_LINKEDIN="linkedin.com/in/ziad-taha-dev"
 
@@ -86,7 +87,7 @@ fi
 if [ "$FAIL" = "1" ]; then
   echo
   echo "A served path is not the record. Restore it from the Drive copy"
-  echo "  Ziad-Taha-CV-v5-2026-12-20.pdf (54,622 bytes, sha 00985ebc)"
+  echo "  CV - THE RECORD v2 in Drive, id 18XHFsflh8qkUmcoy-5CjXPs9Oo-vtVqL (93,624 bytes, sha 0e7bcbe0)"
   echo "Do not rebuild it from HTML."
   exit 1
 fi
