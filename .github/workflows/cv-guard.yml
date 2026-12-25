@@ -1,13 +1,15 @@
 name: CV guard
 
 # Alarm only. This workflow never writes to the repository.
-# The CV of record is 64,152 bytes, sha256 060a6d0f: one page, seven link annotations,
+# The CV of record is 80,766 bytes, sha256 be14c73c: one page, seven link annotations,
 # the canonical LinkedIn URL linkedin.com/in/ziad-taha-dev, and the header phone
-# +201028785511. Retargeted at 20:50 EET on 24 Dec 2026, in the same pass that published
-# this build to every served path: it carries exactly one tel: annotation, where the 93,624
-# build left a dead second tel: object in the file.
-# Superseded and must not be served: 93,624 / 0e7bcbe0 (dead second tel: object), 63,560 / fc0d2548 (the build whose header carried
-# +201030645364), 54,622 / 00985ebc, 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
+# +201030645364. Retargeted on 25 Dec 2026, when the record moved to be14c73c: the header
+# number was corrected from +201028785511, which belongs to his earlier suspended account,
+# to +201030645364, his current verified number. The build carries exactly one tel:
+# annotation, where the 93,624 build left a dead second tel: object in the file.
+# Superseded and must not be served: 64,152 / 060a6d0f (header carried the suspended-account
+# number +201028785511), 93,624 / 0e7bcbe0 (dead second tel: object), 63,560 / fc0d2548,
+# 54,622 / 00985ebc, 54,636 / ea923392 (numeric LinkedIn alias), 53,151 / 9927047f,
 # 53,099 / 6b649df1, 46,289 / 3330d4d9, 43,764 / 034bc7fa, 43,511 / f451b8b3, and any
 # build with zero link annotations.
 # The slug question stays closed on evidence: the Public profile settings page reads
@@ -49,8 +51,8 @@ jobs:
       - name: Check the record build at every served path
         run: |
           set -euo pipefail
-          EXPECT=060a6d0fcf5dd092c6d361013e1b419519e2bce07ac7da3e39db30f3a82094e9
-          EXP_BYTES=64152
+          EXPECT=be14c73c55e51580df1eb5c93d0e3c07746d5aedb7bcf2b46231d5bcbec2fe0d
+          EXP_BYTES=80766
 
           FAIL=0
           for f in Ziad-Taha-CV.pdf Ziad-Taha-CV-2026-12.pdf cv/Ziad-Taha-CV.pdf cv/Ziad-Taha-CV-2026-12.pdf assets/cv/Ziad-Taha-CV.pdf assets/cv/Ziad-Taha-CV-2026-12.pdf ziad-taha-portfolio/Ziad-Taha-CV.pdf ziad-taha-portfolio/Ziad-Taha-CV-2026-12.pdf; do
