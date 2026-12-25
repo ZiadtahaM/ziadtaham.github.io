@@ -2,8 +2,13 @@
 # VERIFIER, NOT A BUILDER. This file used to print the CV from an HTML source. It no longer
 # does, and the build step must not be put back.
 #
-# Why: the record is the artifact. The served CV is 64,152 bytes, sha256 0e7bcbe0, with seven
-# link annotations and linkedin.com/in/ziad-taha-dev. That slug is verified: on 24 Dec 2026 the
+# Why: the record is the artifact. The served CV is 80,766 bytes, sha256 be14c73c, with seven
+# link annotations and linkedin.com/in/ziad-taha-dev. (Retargeted 25 Dec 2026: the previous
+# record, 64,152 bytes sha 060a6d0f, carried +201028785511 in its header and in a tel: link,
+# the suspended old account's number. That number was disowned on 4 Dec and a register row had
+# made it authority. The record is now the corrected file, and this verifier pins the corrected
+# one so that a stale copy cannot pass as the record again. RULES 2556 and 2559.) That slug is
+# verified: on 24 Dec 2026 the
 # account's own public-profile settings page held "ziad-taha-dev" in the custom-URL field, and the
 # logged-out profile renders under it. The 12 Dec note that called it broken read a redirect as a
 # dead link and was wrong. The HTML source that produced that
@@ -22,8 +27,9 @@
 # CV. A verifier can only say whether the served bytes are the record or are not.
 #
 # FALLBACK COPY: an independent copy of the record sits in Drive as
-#   'CV-THE-RECORD-v2-060a6d0f-64152-phone-201028785511 (24 Dec 2026).pdf',
-#   Drive copy as of 24 Dec 20:41, 64,152 bytes, sha256 060a6d0f.
+#   'CV - THE RECORD v3, sha be14c73c, 80766 bytes, phone +201030645364 and tel: to it (25 Dec 2026).pdf',
+#   Drive id 1jCzEPAySXXp93ZWNDAQ1bTiSgnCUqttd, 80,766 bytes, sha256 be14c73c. The earlier fallback
+#   copy (060a6d0f) is superseded: it carries the disowned number and must not be restored from.
 # If a served path ever goes missing, restore from that copy or from the one this lane keeps,
 # and never regenerate it from HTML.
 #
@@ -32,8 +38,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-EXPECT=060a6d0fcf5dd092c6d361013e1b419519e2bce07ac7da3e39db30f3a82094e9
-EXP_BYTES=64152
+EXPECT=be14c73c55e51580df1eb5c93d0e3c07746d5aedb7bcf2b46231d5bcbec2fe0d
+EXP_BYTES=80766
 EXP_ANNOTS=7
 EXP_LINKEDIN="linkedin.com/in/ziad-taha-dev"
 
@@ -90,7 +96,7 @@ fi
 if [ "$FAIL" = "1" ]; then
   echo
   echo "A served path is not the record. Restore it from the Drive copy"
-  echo "  CV - THE RECORD v2 in Drive, id 18XHFsflh8qkUmcoy-5CjXPs9Oo-vtVqL (64,152 bytes, sha 060a6d0f)"
+  echo "  CV - THE RECORD v3 in Drive, id 1jCzEPAySXXp93ZWNDAQ1bTiSgnCUqttd (80,766 bytes, sha be14c73c)"
   echo "Do not rebuild it from HTML."
   exit 1
 fi
