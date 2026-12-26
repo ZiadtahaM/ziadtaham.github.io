@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <title>Continue</title>
 <!-- Redirect for store theme customization. The site's pages link this file so they carry only
-     this domain. The target is the theme card on his own shop page, so a buyer is never handed a marketplace price for it. Keep it a plain redirect: no
-     interstitial, nothing that asks the buyer a second question. The query
-     string is passed through so campaign tags survive the hop. -->
+     this domain. The target is the theme card on his own shop page, so a buyer is never
+     handed a marketplace price for it. Keep it a plain redirect: no interstitial, nothing
+     that asks the buyer a second question. Campaign tags are carried across the hop ahead
+     of the #a fragment, so the card still scrolls into view. -->
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ziadtaham.github.io/shop/#a">
 <meta http-equiv="refresh" content="0; url=https://ziadtaham.github.io/shop/#a">
-<script>location.replace('https://ziadtaham.github.io/shop/#a'+location.search);</script>
+<script>location.replace('https://ziadtaham.github.io/shop/'+location.search+'#a');</script>
 </head>
 <body>
 <p><a href="https://ziadtaham.github.io/shop/#a">Continue</a></p>
