@@ -59,7 +59,7 @@ footer a{color:var(--ink)}
   <section class="hero">
     <h1>٨ أسئلة قبل أي عرض سعر</h1>
     <p>ورقة اكتشاف العميل: بتسألها للعميل قبل ما تكتب العرض، فبتطلع منها بالنطاق والميزانية وصاحب القرار. أحسن من إنك تتفق على سعر وتكتشف بعد أسبوع إن الشغل ضعف اللي قلت عليه.</p>
-    <a class="cta" id="free" href="https://ziadtaham.github.io/go/free-en/" rel="noopener">حمّل الورقة مجانًا</a>
+    <a class="cta" id="free" href="https://ziadtaham.github.io/go/free-en/?utm_source=startpage&amp;utm_medium=hero&amp;utm_campaign=launch&amp;utm_content=hero" rel="noopener">حمّل الورقة مجانًا</a>
     <div class="micro">PDF وWord · تتكتب على الكمبيوتر أو الموبايل · مفيش تسجيل</div>
     <div class="sheet"><span><b>اللي جواها:</b> ٨ أسئلة عن العميل، الهدف، الميعاد، الميزانية، اللي هو بيوفره، واللي برّه الاتفاق.</span></div>
   </section>
@@ -81,13 +81,13 @@ footer a{color:var(--ink)}
   <div class="card">
     <div class="top"><h3>السيرة الذاتية وخطاب التقديم — قوالب عربي وإنجليزي</h3><span class="price">$29</span></div>
     <p>١١ ملفًا (PDF وWord، عربي وإنجليزي): قالب سيرة ذاتية عربي وقالب إنجليزي، قالب خطاب تقديم عربي وقالب إنجليزي، مثال سيرة مليان بالعربي، ودليل استخدام.</p>
-    <a class="buy" href="https://ziadtaham.github.io/go/cv-kit/" rel="noopener">اشتري</a>
+    <a class="buy" href="https://ziadtaham.github.io/go/cv-kit/?utm_source=startpage&amp;utm_medium=product_list&amp;utm_campaign=launch&amp;utm_content=cv-kit" rel="noopener">اشتري</a>
   </div>
 
   <div class="card">
     <div class="top"><h3>عُدّة المستقل — النسخة الكاملة</h3><span class="price">$39</span></div>
     <p>٣٧ ملفًا: ١١ وثيقة عربية (عرض سعر، نطاق عمل، عقد، محضر إغلاق)، ١١ عرضًا تقديميًا، وحاسبة تسعير.</p>
-    <a class="buy" href="https://ziadtaham.github.io/go/odda-whop/" rel="noopener">شوف النسخة الكاملة</a>
+    <a class="buy" href="https://ziadtaham.github.io/go/odda-whop/?utm_source=startpage&amp;utm_medium=product_list&amp;utm_campaign=launch&amp;utm_content=odda" rel="noopener">شوف النسخة الكاملة</a>
   </div>
 
   <div class="note">الدفع من متجر Whop. كود <b>LAUNCH30</b> في صفحة الشراء.</div>
@@ -100,32 +100,29 @@ footer a{color:var(--ink)}
 
 <script>
 (function(){
-  // Outbound store links carry the channel that brought the visitor here.
-  // Main, 21 Dec 2026: read utm_source/utm_medium/utm_campaign from this page's URL and append them
-  // to every outbound store link. No UTM in the URL means the links are left exactly as they are.
-  var STORE_HOSTS = ["whop.com", "gumroad.com"];
+  // Placement tags are written into the links themselves, so a plain visit to this page
+  // still produces a tagged click at the store. This only OVERRIDES them when a placement
+  // (dev.to, Hashnode, GitHub, bio) sends its own tags on the arrival URL.
+  // Main, 26 Dec 2026: stop depending on the arrival URL for the tag.
   var KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
   var q = new URLSearchParams(location.search);
-  var incoming = {}, any = false, k;
+  var incoming = {}, any = false, k, v;
   for (k = 0; k < KEYS.length; k++) {
-    var v = q.get(KEYS[k]);
+    v = q.get(KEYS[k]);
     if (v) { incoming[KEYS[k]] = v; any = true; }
   }
   if (!any) return;
-  function isStore(href) {
-    try {
-      var h = new URL(href).hostname.toLowerCase().replace(/^www\./, "");
-      for (var i = 0; i < STORE_HOSTS.length; i++) {
-        if (h === STORE_HOSTS[i] || h.slice(-(STORE_HOSTS[i].length + 1)) === "." + STORE_HOSTS[i]) return true;
-      }
-    } catch (e) {}
-    return false;
+  function isStore(h) {
+    h = h.toLowerCase().replace(/^www\./, "");
+    return h === "whop.com" || h.slice(-8) === ".whop.com" ||
+           h === "gumroad.com" || h.slice(-11) === ".gumroad.com";
   }
   var links = document.querySelectorAll("a[href]");
   for (var j = 0; j < links.length; j++) {
-    var a = links[j];
-    if (!isStore(a.href)) continue;
-    var u = new URL(a.href);
+    var a = links[j], u;
+    try { u = new URL(a.href, location.href); } catch (e) { continue; }
+    var viaGo = u.hostname === location.hostname && u.pathname.indexOf("/go/") === 0;
+    if (!viaGo && !isStore(u.hostname)) continue;
     for (var key in incoming) { if (incoming.hasOwnProperty(key)) u.searchParams.set(key, incoming[key]); }
     a.href = u.toString();
   }
